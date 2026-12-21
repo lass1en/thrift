@@ -447,7 +447,7 @@ const pick=a=>a[rand(0,a.length-1)];
 const fxFallback={USD:83.4458,PLN:20.1278,EUR:89.3788};
 let fxRates={...fxFallback};
 const currencyForCity=()=>cities[s?.city||0]?.currency||"RUB";
-const cash=n=>{const c=currencyForCity();if(c==="RUB")return Math.round(n).toLocaleString("ru-RU")+" ₽";const v=n/(fxRates[c]||fxFallback[c]);return (c==="USD"?"$":c==="PLN"?"zł":"€")+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+const cash=n=>{const c=currencyForCity();if(c==="RUB")return Math.round(n).toLocaleString("ru-RU")+" ₽";const v=n/(fxRates[c]||fxFallback[c]);return (c==="USD"?"$":c==="PLN"?"zł ":"€")+ v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
 async function refreshFx(){try{const r=await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=RUB,PLN,EUR",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(d.rates?.RUB&&d.rates?.PLN&&d.rates?.EUR){fxRates={USD:d.rates.RUB,PLN:d.rates.RUB/d.rates.PLN,EUR:d.rates.RUB/d.rates.EUR};render();}}catch(e){/* use latest saved reference rates as fallback */}}
 
 const num=n=>Math.round(n).toLocaleString("ru-RU");
