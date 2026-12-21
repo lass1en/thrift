@@ -431,6 +431,10 @@ button:active{transition-duration:.08s}
 .chat-sellers .chat-section-body>div>div>div[style*="background:var(--card)"]{border-color:#f1f3f155!important;background:#292e2b!important}
 
 
+.day-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.day-actions button{min-height:60px}
+.day-actions small{display:block;font-weight:500;opacity:.75}
+.hotel-view{position:absolute;left:8%;top:9%;width:30%;height:43%;border:6px solid #554d45;border-radius:6px}
 </style>
 </head>
 <body>
@@ -447,7 +451,8 @@ const pick=a=>a[rand(0,a.length-1)];
 const fxFallback={USD:83.4458,PLN:20.1278,EUR:89.3788};
 let fxRates={...fxFallback};
 const currencyForCity=()=>cities[s?.city||0]?.currency||"RUB";
-const cash=n=>{const c=currencyForCity();if(c==="RUB")return Math.round(n).toLocaleString("ru-RU")+" ₽";const v=n/(fxRates[c]||fxFallback[c]);return (c==="USD"?"$":c==="PLN"?"zł ":"€")+ v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+const fxRate=()=>{const c=currencyForCity();return c==="RUB"?1:fxRates[c]||fxFallback[c];};
+const cash=n=>{const c=currencyForCity();if(c==="RUB")return Math.round(n).toLocaleString("ru-RU")+" ₽";const v=n/(fxRates[c]||fxFallback[c]);return (c==="USD"?"$":c==="PLN"?"zł":"€")+"\u00a0"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
 async function refreshFx(){try{const r=await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=RUB,PLN,EUR",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(d.rates?.RUB&&d.rates?.PLN&&d.rates?.EUR){fxRates={USD:d.rates.RUB,PLN:d.rates.RUB/d.rates.PLN,EUR:d.rates.RUB/d.rates.EUR};render();}}catch(e){/* use latest saved reference rates as fallback */}}
 
 const num=n=>Math.round(n).toLocaleString("ru-RU");
@@ -1265,6 +1270,25 @@ function cityEntryBalance(to){
 function cityTravelMenu(){
  modal("✈️ Перелёты и города",`<div class="hero"><span class="tag">GLOBAL UPDATE 12.0</span><h2>Пермь + три страны</h2><p>Цена билета зависит от направления и текущего баланса: чем больше капитал, тем дороже перелёт. Стоимость указана за билет в одну сторону и списывается при перелёте.</p><p>Для зарубежных направлений нужен 20 уровень и минимальный баланс: Майами — 500 000 ₽, Амстердам — 350 000 ₽, Варшава — 150 000 ₽. Баланс проверяется до оплаты билета.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px"><div style="padding:12px;border-radius:12px;background:rgba(197,255,71,.13);border:1px solid var(--green)"><small style="display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)">ТВОЙ УРОВЕНЬ</small><strong style="display:block;font-size:23px;font-weight:1000;margin-top:4px">${level()}</strong></div><div style="padding:12px;border-radius:12px;background:rgba(197,255,71,.13);border:1px solid var(--green)"><small style="display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)">ТВОЙ БАЛАНС</small><strong style="display:block;font-size:19px;font-weight:1000;margin-top:6px">${cash(s.money)}</strong></div></div></div>`+cities.map((c,i)=>{const fare=flightTicketPrice(i);const minimum=cityEntryBalance(i);return `<div class="box"><div class="row"><h3>${c.flag} ${c.name}</h3>${i===(s.city||0)?'<span class="tag">Ты здесь</span>':""}</div><p class="muted">${c.country} · ${c.tag}</p>${line("Валюта",c.currency==="RUB"?"RUB · ₽":c.currency)}${i!==0?line("Минимум на балансе",num(minimum)+" ₽"):""}${i!==(s.city||0)?line("Билет в одну сторону",cash(fare))+line("Эквивалент",num(fare)+" ₽"):""}<button class="full" onclick="travelCity(${i})" ${i===(s.city||0)?"disabled":""}>${i===(s.city||0)?"Текущий город":"✈️ Купить билет · "+cash(fare)}</button></div>`}).join(""));
 }
+function hotelView(){
+  const svg=b=>`<svg class="hotel-view" viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Вид из окна">${b}</svg>`;
+  if(s.city===1){
+    const palm=(x,y)=>`<path d="M${x} 100Q${x+6} ${y+25} ${x} ${y}" stroke="#4a2f27" stroke-width="4" fill="none"/><path d="M${x} ${y}q-18-10-24 8q12-8 24-8q-10-20-24-14q16 2 24 14q6-20 24-14q-16 2-24 14q14-6 24 10q-14-12-24-10" fill="#1f6b4a"/>`;
+    return svg(`<rect width="120" height="100" fill="#ff9a76"/><circle cx="62" cy="52" r="17" fill="#ffe08a"/><rect y="62" width="120" height="22" fill="#2aa7b8"/><rect y="84" width="120" height="16" fill="#f1d29b"/>${palm(26,32)}${palm(98,45)}`);
+  }
+  const house=(x,y,w,f,roof)=>`<rect x="${x}" y="${y}" width="${w}" height="${80-y}" fill="${f}"/><path d="${roof?`M${x} ${y}l${w/2}-12 ${w/2} 12`:`M${x} ${y}h${w*.25}v-7h${w*.15}v-7h${w*.2}v7h${w*.15}v7`}z" fill="#8f3f32"/>`+[8,22].map(d=>`<path d="M${x+4} ${y+d}h5v8h-5zM${x+w-9} ${y+d}h5v8h-5z" fill="#fff2c4"/>`).join("");
+  if(s.city===2)return svg(`<rect width="120" height="100" fill="#a9cfe8"/>${house(0,45,24,"#e6b566",1)}${house(24,36,22,"#d9775f",1)}${house(74,42,24,"#8fb59a",1)}${house(98,50,22,"#e3c9a0",1)}<rect x="50" y="25" width="20" height="55" fill="#b5523f"/><path d="M50 25l10-20 10 20z" fill="#3f7f6e"/><circle cx="60" cy="37" r="6" fill="#fff"/><path d="M60 33v4h3" stroke="#222" fill="none"/><rect y="80" width="120" height="20" fill="#8b8580"/>`);
+  return svg(`<rect width="120" height="100" fill="#bcd9e6"/>${house(2,30,28,"#7a3b32")}${house(31,42,29,"#32424f")}${house(61,26,27,"#b06a3b")}${house(89,38,29,"#4d5b45")}<rect y="80" width="120" height="20" fill="#3d7f99"/><path d="M15 90Q60 62 105 90" stroke="#d9cdb8" stroke-width="5" fill="none"/><path d="M10 96h18M50 93h22M92 97h18" stroke="#bfe6ef" stroke-width="2"/>`);
+}
+
+function dayActions(){
+  return `<div class="day-actions">
+  <button class="gray" onclick="eat()">🍲 Поесть<small>${cash(dynamicPrice(350))} · +5 ⚡</small></button>
+  <button class="gray" onclick="rest()">☕ Отдохнуть<small>60 минут</small></button>
+  <button class="gray" onclick="job()" ${s.job?"disabled":""}>📦 Подработка<small>${s.job?"Выполнена":cash(450)}</small></button>
+  <button onclick="nextDay()">🌙 Спать<small>До утра</small></button></div>`;
+}
+
 function travelCity(i){
  if(!Number.isInteger(i)||!cities[i])return;
  if(i===(s.city||0))return toast("Ты уже в этой стране");
@@ -2079,7 +2103,8 @@ function listing(id){
 
  <p class="muted">Слишком дорогая вещь может долго не продаваться.</p>
 
- <input type="number" id="ask" min="1" value="${Math.round(value(x)*1.15)}">
+ <label for="ask">Цена, ${currencyForCity()}</label>
+  <input type="number" id="ask" inputmode="decimal" min="0.01" step="0.01" value="${+(Math.round(value(x)*1.15)/fxRate()).toFixed(2)}">
 
  <button class="full" onclick="publish(${id})">Опубликовать объявление</button>
  <button class="full gray" onclick="camera(${id})">📸 Обновить фотографию</button>
@@ -2088,7 +2113,7 @@ function listing(id){
 
 function publish(id){
  let x=get(id);
- let price=Math.round(Number($("ask").value));
+ let price=Math.round(Number($("ask").value)*fxRate());
 
  if(!x||x.listing||s.shelf.includes(id))return;
 
@@ -3243,14 +3268,19 @@ function hotelPage(){
  const c=cities[s.city||0];
  return `<div class="row"><h2>🏨 Отель · ${esc(c.name)}</h2><span class="tag">ВРЕМЕННОЕ ЖИЛЬЁ</span></div>
  <div class="room" style="background:linear-gradient(#8a8275 0 70%,#594b40 70%);min-height:230px;position:relative;overflow:hidden">
- <div style="position:absolute;left:8%;top:9%;width:30%;height:43%;background:linear-gradient(135deg,#9cc4d4,#dce8e7);border:8px solid #554d45;border-radius:5px;box-shadow:0 5px 18px #0005"></div>
+ ${hotelView()}
  <div style="position:absolute;right:7%;bottom:16%;width:48%;height:32%;background:#ddd5c5;border:9px solid #604b3d;border-radius:12px 12px 5px 5px;box-shadow:0 9px 16px #0005"></div>
  <div style="position:absolute;right:12%;bottom:48%;width:38%;height:12%;background:#f1e8d8;border-radius:9px"></div>
- <div style="position:absolute;left:44%;bottom:8%;transform:translateX(-50%)">${avatar()}</div>
+ ${avatar()}
  </div>
- <div class="hero"><span class="tag">${c.flag} ${esc(c.country)}</span><h2>Ты остановился в отеле</h2><p>Твой дом и питомец остались в Перми. Здесь доступен только гостиничный номер — без покупки мебели, смены обоев и пола или улучшения жилья.</p></div>
+  ${dayActions()}
+ <div class="hero"><span class="tag">${c.flag} ${esc(c.country)}</span><h2>Ты остановился в отеле</h2><p>Твой дом и питомец остались в Перми. В номере можно отдыхать, есть, подрабатывать, менять образ и снимать TikTok.</p></div>
  <div class="box"><b>🛎️ Проживание</b>${line("Аренда за игровой день",cash(hotelRent()))}<p class="muted">Стоимость отеля зависит от страны и твоего текущего баланса. Оплата списывается автоматически при завершении игрового дня.</p></div>
- <button class="full" onclick="nextDay()">🌙 Остаться в отеле · завершить день</button>`;
+ <div class="box"><b>👕 ${esc(s.name||"Охотник")} · твой образ</b>
+  <p>${Object.values(s.outfit).map(id=>get(id)).filter(Boolean).map(x=>`<span class="chip">${esc(x.brand)}</span>`).join("")||"Базовый комплект"}</p>
+  <button class="full gray" onclick="createCharacter()">✎ Изменить персонажа</button>
+  <button class="full gray" onclick="go(2)">Открыть гардероб</button>
+  <button class="full pink" onclick="chooseFilm()">Снять TikTok</button></div>`;
 }
 
 function home(){
@@ -3263,6 +3293,7 @@ function home(){
  </div>
 
  ${room()}
+  ${dayActions()}
 
  <div class="box">
  <b>👕 Твой образ</b>
@@ -3293,14 +3324,6 @@ function home(){
  <div class="box pet-home-section">
  ${petPage()}
  </div>
-
- <button class="full" onclick="nextDay()">🌙 Спать до утра</button>
- <button class="full gray" onclick="rest()">☕ Отдохнуть · 60 минут</button>
- <button class="full gray" onclick="eat()">🍲 Поесть · ${cash(dynamicPrice(350))} · +5 энергии</button>
-
- <button class="full gray" onclick="job()" ${s.job?"disabled":""}>
- ${s.job?"Подработка выполнена":"📦 Подработка · +450 ₽"}
- </button>
 
  <button class="full gray" onclick="myShop()">🏪 Собственный магазин</button>`;
 }
@@ -4195,6 +4218,20 @@ render();
 refreshFx();
 
 if(!s.name)createCharacter();
+</script>
+<script>
+(function(){
+const re=/(\d+(?:[ \u00a0\u202f]\d{3})*)[ \u00a0]?₽/g;
+function fix(n){
+  if(n.nodeType===3){
+    if(currencyForCity()==="RUB"||!n.nodeValue.includes("₽"))return;
+    const t=n.nodeValue.replace(re,(m,d)=>cash(+d.replace(/\D/g,"")));
+    if(t!==n.nodeValue)n.nodeValue=t;
+  }else if(n.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(n.tagName))n.childNodes.forEach(fix);
+}
+new MutationObserver(l=>l.forEach(m=>m.type==="characterData"?fix(m.target):m.addedNodes.forEach(fix))).observe(document.body,{subtree:true,childList:true,characterData:true});
+fix(document.body);
+})();
 </script>
 </body>
 </html>
