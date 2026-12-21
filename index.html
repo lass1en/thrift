@@ -1,0 +1,4200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>THRIFTHUNTER · AROUND THE WORLD 12.0</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --bg:#101211;--card:#1b201d;--green:#c5ff47;
+ --muted:#96a397;--pink:#ff4267;--blue:#66caff;
+}
+body{
+ margin:0;background:var(--bg);color:#f5f7f3;
+ font-family:Arial,sans-serif;overscroll-behavior-y:none;
+}
+button,input,select,textarea{font:inherit}
+button{
+ cursor:pointer;border:0;background:var(--green);
+ color:#17210b;font-size:14px;font-weight:800;
+ padding:14px;border-radius:14px;transition:.14s;
+ touch-action:manipulation
+}
+button:active,.card:active{transform:scale(.95)}
+button:disabled{opacity:.37}
+button.gray{background:#303731;color:white}
+button.pink{background:var(--pink);color:white}
+button.red{background:#48272d;color:#ff9da8}
+button.blue{background:#276278;color:#e3f8ff}
+.full{width:100%;margin-top:9px}
+#app{max-width:550px;margin:auto;padding:15px 14px 115px}
+/* Дополнительный нижний отступ на вкладках с прокручиваемым содержимым. */
+#app.home-tab,#app.phone-tab,#app.items-tab,#app.second-tab{padding-bottom:127px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flex{display:flex;gap:8px;flex-wrap:wrap}
+.flex button.sw,button.sw{flex:0 0 42px;width:42px;height:42px;min-width:0;padding:0;border-radius:12px;border:2px solid #ffffff33;box-shadow:none}
+button.sw.on{border-color:#fff;box-shadow:0 0 0 2px #000a}
+.flex button{flex:1}
+/* Seller cards: preserve readable contrast and keep negotiation controls aligned. */
+button.seller-profile{color:#f5f7f3!important;text-align:left;display:block}
+button.seller-profile h3{color:#f5f7f3!important}
+.seller-deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.seller-deals button{width:100%;min-width:0;margin:0;padding:13px 5px;white-space:normal;line-height:1.2;font-size:13px;text-align:center;overflow-wrap:anywhere}
+.seller-art{height:150px;margin:0 0 12px}
+.seller-art svg{width:95%;height:95%}
+.logo{font-weight:1000;font-size:23px;letter-spacing:-1.3px}
+.logo i{color:var(--green);font-style:normal}
+.money{
+ padding:12px;background:var(--green);color:#142006;
+ font-weight:900;border-radius:14px;font-size:16px
+}
+small,.muted{font-size:12px;color:var(--muted);line-height:1.5}
+h1,h2,h3,h4{margin:13px 0;letter-spacing:-.6px}
+h2{font-size:24px}
+h3{font-size:18px}
+p{font-size:14px;line-height:1.55}
+.stats{display:flex;gap:6px;margin:16px 0 10px}
+.stat{
+ flex:1;text-align:center;background:var(--card);
+ border:1px solid #30362f;padding:11px 2px;
+ border-radius:13px;font-size:13px
+}
+.stat small{display:block;font-size:10px;margin-bottom:5px}
+.progress{height:6px;border-radius:12px;background:#343b35;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);transition:.35s}
+.hero{
+ background:linear-gradient(125deg,#354c25,#1d2819);
+ padding:19px;border-radius:22px;margin:14px 0;
+ border:1px solid #415836;position:relative;overflow:hidden
+}
+.hero h2{font-size:25px;margin:10px 0 5px}
+.hero p{color:#c1d3b9;margin:6px 0}
+.seller-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:18px}
+.seller-stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-width:0;padding:10px 11px;background:#ffffff0b;border:1px solid #ffffff12;border-radius:12px}
+.seller-stat-label{font-size:12px;line-height:1.35;color:#c1d3b9}
+.seller-stat strong{font-size:16px;line-height:1.35;color:#f5f7f3;font-weight:800;overflow-wrap:anywhere}
+@media(max-width:360px){.seller-stats{gap:8px}.seller-stat{padding:9px}.seller-stat strong{font-size:14px}}
+.tag{
+ display:inline-block;background:var(--green);color:#162008;
+ padding:6px 9px;font-weight:900;border-radius:7px;
+ font-size:10px;letter-spacing:1px
+}
+.box{
+ background:var(--card);border:1px solid #303731;
+ padding:16px;margin:12px 0;border-radius:19px
+}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{
+ background:var(--card);border:1px solid #343a34;border-radius:19px;
+ cursor:pointer;padding:10px;min-width:0;overflow:hidden;
+ position:relative;transition:.15s
+}
+.card h4{font-size:14px;margin:9px 0 4px;overflow-wrap:anywhere}
+.price{color:var(--green);font-size:17px;font-weight:900;margin-top:8px}
+.rarity{font-size:10px;font-weight:900;letter-spacing:.7px;margin:7px 0}
+.art{
+ background:radial-gradient(#434b43,#252b26);
+ display:flex;align-items:center;justify-content:center;
+ height:135px;border-radius:13px;position:relative;overflow:hidden
+}
+.art svg{width:95%;height:95%}
+.question{
+ position:absolute;top:7px;right:7px;background:#151a15;
+ color:var(--green);font-weight:900;border-radius:8px;padding:5px 9px
+}
+.line{
+ display:flex;justify-content:space-between;gap:10px;
+ border-bottom:1px solid #343a34;padding:12px 0;font-size:13px
+}
+.line b{text-align:right;overflow-wrap:anywhere}
+.big{font-size:29px;font-weight:900;color:var(--green)}
+.good{color:var(--green)}
+.danger{color:#ff7d86}
+.empty{padding:40px 12px;text-align:center;color:var(--muted)}
+nav{
+ position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+ width:100%;max-width:550px;background:#1a1f1af8;
+ border-top:1px solid #323a32;padding:9px 5px;
+ padding-bottom:calc(10px + env(safe-area-inset-bottom));
+ display:flex;z-index:15
+}
+nav button{
+ flex:1;font-size:10px;padding:9px 2px;
+ background:transparent;color:var(--muted)
+}
+nav span{display:block;font-size:23px;margin-bottom:5px}
+nav .active{background:#303e24;color:var(--green)}
+#overlay{
+ display:none;position:fixed;inset:0;background:#000b;
+ z-index:40;align-items:flex-end;justify-content:center
+}
+#sheet{
+ width:100%;max-width:550px;max-height:93dvh;
+ overflow:auto;padding:19px;
+ padding-bottom:calc(25px + env(safe-area-inset-bottom));
+ background:#202521;border-radius:28px 28px 0 0;
+ animation:up .23s ease-out
+}
+#sheet .art{height:200px}
+@keyframes up{from{opacity:0;transform:translateY(65px)}}
+#toast{
+ display:none;position:fixed;top:15px;left:50%;
+ transform:translateX(-50%);background:#e0ff9e;
+ color:#152109;font-weight:800;text-align:center;
+ width:92%;max-width:480px;border-radius:16px;
+ padding:15px;z-index:200;box-shadow:0 10px 45px #0007
+}
+input,select,textarea{
+ width:100%;padding:13px;margin:8px 0;border-radius:13px;
+ background:#303730;border:1px solid #4a5349;color:white
+}
+.map{
+ height:350px;position:relative;overflow:hidden;
+ border-radius:23px;background:#344739;
+ border:2px solid #465d48;margin:13px 0
+}
+.map.night{background:#192535;border-color:#35435b}
+.map.country-0{background-color:#244b2c;background-image:radial-gradient(ellipse at 18% 22%,#39743b 0 11%,transparent 12%),radial-gradient(ellipse at 78% 72%,#315f32 0 15%,transparent 16%),linear-gradient(135deg,#1d5129 0%,#2d6734 48%,#174526 100%)}
+.map.country-1{background-color:#d8b77d;background-image:radial-gradient(ellipse at 18% 20%,#f0d39a 0 13%,transparent 14%),radial-gradient(ellipse at 78% 75%,#cda66a 0 16%,transparent 17%),linear-gradient(135deg,#e9cf98 0%,#d9b879 50%,#c69c61 100%)}
+.map.country-2{background-color:#9caa9b;background-image:repeating-linear-gradient(45deg,#aeb7a7 0 18px,#9ca998 18px 36px),linear-gradient(135deg,#c7c9b8,#89988b)}
+.map.country-3{background-color:#a66b52;background-image:repeating-linear-gradient(0deg,#a96d54 0 13px,#925b48 13px 15px),linear-gradient(135deg,#c28a69 0%,#9d634d 55%,#6e5147 100%)}
+.map.country-0.night{background-image:radial-gradient(ellipse at 18% 22%,#214a2b 0 11%,transparent 12%),linear-gradient(135deg,#102b1a,#193b25)}
+.map.country-1.night{background-image:linear-gradient(135deg,#806444,#4f4737)}
+.map.country-2.night{background-image:repeating-linear-gradient(45deg,#424e48 0 18px,#35423b 18px 36px)}
+.map.country-3.night{background-image:repeating-linear-gradient(0deg,#543c38 0 13px,#3e302f 13px 15px)}
+.road{
+ position:absolute;top:0;bottom:0;width:34px;
+ background:#414747;border-left:3px solid #727b71;
+ border-right:3px solid #727b71
+}
+.road:after{
+ content:"";position:absolute;left:48%;height:100%;
+ border-left:2px dashed #ece3a488
+}
+.roadH{
+ position:absolute;left:0;right:0;height:32px;
+ background:#414747;border-top:3px solid #727b71;
+ border-bottom:3px solid #727b71
+}
+.roadH:after{
+ content:"";position:absolute;top:48%;width:100%;
+ border-top:2px dashed #ece3a488
+}
+.pin{
+ position:absolute;width:28%;padding:10px 2px;
+ border-radius:16px;text-align:center;background:#202c26;
+ border:2px solid #526652;font-size:11px;font-weight:800;
+ box-shadow:0 7px 0 #17211a;cursor:pointer;z-index:20;
+ pointer-events:auto!important;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;user-select:none
+}
+/* Декоративные элементы карты не должны перехватывать нажатия по секондам. */
+.map>.road,.map>.roadH,.map>.car,.map>.walker,.map>.rain{pointer-events:none!important}
+.map>.pin{pointer-events:auto!important}
+.pin span{font-size:29px;display:block;margin-bottom:5px}
+.pin small{font-size:10px;display:block;color:var(--green)}
+.pin:active{transform:translateY(5px)}
+.pin.current{border-color:var(--green);box-shadow:0 0 20px #baff4155}
+.car{
+ position:absolute;font-size:22px;z-index:2;
+ animation:drive 8s linear infinite
+}
+@keyframes drive{from{left:-15%}to{left:110%}}
+.walker{position:absolute;font-size:23px;z-index:2;animation:walk 12s linear infinite}
+@keyframes walk{from{top:-10%}to{top:110%}}
+.rain{
+ position:absolute;inset:0;z-index:5;pointer-events:none;
+ background:repeating-linear-gradient(105deg,transparent 0 17px,#d7f5ff38 18px 19px,transparent 20px 35px);
+ animation:rain .4s linear infinite
+}
+@keyframes rain{to{background-position:35px 90px}}
+.rack{
+ display:flex;justify-content:center;gap:4px;
+ margin:20px 0 12px;border-top:5px solid #899589;
+ padding:10px 0
+}
+.rack span{font-size:30px;animation:sway 1.8s infinite alternate}
+@keyframes sway{from{transform:rotate(-11deg)}to{transform:rotate(9deg)}}
+.npc{
+ background:linear-gradient(120deg,#42242c,#2f211e);
+ border:1px solid #693b40;border-radius:17px;
+ margin:12px 0;padding:14px
+}
+.target{border:2px solid #ff5d70!important;animation:dangerPulse .9s infinite alternate}
+@keyframes dangerPulse{to{box-shadow:0 0 18px #ff415a55}}
+.npcTag{
+ background:#ff4762;color:white;padding:7px;
+ border-radius:8px;font-size:11px;font-weight:900;
+ text-align:center;margin-bottom:7px
+}
+.quickbar{
+ height:8px;background:#543438;border-radius:10px;
+ overflow:hidden;margin-top:10px
+}
+.quickbar i{display:block;background:#ff6475;height:100%}
+.phonegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.appicon{
+ background:#28312a;color:#edf5eb;border:1px solid #3b463c;
+ border-radius:20px;padding:16px 3px;font-size:11px
+}
+.mage-win{position:relative;overflow:hidden;animation:mageGlow 2.4s ease-out}
+.mage-fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.mage-fx i{position:absolute;width:190px;height:190px;margin:-95px;border-radius:50%;background:radial-gradient(circle,#b48cff 0,#6d45b5cc 35%,transparent 70%);animation:mageSmoke 1.8s ease-out both}
+.mage-fx b{position:absolute;inset:0;background:#fff;opacity:0;animation:mageFlash .6s ease-out}
+@keyframes mageSmoke{0%{transform:scale(.6);opacity:1}45%{opacity:.9}100%{transform:scale(1.8) translateY(-40px);opacity:0}}
+@keyframes mageFlash{0%{opacity:.85}100%{opacity:0}}
+@keyframes mageGlow{0%,50%{box-shadow:0 0 30px #a979ff}100%{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.mage-fx{display:none}.mage-win{animation:none}}
+/* Одинокий значок в последнем ряду встаёт посередине. */
+.phonegrid .appicon:last-child:nth-child(3n+1){grid-column:2}
+.appicon span{display:block;font-size:32px;margin-bottom:8px}
+.avatar{
+ height:260px;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(#495b4b,#252d26);border-radius:20px;overflow:hidden
+}
+.avatar svg{height:245px;filter:drop-shadow(0 8px 6px #0005)}
+.room{
+ position:relative;border-radius:20px;overflow:hidden;
+ height:250px;background:linear-gradient(#797265 0 70%,#594c3d 70%)
+}
+ .room .avatar{
+ position:absolute;background:none;bottom:0;left:27%;
+ width:46%;height:236px;z-index:5
+}
+.room .avatar svg{height:218px;max-width:100%}
+.furniture{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center}
+.room .furniture-art{height:100%;width:100%;background:none;border:0;overflow:visible;filter:drop-shadow(0 5px 5px #0005)}
+.room .furniture-art svg{width:100%;height:100%;object-fit:contain;display:block}
+.room .room-bed{left:2.5%;top:auto;bottom:5%;width:clamp(86px,25%,112px);height:clamp(68px,25%,88px);z-index:3}
+.room .room-item{width:clamp(76px,23%,105px);height:clamp(70px,25%,90px)}
+.room .room-item.item-0{width:clamp(100px,29%,126px);height:clamp(78px,27%,96px);z-index:3}
+.room .room-item.item-1{width:clamp(65px,19%,82px);height:clamp(82px,31%,105px)}
+.room .room-item.item-2{width:clamp(70px,20%,88px);height:clamp(76px,29%,96px)}
+.room .room-item.item-3{width:clamp(90px,26%,112px);height:clamp(68px,23%,82px)}
+.room .room-item.item-4{width:clamp(76px,22%,94px);height:clamp(82px,31%,105px)}
+.room .room-item.item-5{width:clamp(64px,18%,80px);height:clamp(82px,31%,105px)}
+.chat{
+ padding:13px;border-radius:15px 15px 15px 3px;
+ background:#343b35;margin:9px 0;max-width:90%;
+ font-size:14px;line-height:1.5
+}
+.mine{margin-left:auto;background:#405a2d;border-radius:15px 15px 3px 15px}
+.chip{
+ display:inline-block;background:#343e35;
+ padding:7px 9px;border-radius:9px;font-size:11px;margin:3px
+}
+#reveal{
+ display:none;position:fixed;inset:0;z-index:100;
+ background:#060806f7;align-items:center;justify-content:center;
+ text-align:center;overflow:hidden
+}
+#reveal>section{width:85%;max-width:410px;position:relative;z-index:4;animation:pop .8s}
+#reveal .art{height:270px}
+@keyframes pop{
+ 0%{transform:scale(.15) rotate(-15deg);opacity:0}
+ 75%{transform:scale(1.12)}100%{transform:scale(1)}
+}
+.shine{animation:glow 1.55s infinite alternate}
+@keyframes glow{to{filter:brightness(1.4);transform:scale(1.03)}}
+.spark{
+ position:absolute;width:7px;height:7px;border-radius:50%;
+ animation:fall 2s linear infinite;pointer-events:none
+}
+@keyframes fall{
+ from{transform:translateY(-10vh) rotate(0deg)}
+ to{transform:translateY(110vh) rotate(720deg)}
+}
+.focus{
+ height:34px;border-radius:12px;position:relative;
+ background:linear-gradient(90deg,#b64e55,#c28b40 30%,#57a04b 43%,#baff56 50%,#57a04b 57%,#c28b40 70%,#b64e55);
+ overflow:hidden;margin:18px 0
+}
+#needle{
+ position:absolute;top:0;bottom:0;width:5px;
+ background:white;border:1px solid #111;box-shadow:0 0 7px black
+}
+.tiktok{
+ background:linear-gradient(135deg,#151b24,#2d1826);
+ border:1px solid #533644;padding:18px;
+ border-radius:22px;margin:14px 0
+}
+.tiktok h2{text-shadow:2px 2px #ff315c,-2px -2px #25f4ee}
+.social{display:flex;gap:7px;margin:19px 0}
+.social div{flex:1;text-align:center;min-width:0}
+.social b{display:block;font-size:19px;overflow-wrap:anywhere}
+.video{
+ position:relative;aspect-ratio:9/16;width:100%;max-width:340px;
+ margin:15px auto;overflow:hidden;border-radius:20px;
+ background:#101010
+}
+.video .art{height:100%!important;position:absolute;inset:0;border-radius:0}
+.video.portrait{max-width:340px}
+.video .art svg{animation:zoom 4s infinite alternate ease-in-out}
+@keyframes zoom{from{transform:scale(.8) rotate(-5deg)}to{transform:scale(1.14) rotate(5deg)}}
+.vtop{
+ position:absolute;top:20px;left:10px;right:10px;
+ font-size:21px;font-weight:1000;text-align:center;
+ text-shadow:0 2px 6px #000;z-index:3
+}
+.vbottom{
+ position:absolute;bottom:0;left:0;right:0;
+ padding:55px 15px 20px;background:linear-gradient(transparent,#000e);
+ z-index:3;font-size:13px;overflow-wrap:anywhere
+}
+.vside{
+ position:absolute;top:36%;right:12px;
+ font-size:25px;text-align:center;z-index:4;text-shadow:0 2px 6px black
+}
+.vside small{display:block;color:white;font-size:11px;margin:5px 0 15px}
+.comment{padding:12px 0;border-bottom:1px solid #363b36;font-size:14px}
+.comment b{color:var(--blue)}
+.quest{
+ background:linear-gradient(135deg,#28293b,#212433);
+ padding:15px;border:1px solid #454866;border-radius:18px;margin:14px 0
+}
+@media(max-width:360px){
+ .logo{font-size:19px}.money{font-size:14px}
+ .rack span{font-size:24px}.pin{font-size:10px}
+}
+
+.mystery-hero{background:linear-gradient(135deg,#35452d,#29233c)}
+.mystery-card{overflow:hidden}
+.mystery-cover{min-height:145px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-bottom:12px;border:1px solid #ffffff18}
+.mystery-cover span{font-size:48px;line-height:1.2}
+.mystery-cover b{font-size:17px;letter-spacing:1.5px;color:#f5f7f3}
+.mystery-cover small{font-size:10px;letter-spacing:2px;color:#c5cec2}
+.mystery-reveal-item .art{height:150px;margin-bottom:10px}
+.mystery-reveal-item .art svg{width:95%;height:95%}
+
+/* Small visual polish only: no gameplay or save-data changes. */
+.art svg,.seller-art svg,.mystery-reveal-item .art svg{
+ transform-origin:50% 55%;animation:clothingFloat 4.8s ease-in-out infinite;will-change:transform;
+}
+@keyframes clothingFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-3px,0)}}
+.mystery-cover{position:relative;isolation:isolate;overflow:hidden}
+.mystery-cover:after{
+ content:"";position:absolute;z-index:1;top:-35%;left:-65%;width:38%;height:175%;pointer-events:none;transform:rotate(22deg);
+ background:linear-gradient(90deg,transparent,#ffffff08 25%,#ffffff45 50%,#ffffff08 75%,transparent);
+ animation:boxShine 3.8s ease-in-out infinite;
+}
+.mystery-cover>*{position:relative;z-index:2}
+@keyframes boxShine{0%,18%{left:-65%;opacity:0}28%{opacity:1}62%,100%{left:135%;opacity:0}}
+#toast{animation:toastEnter .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes toastEnter{from{opacity:0;transform:translate(-50%,-12px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:active{transform:scale(.975);border-color:#c5ff4780;box-shadow:0 5px 18px #0005}
+button:active{transition-duration:.08s}
+@media(prefers-reduced-motion:reduce){
+ .art svg,.seller-art svg,.mystery-reveal-item .art svg,.mystery-cover:after,#toast,.card,button{animation:none!important;transition:none!important}
+}
+
+
+/* Каталог мебели в формате маркетплейса: две карточки в ряд */
+.furniture-catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+.furniture-card{min-width:0;overflow:hidden;background:#202722;border:1px solid #39433a;border-radius:17px;box-shadow:0 7px 20px #0002}
+.furniture-art{height:142px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#59665b 0%,#343d35 56%,#252c27 100%);border-bottom:1px solid #ffffff0d}
+.furniture-art svg{width:100%;height:100%;display:block}
+.furniture-card-info{padding:10px 10px 11px}
+.furniture-card-kicker{font-size:9px;letter-spacing:1.1px;color:#9eaa9f;font-weight:800}
+.furniture-card h3{font-size:15px;margin:6px 0 3px;line-height:1.2}
+.furniture-card p{font-size:11px;line-height:1.4;min-height:47px;margin:5px 0 10px}
+.furniture-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.furniture-card-bottom strong{font-size:14px;color:var(--green);white-space:nowrap}
+.furniture-card-bottom button{padding:9px 10px;border-radius:10px;font-size:11px;flex:1;min-width:70px}
+.furniture-card-bottom button:disabled{background:#344039;color:#b9c4ba;opacity:1}
+@media(max-width:360px){.furniture-catalog{gap:8px}.furniture-art{height:122px}.furniture-card-info{padding:9px}.furniture-card h3{font-size:13px}.furniture-card p{font-size:10px;min-height:49px}.furniture-card-bottom strong{font-size:12px}}
+
+/* Питомец: компактный фронтальный спутник в комнате */
+.room .pet-companion{position:absolute;z-index:4;bottom:13px;left:72%;width:78px;height:92px;display:flex;align-items:center;justify-content:center;pointer-events:none;filter:drop-shadow(0 5px 4px #0005)}
+.room .pet-companion .pet-emoji{font-size:57px;line-height:1;text-align:center}
+.room .pet-companion.fish{width:88px;height:88px;bottom:18px;left:70%}
+.room .pet-companion.fish svg{width:88px;height:88px;display:block}
+.pet-profile{display:flex;align-items:center;gap:14px;padding:14px;background:#ffffff08;border:1px solid #ffffff18;border-radius:16px;margin:12px 0}
+.pet-profile .pet-emoji{font-size:56px;line-height:1}
+.pet-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pet-choice{background:#242b25;color:#f5f7f3;border:1px solid #ffffff20;border-radius:15px;padding:12px;min-height:112px}
+.pet-choice .pet-emoji{display:block;font-size:42px;margin-bottom:5px}
+.pet-choice:disabled{opacity:.55}
+
+/* Сообщения: контрастные самостоятельные блоки, чтобы покупатели не смешивались с продавцами. */
+.chat-section{margin:0 0 30px;border:2px solid var(--chat-accent);border-radius:21px;overflow:hidden;background:#171c19;box-shadow:0 7px 22px #0003}
+.chat-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:15px 14px;background:color-mix(in srgb,var(--chat-accent) 24%,#171c19);border-bottom:1px solid color-mix(in srgb,var(--chat-accent) 65%,transparent);font-size:19px}
+.chat-section-mark{flex:0 0 auto;padding:5px 8px;border-radius:8px;background:var(--chat-accent);color:#101211;font-size:9px;font-weight:900;letter-spacing:.5px}
+.chat-section-body{padding:2px 12px 8px}
+.chat-buyers{--chat-accent:#75ed8a!important;background:linear-gradient(145deg,#17231b,#151b18)}
+.chat-sellers{--chat-accent:#f1f3f1!important;background:linear-gradient(145deg,#242826,#191d1b)}
+.chat-buyers .chat-section-title{color:#a7f5b5}
+.chat-sellers .chat-section-title{color:#f1f3f1}
+.chat-buyers .chat-section-body>div>div>div[style*="background:var(--card)"]{border-color:#75ed8a55!important;background:#202d24!important}
+.chat-sellers .chat-section-body>div>div>div[style*="background:var(--card)"]{border-color:#f1f3f155!important;background:#292e2b!important}
+
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<div id="overlay"><div id="sheet"></div></div>
+<div id="reveal"></div>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rand(0,a.length-1)];
+const fxFallback={USD:83.4458,PLN:20.1278,EUR:89.3788};
+let fxRates={...fxFallback};
+const currencyForCity=()=>cities[s?.city||0]?.currency||"RUB";
+const cash=n=>{const c=currencyForCity();if(c==="RUB")return Math.round(n).toLocaleString("ru-RU")+" ₽";const v=n/(fxRates[c]||fxFallback[c]);return (c==="USD"?"$":c==="PLN"?"zł":"€")+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+async function refreshFx(){try{const r=await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=RUB,PLN,EUR",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(d.rates?.RUB&&d.rates?.PLN&&d.rates?.EUR){fxRates={USD:d.rates.RUB,PLN:d.rates.RUB/d.rates.PLN,EUR:d.rates.RUB/d.rates.EUR};render();}}catch(e){/* use latest saved reference rates as fallback */}}
+
+const num=n=>Math.round(n).toLocaleString("ru-RU");
+const short=n=>n>=1000000?(n/1000000).toFixed(1)+"M":
+ n>=1000?(n/1000).toFixed(1)+"K":num(n);
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+const KEY="THRIFT_HUNTER_4_STREET";
+
+const tiers=[
+ ["COMMON","#c4ccc3",["H&M","Zara","Bershka","Uniqlo","Pull&Bear","Mango","Weekday","ASOS","Topman","Stradivarius"],300,1000],
+ ["UNCOMMON","#75ed8a",["Nike","Adidas","Levi's","Puma","Vans","Champion","Reebok","Tommy Hilfiger","GAP","Jack & Jones","Fila","Kappa","Fred Perry"],900,3200],
+ ["RARE","#61b6ff",["Carhartt","Stüssy","The North Face","Patagonia","Lacoste","Dickies","Ralph Lauren","Polo Ralph Lauren","Diesel","Napapijri","Helly Hansen","G-Star RAW","Evisu"],2800,8500],
+ ["EPIC","#c78aff",["Stone Island","Supreme","BAPE","Palace","Off-White","C.P. Company","A.P.C.","Comme des Garçons","Our Legacy","Y-3","Acne Studios"],8000,22000],
+ ["LEGENDARY","#ffb940",["Gucci","Prada","Balenciaga","Dior","Burberry","Moncler","Dolce & Gabbana","Versace","Miu Miu","Fendi","Givenchy","Yves Saint Laurent"],22000,75000],
+ ["MYTHIC","#ff5b79",["Chrome Hearts","Rick Owens","Maison Margiela","Vetements","Jean Paul Gaultier","Ann Demeulemeester","Jil Sander"],75000,175000],
+ ["SECRET","#62ffdf",["Raf Simons Archive","Helmut Lang 1998","Yohji Archive","Undercover 2003"],175000,450000],
+ ["GRAIL","#ffed9d",["Archive 1 of 1","Runway Sample 1999","Prototype 2002"],450000,2000000]
+];
+
+const types=[
+ "Футболка","Худи","Джинсы","Свитер","Куртка","Лонгслив",
+ "Кроссовки","Сумка","Кепка","Цепочка","Кольцо","Шорты"
+];
+
+const slots=[
+ "top","top","bottom","top","top","top",
+ "feet","bag","hat","neck","ring","bottom"
+];
+
+// Популярные TikTok-модели получают повышенную рыночную стоимость независимо от бренда.
+function isTrendModel(model){
+ let m=String(model||"").toLowerCase();
+ return [
+  "bootcut","flare","alaska","fur-trim parka","denim jort",
+  "baggy carpenter","baggy cargo","full-zip hoodie","track jacket",
+  "y2k flare","low rise bootcut"
+ ].some(key=>m.includes(key));
+}
+
+const colors=[
+ "#e4ded2","#667b91","#343b42","#9c5e55",
+ "#78866d","#b18b65","#8a7892","#c9c4b5",
+ "#263b50","#aab9bd","#292826","#d1d0ca",
+ "#743b45","#c49b58","#a7a08a","#52675e",
+ "#d2b7a0","#6d6a80","#e8e1d5","#4a4b47"
+];
+
+const skins=["#f2caab","#dca47d","#a76e50","#704637"];
+const hairs=["#30251f","#a36b37","#e8cc8f","#16191c","#a5558b"];
+
+const bg=[
+ "radial-gradient(#495047,#242925)",
+ "linear-gradient(140deg,#f1eee2,#b8b6ad)",
+ "repeating-linear-gradient(90deg,#986b4b 0 32px,#795137 33px 35px)",
+ "radial-gradient(#8257a6,#32214a)",
+ "linear-gradient(180deg,#ff9a5a,#d6457c 55%,#3b2a6b)",
+ "repeating-linear-gradient(0deg,#00000030 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,#00000028 0 2px,transparent 2px 46px),linear-gradient(#a2503f,#7d3a2e)",
+ "radial-gradient(circle at 30% 20%,#9a9c9b,#5f6262)",
+ "linear-gradient(140deg,#cdeedd,#8fcfb5)",
+ "linear-gradient(140deg,#e6d9ff,#b9a3f0)",
+ "radial-gradient(circle at 70% 20%,#ffd1ea,#ff8ec7)",
+ "radial-gradient(#fff9 1px,transparent 1.6px) 0 0/34px 34px,radial-gradient(#fff6 1px,transparent 1.6px) 17px 17px/51px 51px,radial-gradient(circle at 50% 30%,#5b3aa8,#0d0a24)",
+ "radial-gradient(#ffffff55 2px,transparent 3px) 0 0/22px 22px,linear-gradient(140deg,#2c1b55,#b3358f,#2c8fd9)",
+ "repeating-linear-gradient(45deg,#b78554 0 14px,#a8764a 14px 28px)",
+ "linear-gradient(135deg,#dfe8ff,#9ab2ff 40%,#f4c8ff 70%,#dffcff)",
+ "radial-gradient(#ffd66b 1px,transparent 2px) 0 88%/18px 22px repeat-x,linear-gradient(180deg,#0b1030,#27205c 65%,#ff5fa2 125%)",
+ "repeating-linear-gradient(0deg,#d4555555 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,#d4555555 0 12px,transparent 12px 24px),#2f5d4a"
+];
+const bgNames=["Тёмный","Белый","Дерево","Неон","Закат","Кирпич","Бетон","Мятный","Лаванда","Розовый поп","Галактика","Диско","Паркет","Y2K хром","Ночной город","Плед"];
+const bgBonus=[2,6,3,2,2,3,3,4,4,3,2,2,3,3,2,3];
+
+const places=[
+ ["🏚️","Районный","Дешёвый секонд",0,1,1,0,19],
+ ["🏭","Ангар","Одежда на вес",60,.9,1,0,17],
+ ["🏬","Евро Секонд","Европейский завоз",180,1.35,.76,2,15],
+ ["🏙️","Центральный","Премиальные бренды",350,1.7,.58,3,13],
+ ["🧱","Винтаж","Архивные вещи",550,2,.43,5,11],
+ ["👟","Sneaker Hub","Обувь и аксессуары",250,1.5,.68,2,14],
+ ["💎","LUX STOCK","Люксовый сток · только люкс и выше",1800,8.5,.12,10,5]
+];
+
+const weather=["☀️ Ясно","🌧️ Дождь","☁️ Облачно","❄️ Снег"];
+
+const cities=[
+ {name:"Пермь",country:"Россия",flag:"🇷🇺",currency:"RUB",fare:0,tag:"Родной город: районные секонды, европейские завозы и винтажные находки",shops:["Секонд на Компросе","Винтажный чердак","Европейский завоз","Гаражный винтаж","Деним-угол","Спорт-сток","LUX STOCK"],brands:["Adidas","Nike","Puma","Reebok","Levi’s","Ralph Lauren","Tommy Hilfiger","Diesel","Burberry","Napapijri","Kappa","Fred Perry"]},
+ {name:"Майами",country:"США",flag:"🇺🇸",currency:"USD",fare:0,tag:"Американский thrift: спортивная одежда, workwear, denim и college vintage",shops:["Miami Thrift Market","Ralph’s Vintage","Sunshine Sportswear","Denim District","Palm Beach Finds","Sneaker Avenue","LUX STOCK"],brands:["Ralph Lauren","Nike","Levi’s","Tommy Hilfiger","Carhartt","Harley-Davidson","Gap","Adidas","Champion","The North Face","Columbia","Abercrombie & Fitch"]},
+ {name:"Варшава",country:"Польша",flag:"🇵🇱",currency:"PLN",fare:0,tag:"Польские second handy: европейский casual, спорт и винтаж",shops:["Warsaw Second Hand","Vintage Śródmieście","Sport & Street","Denim Room","Retro Szafa","Sneaker Spot","LUX STOCK"],brands:["Adidas","Puma","Nike","Reebok","Lacoste","Tommy Hilfiger","Burberry","Diesel","Levi’s","Ralph Lauren","Napapijri","The North Face"]},
+ {name:"Амстердам",country:"Нидерланды",flag:"🇳🇱",currency:"EUR",fare:0,tag:"Амстердамский vintage и streetwear: denim, outdoor и архивные вещи",shops:["Amsterdam Thrift","Nine Streets Vintage","Canal Streetwear","Denim Archive","Noord Retro","Sneaker Canal","LUX STOCK"],brands:["G-Star RAW","Diesel","Levi’s","Adidas","Nike","Stone Island","Ralph Lauren","The North Face","Carhartt","Patagonia","Fila","Dr. Martens"]}
+];
+const weekdays=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+function weekday(){return weekdays[s.day%7]}
+function storeName(i){
+ const city=cities[s.city||0];
+ const custom=city&&Number.isInteger(i)&&i>=0?city.shops[i]:null;
+ const base=Number.isInteger(i)&&i>=0?places[i]:null;
+ return custom||(base&&base[1])||"Секонд";
+}
+function modelName(x){if(x.model)return x.model;const m=["Everyday Logo Tee","Classic Zip Hoodie","501 Original Fit","Crewneck Knit","Utility Field Jacket","Ribbed Longsleeve","Campus Runner","Mini Shoulder Bag","Dad Cap","Cuban Link Chain","Signet Ring","Baggy Chino Short"];return m[x.type]||"Vintage Piece"}
+
+const events=[
+ ["Обычный завоз","Свежая партия одежды."],
+ ["День скидок","Вся одежда дешевле на 35%!"],
+ ["Архивный завоз","Редкие вещи попадаются чаще."],
+ ["Ажиотаж","Конкуренты действуют быстрее!"],
+ ["Большой завоз","В секондах больше вещей."],
+ ["Вирусный день","Охваты роликов увеличены."],
+ ["Фестиваль моды","Покупатели платят больше."]
+];
+
+const rivals=[
+ ["Макс Перекуп","🧢",1],
+ ["Вика Архив","👩🏼",.9],
+ ["Даня Винтаж","🧑🏻",1.1],
+ ["Кирилл Хайп","😎",.8],
+ ["Саша Реселл","🧔🏻",1.2]
+];
+
+const buyers=["Артём","Вика","Илья","Егор","Даша","Миша","Макс","Алина","Антон","Лиза"];
+
+const topics=[
+ "🛍️ Обзор находки", "💸 Купил за копейки", "🕵️ Оригинал или паль?",
+ "👕 Образ из секонда", "📦 Распаковка", "🔥 Редкая находка", "🧼 До и после",
+ "🎯 3 способа стилизовать", "🧥 GRWM / собираю образ", "🔍 Детальный разбор вещи",
+ "💰 Сколько стоит на ресейле?", "🛒 Секонд-хенд haul", "📍 Маршрут по секонду",
+ "⚖️ Стоит ли своих денег?", "🎬 POV: нашёл grail", "🧵 Детали и качество",
+ "📸 Фотосессия вещи", "🏷️ Показываю бирки", "👖 Как сидит на мне",
+ "🆚 Сравнение двух вещей", "✨ Подборка находок дня", "🚪 Что попалось за 10 минут",
+ "📈 Оценка стоимости подписчиками", "🎁 Сюрприз из пакета", "🧺 Разбор гардероба",
+ "🧽 Реставрация и уход", "💬 Отвечаю на комментарий", "🎵 Эстетичный эдит"
+];
+
+const videoFormats=[
+ {name:"Вертикальный · 9:16",ratio:"9 / 16",kind:"portrait"},
+ {name:"Портретный · 3:4",ratio:"3 / 4",kind:"portrait"}
+];
+
+const songs=["Street Phonk","Vintage Beat","Midnight Bass","Old Money","Underground","Hyperpop","Rage Beat","Plugg Vibes"];
+
+const comments=[
+ "Бро, где ты это нашёл? 😭","Мне бы такой завоз!","Продаёшь? Сколько стоит?",
+ "Наконец-то нормальный контент.","У меня в секонде только шторы.","Я такое три года ищу!",
+ "Подписался, жду вторую часть.","Делай обзор всего гардероба!","Да ладно, за такие деньги?!",
+ "Повезло тебе 🔥","Можно ссылку на объявление?","Сними ещё проверку оригинальности.",
+ "Это реально винтаж или просто старое?","Посадка просто идеальная.","Какой размер на модели?",
+ "Цена кусается, но вещь красивая.","Забрал бы не думая.","Первый раз вижу такую модель.",
+ "У меня такая же лежит с 2004 года.","Сколько часов искал?","Вот ради такого и хожу в секонды.",
+ "Не понимаю хайпа вокруг этой вещи.","Лук на все деньги.","Музыка + находка = идеально.",
+ "Нужен артикул / название модели.","Покажи бирку поближе!","А состояние какое?",
+ "Это точно оригинал?","По-моему, цена завышена.","На ресейле дороже стоит.",
+ "Сделай замеры, пожалуйста.","Как ткань ощущается?","Цвет вживую такой же?",
+ "С чем бы ты это носил?","Нужна такая рубрика каждый день.","Ждём продолжение!",
+ "Алгоритмы, продвигайте этого человека.","Почему так мало просмотров? 😭","Я пришёл из рекомендаций.",
+ "Кто тоже пересматривает по кругу?","Сохранил для вдохновения.","Отметь магазин на карте.",
+ "В моём городе такого не найти.","Сколько вышла вся корзина?","Покажи чек!",
+ "До/после — вообще другая вещь.","Реставрация получилась мощная.","Не стирай, оставь этот эффект.",
+ "Это grail, без шуток.","Архивная модель? Ничего себе.","Сделай сравнение с современной версией.",
+ "Надо было брать сразу две.","Выглядит дороже своей цены.","Я бы оставил себе.",
+ "Когда следующий поход?","Обзор очень атмосферный.","Снимай чаще такие эдиты.",
+ "Слишком underrated находка.","Кто знает сезон этой коллекции?","Вещь спорная, но интересная.",
+ "Оценка 10/10.","Оценка 6/10, но стилизация спасает.","Где искать похожее?",
+ "Жду распаковку следующего завоза.","Сколько подписчиков — столько и вкуса 😎",
+ "Брат, у тебя глаз на вещи.","Наконец-то секонд без перепродажи масс-маркета.",
+ "Можно видео только с деталями?","Покажи, как сидит в движении.","Это мой знак зайти в секонд."
+];
+
+const furniture=[
+ ["🛋️","Диван",1800,"Отдых восстанавливает больше энергии"],
+ ["🪴","Растение",800,"+1 максимальная энергия"],
+ ["💡","Освещение",2300,"Улучшает фотографии"],
+ ["🖥️","Компьютер",7500,"Увеличивает охваты роликов"],
+ ["🗄️","Шкаф",3500,"+8 мест в гардеробе"],
+ ["🪞","Зеркало",1200,"Бонус видео с образами"]
+];
+
+const quests=[
+ ["Осмотреть 6 вещей",6,450],
+ ["Купить 3 вещи",3,700],
+ ["Продать 2 вещи",2,1000],
+ ["Опубликовать 2 ролика",2,800],
+ ["Восстановить 2 вещи",2,650],
+ ["Заработать 3 000 ₽ на продажах",3000,1200]
+];
+
+const achievements=[
+ ["Первая продажа",a=>a.sold>=1,500],
+ ["Охотник",a=>a.found>=40,1500],
+ ["Коллекционер",a=>a.collection.length>=15,5000],
+ ["Свой бизнес",a=>a.shop>0,10000],
+ ["Легендарная находка",a=>a.high>=4,7000],
+ ["Миллионер",a=>a.money>=1000000,100000],
+ ["Святой Грааль",a=>a.high>=7,200000],
+ ["Первый ролик",a=>a.tt.posts>=1,350],
+ ["Блогер",a=>a.tt.followers>=1000,3000],
+ ["В рекомендациях",a=>a.tt.best>=100000,10000],
+ ["Звезда интернета",a=>a.tt.followers>=100000,50000],
+ ["Миллион подписчиков",a=>a.tt.followers>=1000000,250000]
+];
+
+function fresh(){
+ return {
+  version:9,worldCitySchema:2,name:"",gender:0,skin:0,hair:0,hairColor:0,
+  reputation:50,sound:true,season:0,feedLikes:[],
+  money:1500,day:1,time:480,energy:15,xp:0,uid:0,city:0,resellerOffer:null,
+  weather:0,event:0,demand:1,
+  inventory:[],stores:{},location:-1,visited:[],
+  outfit:{},collection:[],found:0,high:0,
+  sold:0,revenue:0,best:0,salesHistory:[],
+  pack:0,skill:0,lens:0,studio:0,speed:0,
+  home:0,decor:[],wallColor:0,floorColor:0,petChoice:null,petName:"",petNameChosen:false,shop:0,shelf:[],sellerBought:[],sellerStock:[],sellerStockDay:0,sellerNegotiated:[],sellerMessages:[],mysteryBoxDay:0,mysteryBoxBought:[],
+  brand:null,brandMade:0,archive:[],
+  claimed:[],job:false,debt:0,
+  quest:{id:0,n:0,claimed:false},
+  log:["Ты приехал в город с 1 500 ₽. Пора начинать охоту!"],
+  tt:{
+   followers:0,views:0,likes:0,comments:0,
+   posts:0,videos:[],best:0,earnings:0,
+   trend:rand(0,7),today:0,adDay:0,
+   customers:0,sales:0,hype:10
+  }
+ };
+}
+
+let s;
+
+try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+
+if(!s||![4,5,6,7,8,9].includes(s.version))s=fresh();
+if(s.version<7){
+ s.reputation=Number.isFinite(s.reputation)?Math.max(0,Math.min(100,s.reputation)):50;
+ s.sound=typeof s.sound==="boolean"?s.sound:true;
+ s.season=Math.floor((s.day-1)/7)%4;
+ s.feedLikes=Array.isArray(s.feedLikes)?s.feedLikes:[];
+ s.city=Number.isInteger(s.city)&&s.city>=0&&s.city<cities.length?s.city:0;
+ s.resellerOffer=null;
+ s.version=7;
+}
+s.gender=Number.isInteger(s.gender)&&[0,1].includes(s.gender)?s.gender:0;
+s.hair=Number.isInteger(s.hair)&&s.hair>=0&&s.hair<5?s.hair:0;
+s.hairColor=Number.isInteger(s.hairColor)&&s.hairColor>=0&&s.hairColor<hairs.length?s.hairColor:0;
+s.reputation=Number.isFinite(s.reputation)?Math.max(0,Math.min(100,s.reputation)):50;
+s.sound=typeof s.sound==='boolean'?s.sound:true;
+s.feedLikes=Array.isArray(s.feedLikes)?s.feedLikes:[];
+if(s.worldCitySchema!==2){s.city=Number.isInteger(s.city)&&s.city>=0&&s.city<3?s.city+1:0;s.worldCitySchema=2;}
+s.city=Number.isInteger(s.city)&&s.city>=0&&s.city<cities.length?s.city:0;
+s.resellerOffer=s.resellerOffer||null;
+s.theme=Number.isInteger(s.theme)&&s.theme>=0&&s.theme<5?s.theme:0;
+s.brand=s.brand&&typeof s.brand.name==="string"?s.brand:null;
+s.brandMade=Number.isFinite(s.brandMade)?s.brandMade:0;
+s.archive=Array.isArray(s.archive)?s.archive:[];
+s.sellerBought=Array.isArray(s.sellerBought)?s.sellerBought:[];
+s.sellerStock=Array.isArray(s.sellerStock)?s.sellerStock:[];
+s.sellerStockDay=Number.isFinite(s.sellerStockDay)?s.sellerStockDay:0;
+s.sellerNegotiated=Array.isArray(s.sellerNegotiated)?s.sellerNegotiated:[];
+s.sellerMessages=Array.isArray(s.sellerMessages)?s.sellerMessages:[];
+s.mysteryBoxDay=Number.isFinite(s.mysteryBoxDay)?s.mysteryBoxDay:0;
+s.mysteryBoxBought=Array.isArray(s.mysteryBoxBought)?s.mysteryBoxBought:[];
+s.petChoice=["dog","cat","parrot","hamster","fish"].includes(s.petChoice)?s.petChoice:null;
+s.petName=typeof s.petName==="string"?s.petName.slice(0,20):"";
+s.petNameChosen=Boolean(s.petNameChosen)||Boolean(s.petName);
+s.salesHistory=Array.isArray(s.salesHistory)?s.salesHistory:[];
+s.season=Math.floor((s.day-1)/7)%4;
+
+let tab=0,page=0,timer,queue=null;
+let race=null,held=null;
+let photoBg=1,photoLight=1,photoStart=0;
+let draft=null,storageOK=true;
+
+const themes=[
+ {name:"Лайм",primary:"#c5ff47",bg:"#101211",card:"#1b201d",muted:"#96a397"},
+ {name:"Фиолетовый",primary:"#b99aff",bg:"#111019",card:"#201c2b",muted:"#aaa0bd"},
+ {name:"Голубой",primary:"#69caff",bg:"#0e151b",card:"#19232c",muted:"#9aafbd"},
+ {name:"Оранжевый",primary:"#ffad61",bg:"#17120e",card:"#282019",muted:"#b5a393"},
+ {name:"Розовый",primary:"#ff78a8",bg:"#180f15",card:"#281b24",muted:"#bda0ae"}
+];
+function applyTheme(index){
+ const t=themes[index]||themes[0];
+ const root=document.documentElement;
+ root.style.setProperty("--green",t.primary);
+ root.style.setProperty("--bg",t.bg);
+ root.style.setProperty("--card",t.card);
+ root.style.setProperty("--muted",t.muted);
+}
+function setTheme(index){
+ if(!Number.isInteger(index)||!themes[index])return;
+ s.theme=index;applyTheme(index);save();render();toast("Тема изменена: "+themes[index].name);
+}
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(s));
+  storageOK=true;
+ }catch(e){storageOK=false}
+}
+
+function toast(t){
+ $("toast").textContent=t;
+ $("toast").style.display="block";
+ clearTimeout(timer);
+ timer=setTimeout(()=>$("toast").style.display="none",2900);
+}
+
+function log(t){s.log.unshift(t);s.log=s.log.slice(0,40)}
+
+function recordSale(x,amount,channel){
+ if(!Array.isArray(s.salesHistory))s.salesHistory=[];
+ s.salesHistory.unshift({
+  id:x.id,brand:x.brand||"Без бренда",model:modelName(x),amount,
+  day:s.day,time:clock(),channel:channel||"ThriftMarket",fake:!!x.fake
+ });
+ s.salesHistory=s.salesHistory.slice(0,200);
+}
+
+function level(){return 1+Math.floor(s.xp/140)}
+
+function maxEnergy(){
+ return 15+Math.min(15,level()-1)+(s.decor.includes(1)?1:0);
+}
+
+function capacity(){
+ return 10+s.pack*5+s.home*5+(s.decor.includes(4)?8:0);
+}
+
+function clock(){
+ return String(Math.floor(s.time/60)).padStart(2,"0")+":"+
+ String(s.time%60).padStart(2,"0");
+}
+
+function line(a,b){
+ return `<div class="line"><span class="muted">${a}</span><b>${b}</b></div>`;
+}
+
+function modal(title,html){
+ $("sheet").innerHTML=`<div class="row"><b>${title}</b>
+ <button class="gray" onclick="closeSheet()">✕</button></div>${html}`;
+ $("overlay").style.display="flex";
+ $("sheet").scrollTop=0;
+}
+
+function closeSheet(){
+ $("overlay").style.display="none";
+ queue=null;held=null;
+}
+
+$("overlay").onclick=e=>{
+ if(e.target===$("overlay"))closeSheet();
+};
+
+// Цены растут вместе с состоянием игрока, чтобы поздняя игра сохраняла расходы.
+function wealthMultiplier(){
+ const balance=Math.max(1500,s.money||0);
+ return Math.min(15,Math.pow(balance/1500,.22));
+}
+function dynamicPrice(base){
+ if(base<=0)return 0;
+ return Math.max(base,Math.round((base*wealthMultiplier())/50)*50);
+}
+function pay(n){
+ if(s.money<n){toast("Не хватает денег");playSfx("bad");return false}
+ s.money-=n;return true;
+}
+
+function spend(e=1,t=10){
+ if(s.energy<e){toast("⚡ Нужно отдохнуть дома");playSfx("bad");return false}
+ if(s.time+t>1320){toast("🌙 Уже поздно. Начни следующий день.");return false}
+ s.energy-=e;s.time+=t;return true;
+}
+
+function get(id){return s.inventory.find(x=>x.id===id)}
+
+function stock(){return s.stores[s.location]||[]}
+
+function equipped(x){return Object.values(s.outfit).includes(x.id)}
+
+function progressQuest(id,n=1){
+ let q=s.quest;
+ if(q.id!==id||q.claimed)return;
+ let old=q.n;
+ q.n+=n;
+ if(old<quests[id][1]&&q.n>=quests[id][1]){
+  toast("🎯 Задание выполнено! Забери награду на карте.");
+ }
+}
+
+function questHTML(){
+ let q=s.quest,a=quests[q.id];
+ return `<div class="quest">
+ <div class="row"><b>🎯 Задание дня</b>
+ <small class="good">${cash(a[2])}</small></div>
+ <p>${a[0]} · ${Math.min(q.n,a[1])}/${a[1]}</p>
+ <div class="progress"><i style="width:${Math.min(100,q.n/a[1]*100)}%"></i></div>
+ ${q.n>=a[1]?`<button class="full" onclick="claimQuest()" ${q.claimed?"disabled":""}>
+ ${q.claimed?"Награда получена":"Забрать награду"}</button>`:""}
+ </div>`;
+}
+
+function claimQuest(){
+ let q=s.quest,a=quests[q.id];
+ if(q.claimed||q.n<a[1])return;
+ s.money+=a[2];s.xp+=40;q.claimed=true;playSfx("good");
+ render();toast("🎯 +"+cash(a[2])+" и 40 XP");
+}
+
+function estimated(x){
+ return Math.round(x.base*(.17+.83*x.condition/100));
+}
+
+function value(x){
+ // До подтверждения подлинности не раскрываем скрытый статус реплики
+ // через предварительную рыночную оценку.
+ let v=x.verified&&x.fake?
+ Math.round(Math.min(850,x.base*.045)*(.17+.83*x.condition/100)):
+ estimated(x);
+ let trendMultiplier=isTrendModel(modelName(x))?1.65:1;
+ return Math.round(v*(x.type===s.demand?1.3:1)*trendMultiplier);
+}
+
+function generate(loc=0,bag=false){
+ let p=places[loc];
+ if(loc===6){
+  const luxuryBrands=["Prada","Gucci","Louis Vuitton","Dior","Saint Laurent","Balenciaga","Burberry","Bottega Veneta","Celine","Loewe","Maison Margiela","Chrome Hearts","Miu Miu","Rick Owens","Versace","Dolce & Gabbana"];
+  const luxuryModels=["Archive Leather Jacket","Monogram Shoulder Bag","Runway Wool Coat","Logo Zip Hoodie","Vintage Leather Boots","Silk Shirt","Cashmere Knitwear","Designer Denim","Leather Biker Jacket","Runway Track Jacket"];
+  const type=pick([0,1,3,4,4,5,6,7,7,8,9,10]);
+  const brand=pick(luxuryBrands),fake=Math.random()<.7,condition=rand(65,99);
+  const brandK=Math.max(4,tiers.findIndex(t=>t[2].includes(brand)));
+  const grail=brandK>=5&&Math.random()<.03;
+  const base=grail?rand(450000,1000000):rand(45000,260000);
+  const k=grail?7:Math.min(6,brandK+(base>=170000?1:0));
+  return {id:++s.uid,k,type,brand,model:pick(luxuryModels),price:grail?rand(250,600)*1000:rand(35,180)*1000,
+   base,color:pick(colors),pattern:pick(["solid","solid","washed","graphic","check"]),
+   size:type===6?rand(36,46):pick(["XS","S","M","L","XL"]),condition,fake,
+   serial:rand(10000,99999),clues:[0,1,2,3].map(()=>Math.random()<(fake?.8:.13)),checked:[],seen:false,verified:false,verdict:null,
+   wash:false,repair:false,cost:0,photo:0,photoBg:0,light:1,listing:0,offer:null,traffic:0,filmed:[],bagged:false,luxury:true,legitDeadline:0};
+ }
+
+ let r=Math.random()*100*p[5];
+
+ r*=1-Math.min(.18,(level()-1)*.008);
+
+ if(s.event===2)r*=.68;
+ if(bag)r*=1.2;
+
+ let k=r<.018?7:r<.09?6:r<.32?5:r<1.2?4:r<4.5?3:r<15?2:r<43?1:0;
+
+ let type=loc===5?pick([6,6,6,6,7,8,9,10]):rand(0,11);
+ let models=[["Boxy Logo Tee","Archive Graphic Tee","Heavyweight Cotton Tee","Ringer T-Shirt","Washed Print Tee"],["Full-Zip Hoodie","Full-Zip Hoodie","Heavyweight Pullover","Vintage Track Hoodie","Faded Zip Sweatshirt"],["501 Original","550 Relaxed Fit","Baggy Carpenter","Baggy Carpenter","Low Rise Bootcut","Low Rise Bootcut","Loose Straight Denim","Y2K Flare Jean","Y2K Flare Jean"],["Cable Knit Crewneck","Ribbed Wool Jumper","V-Neck Knit","Argyle Sweater"],["Utility Shell Jacket","Racing Jacket","Puffer Jacket","Harrington Jacket","Field Coat","Alaska Parka","Alaska Parka","Alaska Down Jacket","Fur-Trim Parka"],["Ribbed Long Sleeve","Thermal Henley","Graphic Longsleeve"],["Campus Runner","Retro Court Low","Trail Runner","Suede Skate Shoe"],["Mini Shoulder Bag","Messenger Bag","Archive Tote","Bowling Bag"],["Logo Cap","Trucker Cap","Six-Panel Cap"],["Cuban Link Chain","Box Chain","Figaro Chain","Rope Chain"],["Signet Ring","Oval Crest Ring","Chunky Band","Engraved Ring"],["Baggy Cargo Short","Denim Jort","Denim Jort","Track Short","Tailored Short"]];
+
+ let tier=tiers[k];
+
+ let seasonFactor=[1.04,.98,1.08,1.12][s.season||0];
+ let cityFactor=[1,1.08,1.02,1.12][s.city||0]||1;
+ let price=Math.round(
+ (rand(100,580)+rand(0,k*180))*p[4]*cityFactor*(s.event===1?.65:1)*seasonFactor/10
+ )*10;
+
+ let fake=k>=2&&Math.random()<.7;
+
+ let serial=rand(10000,99999);
+
+ let clues=[0,1,2,3].map(()=>Math.random()<(fake?.78:.12));
+ let chosenModel=pick(models[type]);
+ if(isTrendModel(chosenModel))price=Math.round(price*1.45);
+
+ return {
+  id:++s.uid,k,type,brand:pick(cities[s.city||0].brands.concat(tier[2])),model:chosenModel,price,
+  base:rand(tier[3],tier[4]),
+  color:pick(type===9?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d"]:type===10?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d","#9b7ac4"]:colors),
+  pattern:pick(["solid","solid","solid","solid","solid","solid","stripe","stripe","washed","washed","graphic","contrast","check"]),
+  size:type===6?rand(36,46):pick(["XS","S","M","L","XL"]),
+  condition:rand(22,100),fake,
+  serial,clues,checked:[],seen:false,verified:false,verdict:null,
+  wash:false,repair:false,cost:0,
+  photo:0,photoBg:0,light:1,
+  listing:0,offer:null,traffic:0,filmed:[],
+  bagged:bag
+ };
+}
+
+function rarity(x){
+ return `<div class="rarity" style="color:${tiers[x.k][1]}">◆ ${tiers[x.k][0]}</div>`;
+}
+
+function art(x,b=0,light=1){
+ const paths=[
+ "M43 28L22 37 6 65 28 77 36 63 36 125 104 125 104 63 112 77 134 65 118 37 97 28 85 24Q70 40 55 24Z",
+ "M45 35Q38 5 70 5Q102 5 95 35L117 43 136 115 114 122 101 72 104 132 36 132 39 72 26 122 4 115 23 43Z",
+ "M35 12L105 12 119 135 78 135 70 61 62 135 21 135Z",
+ "M43 27L21 39 4 115 26 121 39 69 36 131 104 131 101 69 114 121 136 115 119 39 97 27 83 23 83 15 57 15 57 23Z",
+ "M42 28L20 42 4 114 27 121 39 68 35 132 105 132 101 68 113 121 136 114 120 42 98 28 87 14 53 14Z",
+ "M43 27L22 39 4 116 25 122 38 67 36 129 102 129 102 67 115 122 136 116 118 39 97 27 84 23Q70 39 56 23Z",
+ "M14 86L20 45 42 42 64 68 112 81Q133 84 134 106L12 106Z",
+ "M23 49H117L127 126H13Z",
+ "M19 88Q18 30 69 29Q112 29 115 86L136 98Q113 109 66 89Z",
+ "M28 17Q8 84 70 119Q132 84 112 17L104 19Q123 79 70 109Q17 79 36 19Z",
+ "M70 30A43 43 0 1 0 71 30M70 45A28 28 0 1 1 69 45",
+ "M32 25H108L120 111H77L70 69 63 111H20Z"
+ ];
+
+ const details=[
+ "M54 25Q70 47 86 25M37 117H103",
+ "M45 34Q70 58 95 34M61 42V70M79 42V70M53 93L45 116H95L87 93Z",
+ "M34 24H106M70 14V56M35 27Q41 44 55 40M105 27Q99 44 85 40",
+ "M55 25H85M37 120H103M40 60H100M40 75H100M40 90H100",
+ "M70 31V132M53 15L70 42 87 15M46 86L58 105M94 86L82 105",
+ "M55 25Q70 47 85 25M37 121H103",
+ "M14 95H132M48 58L37 71M56 65L46 79M68 72L58 84",
+ "M42 49V35Q70 0 98 35V49M24 66H116M70 66V83",
+ "M54 35Q76 53 69 87M19 86H115",
+ "M70 110V134M61 124H79",
+ "M55 34L70 17 85 34",
+ "M32 37H108M70 25V62M36 46L49 61M104 46L91 61"
+ ];
+
+ let c=x.color||colors[0];
+
+ return `<div class="art" style="background:${bg[b]||bg[0]}">
+ <svg viewBox="0 0 140 145" style="filter:brightness(${Number(light)}) drop-shadow(0 8px 6px #0006)">
+ <defs><clipPath id="item-shape-${x.id}"><path d="${paths[x.type]}" fill-rule="evenodd"/></clipPath></defs>
+ <path d="${paths[x.type]}" fill="${esc(c)}" fill-rule="evenodd"
+ stroke="#ffffff55" stroke-width="1.5"/>
+ <path d="${details[x.type]}" stroke="#1116" stroke-width="3" fill="none"/>
+ <g clip-path="url(#item-shape-${x.id})">
+ ${x.pattern==="stripe"&&x.type<9?'<path d="M48 38V119M62 35V124M78 35V124M92 38V119" stroke="#ffffff55" stroke-width="4"/>':""}
+ ${x.pattern==="check"&&x.type<6?'<path d="M38 48H102M36 68H104M36 88H104M52 38V120M72 38V120M92 38V120" stroke="#ffffff55" stroke-width="3"/>':""}
+ ${x.pattern==="graphic"&&x.type<6?'<rect x="51" y="54" width="38" height="25" rx="3" fill="#fff7"/><path d="M57 68l9-8 7 8 8-5" stroke="#2229" stroke-width="3" fill="none"/>':""}
+ </g>
+ ${[9,10].includes(x.type)?`<path d="M52 75Q70 90 88 75" stroke="${esc(x.color)}" stroke-width="7" fill="none"/>`:""}
+ ${x.type<6&&x.type!==2?
+ '<rect x="82" y="52" width="12" height="7" rx="1" fill="#fff9"/>':""}
+ ${x.seen&&x.condition<50&&x.type<7?
+ '<ellipse cx="50" cy="86" rx="8" ry="5" fill="#56372877"/>':""}
+ </svg>
+ ${!x.seen?'<span class="question">?</span>':""}
+ </div>`;
+}
+
+function hairSVG(){
+ const c=hairs[s.hairColor]||hairs[0];
+ const male=[
+  '<path d="M54 49Q52 12 89 10Q126 10 126 48L115 38Q104 31 91 35Q73 31 54 49Z"/>',
+  '<path d="M53 48Q49 15 83 10Q116 6 127 39Q111 31 96 37Q76 31 53 48Z"/><path d="M55 34Q70 19 91 23Q108 20 123 34Q103 31 88 39Q70 34 55 42Z"/>',
+  '<path d="M53 48Q51 13 89 10Q126 12 127 48Q111 33 92 35Q72 32 53 48Z"/><path d="M89 12Q94 27 88 37L78 39Q84 25 81 13Z"/>',
+  '<path d="M52 48Q48 12 88 8Q128 8 128 48L117 39Q91 29 63 42Z"/><path d="M60 22Q77 3 98 12Q115 7 124 25Q103 19 88 29Q72 24 60 34Z"/>',
+  '<path d="M53 49Q48 13 88 9Q128 8 127 49L116 39 108 25 99 39 89 24 78 39 67 27Z"/>'
+ ];
+ const female=[
+  '<path d="M52 48Q49 10 90 8Q131 10 128 49L126 91Q121 104 113 91L111 39Q90 29 69 39L67 91Q59 104 53 91Z"/>',
+  '<path d="M52 48Q49 10 90 8Q131 10 128 49L125 76Q119 89 111 76L110 39Q90 30 69 39L68 76Q60 89 54 76Z"/><path d="M54 35Q72 20 91 26Q111 20 126 35Q108 42 91 37Q72 42 54 35Z"/>',
+  '<path d="M52 48Q49 10 90 8Q131 10 128 49L125 83Q118 95 111 82L110 39Q90 30 69 39L68 82Q60 95 54 83Z"/><path d="M90 10Q96 23 89 38L78 40Q85 24 81 12Z"/>',
+  '<path d="M52 48Q49 10 90 8Q131 10 128 49L126 91Q120 105 112 91L110 39Q90 30 69 39L67 91Q59 105 53 91Z"/><path d="M112 17Q136 10 134 34Q133 49 121 54Q128 32 112 17Z"/>',
+  '<path d="M52 48Q47 10 90 8Q133 10 128 49L125 86Q119 99 111 86L110 39Q90 29 69 39L68 86Q60 99 54 86Z"/><path d="M54 34Q59 12 72 17Q81 2 92 13Q105 0 114 16Q126 14 127 34Q108 28 91 36Q72 28 54 34Z"/>'
+ ];
+ const styles=s.gender===1?female:male;
+ return `<g fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round">${styles[s.hair]||styles[0]}</g>`;
+}
+
+function colorLum(c){const m=/^#?([0-9a-f]{6})$/i.exec(String(c||""));if(!m)return .5;const n=parseInt(m[1],16);return (.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255}
+
+// Фактура одежды на персонаже: тень, узор (полоска, клетка, принт, варёнка, контраст)
+function avatarFabric(x,kind,u){
+ const p=(x&&x.pattern)||"solid",light=colorLum(x&&x.color||(kind==="top"?"#ecebe1":"#475f7c"))>.6;
+ const ink=light?"#000":"#fff",a=light?.2:.32;
+ const top=kind==="top";
+ const b=top?{x:20,y:78,w:140,h:92}:{x:44,y:142,w:92,h:90};
+ let h=`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="url(#av-shade-${u})"/>`;
+ const brand=esc(String((x&&x.brand)||"").split(" ")[0].slice(0,9).toUpperCase());
+ if(p==="stripe"){
+  h+=top?
+   [0,1,2,3,4,5,6].map(i=>`<rect x="${b.x}" y="${88+i*12}" width="${b.w}" height="5" fill="${ink}" opacity="${a+.12}"/>`).join(""):
+   [0,1,2,3,4,5,6,7].map(i=>`<rect x="${50+i*12}" y="${b.y}" width="3" height="${b.h}" fill="${ink}" opacity="${a+.12}"/>`).join("");
+ }
+ if(p==="check"){
+  const xs=top?[24,38,52,66,80,94,108,122,136,150]:[48,62,76,90,104,118,132];
+  const ys=top?[88,102,116,130,144,158]:[148,162,176,190,204,218];
+  h+=xs.map(v=>`<rect x="${v}" y="${b.y}" width="4" height="${b.h}" fill="${ink}" opacity="${a}"/>`).join("")+
+     ys.map(v=>`<rect x="${b.x}" y="${v}" width="${b.w}" height="4" fill="${ink}" opacity="${a}"/>`).join("");
+ }
+ if(p==="washed"){
+  h+=top?
+   `<g filter="url(#av-blur-${u})"><ellipse cx="78" cy="112" rx="20" ry="22" fill="#fff" opacity=".3"/><ellipse cx="110" cy="142" rx="18" ry="14" fill="#000" opacity=".22"/><ellipse cx="38" cy="132" rx="10" ry="20" fill="#fff" opacity=".22"/><ellipse cx="144" cy="118" rx="9" ry="16" fill="#000" opacity=".18"/></g>`:
+   `<g filter="url(#av-blur-${u})"><ellipse cx="72" cy="176" rx="12" ry="16" fill="#fff" opacity=".32"/><ellipse cx="108" cy="176" rx="12" ry="16" fill="#fff" opacity=".32"/><ellipse cx="68" cy="210" rx="9" ry="10" fill="#000" opacity=".2"/><ellipse cx="112" cy="210" rx="9" ry="10" fill="#000" opacity=".2"/></g>`;
+ }
+ if(p==="graphic"){
+  const pb=light?"#1c1c1c":"#f4f4ec",pt=light?"#fff":"#1c1c1c";
+  h+=top?
+   `<rect x="68" y="98" width="44" height="30" rx="4" fill="${pb}" opacity=".95"/><text x="90" y="116" font-size="9" font-weight="900" text-anchor="middle" fill="${pt}" font-family="Arial,sans-serif">${brand}</text><rect x="76" y="120" width="28" height="3" rx="1.5" fill="${pt}" opacity=".7"/>`:
+   `<rect x="60" y="152" width="22" height="13" rx="3" fill="${pb}" opacity=".95"/><text x="71" y="162" font-size="6" font-weight="900" text-anchor="middle" fill="${pt}" font-family="Arial,sans-serif">${brand.slice(0,5)}</text>`;
+ }
+ if(p==="contrast"){
+  h+=top?
+   `<rect x="20" y="78" width="36" height="92" fill="${ink}" opacity=".3"/><rect x="124" y="78" width="36" height="92" fill="${ink}" opacity=".3"/><rect x="56" y="150" width="68" height="9" fill="${ink}" opacity=".22"/>`:
+   `<path d="M59 146L54 224M121 146L126 224" stroke="${ink}" stroke-width="6" opacity=".45" fill="none"/>`;
+ }
+ return h;
+}
+
+let avatarSeq=0;
+function avatar(){
+ const u=++avatarSeq;
+ let o={};
+ Object.keys(s.outfit).forEach(k=>o[k]=get(s.outfit[k]));
+
+ let top=esc(o.top?.color||"#ecebe1");
+ let pants=esc(o.bottom?.color||"#475f7c");
+ let shoes=esc(o.feet?.color||"#deded8");
+ let skin=skins[s.skin];
+
+ const TOP="M56 85L30 101 23 159 43 165 53 125 56 159H124L127 125 137 165 157 159 150 101 124 85 105 79Q90 92 75 79Z";
+ const tm=o.top?String(modelName(o.top)).toLowerCase():"",bm=o.bottom?String(modelName(o.bottom)).toLowerCase():"";
+ const tt=o.top?.type,bt=o.bottom?.type;
+ const cut=bt===11;
+ const g=/flare|bootcut/.test(bm)?{tl:58,ol:44,yh:226,p:"M58 142H122L136 226H96L90 170 84 226H44Z"}:
+  /baggy|carpenter|cargo|loose|jort/.test(bm)?{tl:56,ol:46,yh:224,p:"M56 142H124L134 224H96L90 172 84 224H46Z"}:
+  {tl:58,ol:52,yh:224,p:"M58 142H122L128 224H98L90 169 82 224H52Z"};
+ const lx=y=>g.tl+(g.ol-g.tl)*(y-142)/(g.yh-142);
+ const jeans=bt===2,stitch=jeans?"#f0d7a1":"#000",stitchOp=jeans?.75:.2;
+
+ // детали штанов
+ let pd=`<rect x="54" y="142" width="72" height="7" fill="#000" opacity=".25"/><rect x="85" y="143" width="10" height="5" rx="1" fill="#e8d28a" opacity=".8"/>
+  <path d="M90 149V${g.p.includes("172")?172:170}" stroke="#000" opacity=".2" stroke-width="2"/>
+  <path d="M62 150Q63 164 75 167M118 150Q117 164 105 167" fill="none" stroke="${stitch}" opacity="${stitchOp}" stroke-width="2" ${jeans?'stroke-dasharray="3 2"':""}/>`;
+ if(/cargo|carpenter/.test(bm)){
+  const y1=178,lxx=lx(y1)+3;
+  pd+=`<rect x="${lxx}" y="${y1}" width="15" height="22" rx="2" fill="none" stroke="#000" opacity=".3" stroke-width="2"/><rect x="${180-lxx-15}" y="${y1}" width="15" height="22" rx="2" fill="none" stroke="#000" opacity=".3" stroke-width="2"/><path d="M${lxx} ${y1+6}h15M${180-lxx-15} ${y1+6}h15" stroke="#000" opacity=".3" stroke-width="2"/>`;
+ }
+ const hemY=cut?190:g.yh-6;
+ pd+=`<rect x="30" y="${hemY}" width="120" height="3" fill="#000" opacity=".2"/>`;
+
+ // детали верха
+ let td=`<path d="M62 126Q68 140 64 152M118 126Q112 140 116 152" fill="none" stroke="#000" opacity=".13" stroke-width="2"/>
+  <path d="M56 152H124" stroke="#000" opacity=".16" stroke-width="2"/>`;
+ if(tt!==0)td+=`<path d="M23 150L44 156M157 150L136 156" stroke="#000" opacity=".2" stroke-width="3"/>`;
+ if(tt===3){
+  td+=`<path d="M56 149H124M56 154H124M23 146L44 152M157 146L136 152" stroke="#000" opacity=".22" stroke-width="3" stroke-dasharray="2 2"/>`;
+  if(/cable/.test(tm))td+=[74,90,106].map(x=>`<path d="M${x} 98Q${x+4} 106 ${x} 114Q${x-4} 122 ${x} 130Q${x+4} 138 ${x} 146" fill="none" stroke="#000" opacity=".2" stroke-width="3"/>`).join("");
+ }
+ if(tt===4&&/puffer|alaska/.test(tm))td+=`<path d="M56 105H124M56 125H124M56 145H124M26 118L50 126M154 118L130 126M24 138L47 146M156 138L133 146" stroke="#000" opacity=".3" stroke-width="2.5"/>`;
+ let outer="";
+ if(tt!==undefined)outer+=`<path d="M75 80Q90 93 105 80" fill="none" stroke="#000" opacity="${tt===1||tt===4?0:.28}" stroke-width="3"/>`;
+ if(tt===1)outer+='<path d="M64 84Q90 110 116 84M81 96V119M99 96V119M70 132H110L119 151H61Z" fill="none" stroke="#0005" stroke-width="3"/>';
+ if(tt===4)outer+='<path d="M90 87V159M71 81L90 105 109 81" stroke="#2228" fill="none" stroke-width="3"/>';
+ if(tt===4&&/fur/.test(tm))outer+='<path d="M64 82Q90 108 116 82Q122 92 114 98Q90 120 66 98Q58 92 64 82Z" fill="#f2eee4" stroke="#0003" stroke-width="2"/>';
+ // футболка: короткий рукав, предплечья открыты
+ const arms=tt===0?`<path d="M28 118L23 159 43 165 53 125 56 125 56 118Z" fill="${skin}"/><path d="M152 118L157 159 137 165 127 125 124 125 124 118Z" fill="${skin}"/><path d="M27 118H56M153 118H124" stroke="#000" opacity=".25" stroke-width="2.5"/>`:"";
+
+ // обувь
+ const sl=colorLum(o.feet?.color||"#deded8")>.6,sInk=sl?"#000":"#fff",sp=o.feet?.pattern||"solid";
+ const shoe=x0=>`<rect x="${x0}" y="218" width="35" height="17" rx="6" fill="${shoes}"/>
+  <rect x="${x0}" y="229" width="35" height="6" rx="3" fill="#f6f6f0" opacity=".92"/>
+  <path d="M${x0+11} 222H${x0+24}M${x0+11} 226H${x0+24}" stroke="#fff" opacity=".7" stroke-width="2"/>
+  ${sp==="stripe"?`<rect x="${x0+2}" y="224" width="31" height="2.5" fill="${sInk}" opacity=".45"/>`:""}
+  ${sp==="graphic"?`<circle cx="${x0+17}" cy="224" r="3" fill="${sInk}" opacity=".5"/>`:""}
+  ${sp==="contrast"?`<rect x="${x0+25}" y="220" width="10" height="11" rx="3" fill="${sInk}" opacity=".3"/>`:""}
+  ${sp==="washed"?`<ellipse cx="${x0+12}" cy="225" rx="9" ry="5" fill="#fff" opacity=".25"/>`:""}`;
+
+ // кепка
+ const hp=o.hat?.pattern||"solid",hl=colorLum(o.hat?.color)>.6,hInk=hl?"#000":"#fff";
+ const hat=o.hat?`<path d="M49 34Q49 3 88 3Q126 3 132 31L148 35H49Z" fill="${esc(o.hat.color)}"/>
+  <path d="M49 28Q88 21 131 29" fill="none" stroke="#000" opacity=".22" stroke-width="3"/>
+  <path d="M88 4V27" stroke="#000" opacity=".2" stroke-width="2"/><circle cx="88" cy="4" r="3" fill="#000" opacity=".25"/>
+  <path d="M49 34H148L132 31Z" fill="#000" opacity=".28"/>
+  ${hp==="stripe"?`<path d="M70 8V28M106 8V28" stroke="${hInk}" opacity=".3" stroke-width="3"/>`:""}
+  ${hp==="graphic"?`<text x="88" y="21" font-size="8" font-weight="900" text-anchor="middle" fill="${hInk}" opacity=".7" font-family="Arial,sans-serif">${esc(String(o.hat.brand||"").slice(0,2).toUpperCase())}</text>`:""}
+  ${hp==="contrast"?`<path d="M49 34H148L132 31Z" fill="${hInk}" opacity=".5"/>`:""}`:"";
+
+ return `<div class="avatar"><svg viewBox="0 0 180 260">
+ <defs>
+  <linearGradient id="av-shade-${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+  <filter id="av-blur-${u}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+  <clipPath id="av-top-${u}"><path d="${TOP}"/></clipPath>
+  <clipPath id="av-pants-${u}"><path d="${g.p}"/></clipPath>
+  <clipPath id="av-short-${u}"><rect x="0" y="0" width="180" height="${cut?192:260}"/></clipPath>
+ </defs>
+ <ellipse cx="90" cy="237" rx="65" ry="10" fill="#0004"/>
+ ${cut?`<path d="${g.p}" fill="${skin}"/>`:""}
+ <g clip-path="url(#av-short-${u})"><path d="${g.p}" fill="${pants}"/><g clip-path="url(#av-pants-${u})">${avatarFabric(o.bottom,"bottom",u)}${pd}</g></g>
+ ${shoe(49)}${shoe(96)}
+ <rect x="79" y="67" width="22" height="24" fill="${skin}"/>
+ <rect x="54" y="18" width="72" height="60" rx="25" fill="${skin}"/>
+ ${hairSVG()}
+ <circle cx="76" cy="49" r="4" fill="#222"/>
+ <circle cx="105" cy="49" r="4" fill="#222"/>
+ <path d="M82 63Q90 70 99 63" fill="none" stroke="#633b31" stroke-width="2.5"/>
+ <path d="${TOP}" fill="${top}"/>
+ <g clip-path="url(#av-top-${u})">${avatarFabric(o.top,"top",u)}${td}</g>
+ ${arms}
+ <path d="${TOP}" fill="none" stroke="#0003" stroke-width="2"/>
+ <circle cx="34" cy="164" r="11" fill="${skin}"/>
+ <circle cx="146" cy="164" r="11" fill="${skin}"/>
+ ${outer}
+ ${hat}
+ ${o.neck?'<path d="M72 83Q90 132 108 83M90 106V119" fill="none" stroke="#f1cb62" stroke-width="4"/>':""}
+ ${o.bag?`<path d="M58 83L130 148" stroke="${esc(o.bag.color)}" stroke-width="10"/>
+ <rect x="88" y="127" width="53" height="38" rx="9" fill="${esc(o.bag.color)}" stroke="#0004"/>`:""}
+ ${o.ring?'<circle cx="142" cy="170" r="4" fill="none" stroke="#ffe477" stroke-width="3"/>':""}
+ </svg></div>`;
+}
+
+function card(x,mode="bag"){
+ let id=x.id;
+ let action=mode==="stock"?`inspect(${id})`:
+ mode==="film"?`film(${id})`:
+ mode==="camera"?`camera(${id})`:`item(${id})`;
+
+ let target=mode==="stock"&&race?.id===id;
+
+ return `<div class="card ${target?"target":""}"
+ onclick="${action}"
+ style="border-color:${target?"#ff5d70":x.seen?tiers[x.k][1]+"77":"#343a34"}${x.seen&&x.k>=4&&!target?";box-shadow:0 0 14px "+tiers[x.k][1]+"55":""}">
+ ${target?'<div class="npcTag">🏃 ПОКУПАТЕЛЬ РЯДОМ!</div>':""}
+ ${art(x,x.photoBg,x.light)}
+ <h4>${x.seen?esc(x.brand):types[x.type]}</h4>
+ <small>${x.seen?esc(modelName(x))+" · "+x.condition+"%":"Размер "+esc(x.size)}</small>
+ ${x.seen?rarity(x):'<div class="rarity" style="color:#929992">??? НЕИЗВЕСТНО</div>'}
+ ${x.seen&&isTrendModel(modelName(x))?'<div class="rarity" style="color:#ffb94a">🔥 TIKTOK TREND · +65%</div>':""}
+ <div class="price">${cash(mode==="stock"?x.price:value(x))}</div>
+ ${equipped(x)?'<small class="good">✓ Надето</small>':""}
+ ${x.listing?'<small> 📢 В продаже</small>':""}
+ ${x.offer?'<small class="good"> 💬 Покупатель</small>':""}
+ ${s.shelf.includes(x.id)?'<small> 🏪 Витрина</small>':""}
+ ${x.verified&&x.fake?'<small class="danger"> Реплика</small>':""}
+ ${x.traffic>0?`<small> 🔥 ${short(x.traffic)}</small>`:""}
+ </div>`;
+}
+
+function grid(list,mode="bag"){
+ return list.length?
+ `<div class="grid">${list.map(x=>card(x,mode)).join("")}</div>`:
+ '<div class="empty">Здесь пока ничего нет.</div>';
+}
+
+/* КАРТА ГОРОДА */
+
+function mapPage(){
+ let pins=[
+ [3,4],[36,4],[69,4],[3,38],
+ [69,38],[3,72],[69,72],[36,72]
+ ];
+
+ let h=`<div class="row"><h2>${cities[s.city||0].flag} ${cities[s.city||0].name}</h2>
+ <button class="gray" onclick="nextDay()">🌙 Спать</button></div>
+
+ <div class="map ${s.time>=1080?"night":""} country-map country-${s.city||0}">
+ <div class="road" style="left:29%"></div>
+ <div class="road" style="left:62%"></div>
+ <div class="roadH" style="top:29%"></div>
+ <div class="roadH" style="top:63%"></div>
+ <div class="car" style="top:29%">🚗</div>
+ <div class="car" style="top:63%;animation-delay:-4s">🚕</div>
+ <div class="walker" style="left:30%">🚶</div>
+ <div class="walker" style="left:63%;animation-delay:-5s">🏃</div>
+
+ <div style="position:absolute;left:40%;top:42%;text-align:center;font-size:32px">
+ 🌳🌲<br><small>ПАРК</small></div>`;
+
+ pins.forEach((p,i)=>{
+  let a=i<7?[places[i][0],storeName(i)]:["🏠","Квартира"];
+
+  let action=i<7?`travel(${i})`:"go(4)";
+
+  h+=`<div class="pin ${s.location===i?"current":""}"
+  role="button" tabindex="0" aria-label="${esc(a[1])}"
+  style="left:${p[0]}%;top:${p[1]}%" onclick="${action}"
+  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${action}}">
+  <span>${a[0]}</span>${a[1]}
+  <small>${i<7?(level()<places[i][6]?"🔒 Ур. "+places[i][6]:places[i][3]?cash(places[i][3]):"Бесплатно"):
+  i===7?"Дом":s.shop?"Ур. "+s.shop:"50 000 ₽"}</small></div>`;
+ });
+
+ h+=`${s.weather===1?'<div class="rain"></div>':""}
+ </div>
+
+ <div class="hero">
+ <span class="tag">${weather[s.weather]} · ${weekday()} · ДЕНЬ ${s.day}</span>
+ <h2>${events[s.event][0]}</h2>
+ <p>${events[s.event][1]}</p>
+ <p>📈 Сегодня в моде: ${types[s.demand]} (+30%)</p>
+ </div>
+
+ <div class="box">
+ <div class="row"><b>✈️ ПЕРЕЛЁТЫ · AROUND THE WORLD</b><span class="tag">${cities[s.city||0].name}</span></div>
+ <p class="muted">Пермь остаётся базовым городом. Из этой плашки можно отправиться в три страны: Майами, Варшаву и Амстердам. У каждой страны свои бренды, валюта и атмосфера секондов.</p>
+ <button class="full" onclick="cityTravelMenu()">Открыть направления · перелёт</button>
+ </div>
+
+ ${questHTML()}
+
+`;
+
+ return h;
+}
+
+function flightBaseFare(from,to){
+ // Реалистичные ориентиры в рублях для билета в одну сторону; стоимость растёт вместе с капиталом игрока.
+ const fares={
+  "0-1":35000,"0-2":15000,"0-3":18000,
+  "1-0":35000,"2-0":15000,"3-0":18000,
+  "1-2":30000,"1-3":32000,"2-1":30000,"3-1":32000,
+  "2-3":9000,"3-2":9000
+ };
+ return fares[`${from}-${to}`]||18000;
+}
+function flightTicketPrice(to){
+ const from=s.city||0;
+ if(from===to)return 0;
+ return dynamicPrice(flightBaseFare(from,to));
+}
+function cityEntryBalance(to){
+ // Минимальный баланс в рублёвом эквиваленте для доступа в страну.
+ return ({1:500000,2:150000,3:350000})[to]||0;
+}
+function cityTravelMenu(){
+ modal("✈️ Перелёты и города",`<div class="hero"><span class="tag">GLOBAL UPDATE 12.0</span><h2>Пермь + три страны</h2><p>Цена билета зависит от направления и текущего баланса: чем больше капитал, тем дороже перелёт. Стоимость указана за билет в одну сторону и списывается при перелёте.</p><p>Для зарубежных направлений нужен 20 уровень и минимальный баланс: Майами — 500 000 ₽, Амстердам — 350 000 ₽, Варшава — 150 000 ₽. Баланс проверяется до оплаты билета.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px"><div style="padding:12px;border-radius:12px;background:rgba(197,255,71,.13);border:1px solid var(--green)"><small style="display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)">ТВОЙ УРОВЕНЬ</small><strong style="display:block;font-size:23px;font-weight:1000;margin-top:4px">${level()}</strong></div><div style="padding:12px;border-radius:12px;background:rgba(197,255,71,.13);border:1px solid var(--green)"><small style="display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)">ТВОЙ БАЛАНС</small><strong style="display:block;font-size:19px;font-weight:1000;margin-top:6px">${cash(s.money)}</strong></div></div></div>`+cities.map((c,i)=>{const fare=flightTicketPrice(i);const minimum=cityEntryBalance(i);return `<div class="box"><div class="row"><h3>${c.flag} ${c.name}</h3>${i===(s.city||0)?'<span class="tag">Ты здесь</span>':""}</div><p class="muted">${c.country} · ${c.tag}</p>${line("Валюта",c.currency==="RUB"?"RUB · ₽":c.currency)}${i!==0?line("Минимум на балансе",num(minimum)+" ₽"):""}${i!==(s.city||0)?line("Билет в одну сторону",cash(fare))+line("Эквивалент",num(fare)+" ₽"):""}<button class="full" onclick="travelCity(${i})" ${i===(s.city||0)?"disabled":""}>${i===(s.city||0)?"Текущий город":"✈️ Купить билет · "+cash(fare)}</button></div>`}).join(""));
+}
+function travelCity(i){
+ if(!Number.isInteger(i)||!cities[i])return;
+ if(i===(s.city||0))return toast("Ты уже в этой стране");
+ if(i!==0&&level()<20)return toast("✈️ Для международных перелётов нужен 20 уровень.");
+ const minimum=cityEntryBalance(i);
+ if(i!==0&&s.money<minimum)return toast("✈️ Для перелёта в "+cities[i].name+" нужно иметь на балансе минимум "+num(minimum)+" ₽.");
+ const fare=flightTicketPrice(i);
+ if(s.money<fare)return toast("✈️ Недостаточно денег на билет: нужно "+num(fare)+" ₽.");
+ s.money-=fare;
+ s.city=i;s.location=-1;s.stores={};s.visited=[];s.resellerOffer=null;race=null;
+ log("Перелёт в город: "+cities[i].name+" · билет "+num(fare)+" ₽");
+ closeSheet();go(0);toast(cities[i].flag+" Добро пожаловать: "+cities[i].name+" · билет "+num(fare)+" ₽");
+}
+
+function luxStockOpen(){return [0,2,4].includes(s.day%7)}
+
+function travel(i){
+ if(!Number.isInteger(i)||i<0||i>=places.length)return toast("Этот секонд сейчас недоступен");
+ let p=places[i];
+
+ if(i===6&&!luxStockOpen())return toast("💎 LUX STOCK открыт только по вторникам, четвергам и воскресеньям. Сегодня магазин закрыт.");
+ if(level()<p[6])return toast("🔒 Необходим уровень "+p[6]);
+ if(i===6&&s.money<65000)return toast("💎 Для входа в LUX STOCK нужно иметь на балансе минимум 65 000 ₽");
+
+ if(s.location===i){go(1);return}
+
+ if(s.money<dynamicPrice(p[3]))return toast("Недостаточно денег на дорогу");
+
+ queue={i,count:s.visited.includes(i)?0:rand(2,6)};
+ queueView();
+}
+
+function queueView(){
+ if(!queue||!Number.isInteger(queue.i)||!places[queue.i])return;
+ let p=places[queue.i];
+
+ modal("🚪 Очередь на завоз",`
+ <div class="hero">
+ <h2>${p[0]} ${storeName(queue.i)}</h2>
+ <p>${p[2]} · ${cities[s.city||0].flag} ${cities[s.city||0].name}</p></div>
+
+ <div style="font-size:28px;text-align:center;padding:20px 0">
+ 🚪 ${"🧍".repeat(queue.count)} 🧑
+ </div>
+
+ ${line("Перед тобой",queue.count+" чел.")}
+ ${line("Дорога",cash(dynamicPrice(p[3])))}
+ ${line("Конкуренция",p[7]<=12?"🔥 Очень высокая":p[7]<=15?"Высокая":"Средняя")}
+
+ ${queue.count?
+ `<button class="full" onclick="waitQueue()">Продвинуться · 5 минут</button>
+ <button class="full gray" onclick="skipQueue()">Быстрый вход · ${cash(dynamicPrice(150))}</button>`:
+ '<button class="full" onclick="enterStore()">Войти в магазин</button>'}`);
+}
+
+function waitQueue(){
+ if(!queue||!spend(0,5))return;
+ queue.count=Math.max(0,queue.count-rand(1,2));
+ render();queueView();
+}
+
+function skipQueue(){
+ if(!queue)return;
+ const fastFee=dynamicPrice(150);
+ if(s.money<fastFee+dynamicPrice(places[queue.i][3]))return toast("Не хватит на дорогу");
+ s.money-=fastFee;queue.count=0;
+ render();queueView();
+}
+
+function enterStore(){
+ if(!queue||queue.count||!Number.isInteger(queue.i)||!places[queue.i])return;
+ let i=queue.i,p=places[i];
+ if(i===6&&!luxStockOpen())return toast("💎 LUX STOCK открыт только по вторникам, четвергам и воскресеньям. Сегодня магазин закрыт.");
+ if(i===6&&s.money<65000)return toast("💎 Для входа в LUX STOCK нужно иметь на балансе минимум 65 000 ₽");
+
+ const roadCost=dynamicPrice(p[3]);
+ if(s.money<roadCost)return toast("Не хватает денег");
+ if(!spend(1,s.weather===1?40:25))return;
+
+ s.money-=roadCost;s.location=i;
+
+ if(!s.visited.includes(i))s.visited.push(i);
+
+ if(!s.stores[i]){
+  s.stores[i]=Array.from(
+   {length:s.event===4?22:16},()=>generate(i)
+  );
+
+  if(s.day===1&&i===0){
+   let x=s.stores[i][2];
+   x.k=1;x.brand="Nike";x.fake=false;
+   x.base=1800;x.price=290;x.condition=71;
+  }
+ }
+
+ race=null;
+ s.resellerOffer=null;
+ go(1);
+}
+
+/* ЖИВЫЕ КОНКУРЕНТЫ */
+
+function newRace(){
+ if(tab!==1||s.location<0)return;
+
+ let list=stock().filter(x=>x.id!==held);
+
+ if(!list.length){race=null;return}
+
+ let npc=pick(rivals);
+
+ let x=Math.random()<.45?
+ [...list].sort((a,b)=>b.k-a.k)[0]:pick(list);
+
+ let seconds=(s.location===6?rand(3,8):places[s.location][7]+s.speed*2)*npc[2];
+
+ if(s.event===3)seconds*=.72;
+
+ race={
+  id:x.id,
+  name:npc[0],
+  face:npc[1],
+  time:seconds,
+  total:seconds
+ };
+}
+
+function raceHTML(){
+ if(!race)return "";
+
+ let x=stock().find(a=>a.id===race.id);
+
+ if(!x)return "";
+
+ return `<div class="npc">
+ <div class="row">
+ <b>${race.face} ${race.name}</b>
+ <b class="danger" id="raceTime">${Math.ceil(race.time)} сек.</b>
+ </div>
+ <p>Покупатель заметил: ${types[x.type]}</p>
+ <div class="quickbar"><i id="raceBar" style="width:${race.time/race.total*100}%"></i></div>
+ <button class="full red" onclick="inspect(${x.id})">
+ 🏃 Успеть схватить первым!
+ </button>
+ </div>`;
+}
+
+function raceTick(){
+ if(tab!==1||s.location<0||document.hidden)return;
+
+ if($("reveal").style.display==="flex")return;
+
+ if(!race){
+  newRace();
+  if(race)render();
+  return;
+ }
+
+ if(race.id===held){
+  newRace();render();return;
+ }
+
+ race.time-=.25;
+
+ let time=$("raceTime"),bar=$("raceBar");
+
+ if(time)time.textContent=Math.max(0,Math.ceil(race.time))+" сек.";
+ if(bar)bar.style.width=Math.max(0,race.time/race.total*100)+"%";
+
+ if(race.time<=0){
+  let x=stock().find(a=>a.id===race.id);
+
+  if(x){
+   s.stores[s.location]=stock().filter(a=>a.id!==x.id);
+
+   let text=race.name+" забрал "+x.brand+" за "+cash(x.price);
+
+   log(text);toast("🏃 "+text);playSfx("lost");
+  }
+
+  race=null;newRace();render();
+ }
+}
+
+setInterval(raceTick,250);
+setInterval(()=>{
+ if(tab!==1||s.location!==6||!held)return;
+ const x=stock().find(a=>a.id===held);
+ if(!x||!x.luxury||x.verified||!x.legitDeadline)return;
+ const left=Math.max(0,Math.ceil((x.legitDeadline-Date.now())/1000));
+ const el=$("luxDeadline");if(el)el.textContent="Осталось "+left+" сек.";
+ if(left>0&&left<=5&&left!==lastLuxTick){lastLuxTick=left;playSfx("tick")}
+ if(left<=0){s.stores[s.location]=stock().filter(a=>a.id!==x.id);race=null;closeSheet();held=null;render();toast("⏱ Время проверки истекло — лот забрали.");}
+},250);
+
+function acceptReseller(){
+ let o=s.resellerOffer;
+ let x=o&&stock().find(item=>item.id===o.id);
+ if(!x)return toast("Эта вещь больше недоступна.");
+ const amount=o.amount;
+ s.stores[s.location]=stock().filter(item=>item.id!==x.id);
+ s.resellerOffer=null;
+ s.money+=amount;s.revenue+=amount;s.sold++;recordSale(x,amount,"Перекуп");
+ s.best=Math.max(s.best,amount);s.xp+=22+x.k*6;
+ s.reputation=Math.min(100,s.reputation+1);
+ progressQuest(2);progressQuest(5,amount);
+ log("Перекуп выкупил с вешалки: "+x.brand+" за "+cash(amount));
+ closeSheet();render();
+ toast("🤝 Перекуп выкупил вещь за "+cash(amount));playSfx("sale");
+}
+
+function rejectReseller(itemId){
+ if(!s.resellerOffer)return;
+ s.resellerOffer=null;
+ toast("Ты отказался от предложения.");
+ inspect(itemId);
+}
+
+function storePage(){
+ if(s.location<0)return `
+ <div class="empty">Сначала выбери секонд на карте.</div>
+ <button class="full" onclick="go(0)">Открыть карту</button>`;
+
+ let p=places[s.location];
+
+ return `<div class="hero">
+ <span class="tag">OPEN · ДО 22:00</span>
+ <h2>${p[0]} ${storeName(s.location)}</h2>
+ <p>${p[2]} · ${cities[s.city||0].flag} ${cities[s.city||0].name}</p></div>
+
+ ${s.location===6?`<div class="box" style="border:1px solid #b99aff;background:linear-gradient(135deg,#292139,#17151e)"><div class="row"><b>💎 DESIGNER STOCK</b><span class="tag">LUXURY ONLY</span></div><p>Только люкс и дизайнерские бренды. Цены высокие, покупателей много: лоты могут исчезнуть за несколько секунд.</p><p class="muted">На проверку подлинности после первого осмотра даётся 15 секунд. Не успеешь — вещь заберёт конкурент.</p></div>`:""}
+ ${raceHTML()}
+ ${s.location===1?`
+ <div class="box"><b>📦 Закрытые мешки</b>
+ <p class="muted">Одежда на вес. Содержимое неизвестно.</p>
+ <button class="full" onclick="bags()">Выбрать мешок</button>
+ </div>`:""}
+
+ <div class="row"><h3>Вешалки · ${stock().length}</h3>
+ <button class="gray" onclick="go(0)">← Карта</button></div>
+
+ <div class="rack">
+ ${["👕","👔","🧥","👚","👕","🧥","👔"].map((x,i)=>
+ `<span style="animation-delay:-${i*.3}s">${x}</span>`).join("")}
+ </div>
+
+ <p class="muted">Осмотр: 1 ⚡ и 10 минут.
+ Пока ты в зале, другие покупатели тоже ищут выгодные вещи.
+ Вещь в твоих руках защищена.</p>
+
+ ${grid(stock(),"stock")}
+
+ <button class="full gray" onclick="nextDay()">Следующий завоз</button>`;
+}
+
+/* АНИМАЦИЯ НАХОДКИ */
+
+function reveal(x){
+ if(x.k>=2&&x.k<4)playSfx("find");
+ if(x.k<4)return;
+ playSfx(x.k>=7?"grail":"rare");
+
+ let c=tiers[x.k][1];
+
+ let particles=Array.from({length:55},()=>`
+ <div class="spark" style="
+ left:${rand(0,100)}%;top:0;background:${c};
+ animation-delay:-${Math.random()*3}s;
+ animation-duration:${1+Math.random()*3}s;
+ box-shadow:0 0 10px ${c}
+ "></div>`).join("");
+
+ $("reveal").innerHTML=particles+`
+ <section>
+ <div style="font-size:35px">✦ ✧ ✦</div>
+ <h1 style="color:${c};text-shadow:0 0 25px ${c}">${tiers[x.k][0]}</h1>
+
+ <div class="shine" style="box-shadow:0 0 100px ${c}66;border-radius:24px">
+ ${art(x)}
+ </div>
+
+ <h2>${esc(x.brand)}</h2><p>${esc(modelName(x))}</p>
+ <div class="big">${cash(value(x))}</div>
+ <p>${x.verified?(x.fake?"Реплика":"Оригинал"):
+ "Предварительная оценка. Проверь подлинность!"}</p>
+
+ <button class="full" onclick="$('reveal').style.display='none'">
+ Продолжить
+ </button>
+ </section>`;
+
+ $("reveal").style.display="flex";
+}
+
+function inspect(id){
+ let x=stock().find(a=>a.id===id);
+
+ if(!x)return toast("Перекуп уже забрал эту вещь!");
+
+ let first=!x.seen;
+
+ if(first){
+  if(!spend())return;
+  x.seen=true;s.found++;s.xp+=5;
+  if(x.luxury)x.legitDeadline=Date.now()+15000;
+  progressQuest(0);
+  if(x.k<2)x.verified=true;
+  if(!Array.isArray(s.archive))s.archive=[];
+  if(!s.archive.some(e=>e.id===x.id))s.archive.push({
+   id:x.id,brand:x.brand||"Без бренда",model:modelName(x),type:x.type,
+   size:x.size||"—",condition:x.condition||0,fake:!!x.fake,
+   verified:!!x.verified,rarity:tiers[x.k]?.[0]||"Обычная находка",day:s.day
+  });
+ }
+
+ // Один раз при первом осмотре вещь могут вырвать из рук.
+ if(first&&!x.snatchChecked){
+  x.snatchChecked=true;
+  // Риск действует в LUX STOCK всегда, а в остальных секондах — только для вещей дороже 100 000 ₽.
+  const snatchEligible = s.location===6 || value(x)>100000;
+  if(snatchEligible&&Math.random()<.15){
+   s.stores[s.location]=stock().filter(a=>a.id!==x.id);
+   held=null;race=null;render();
+   modal("🚨 Вещь вырвали из рук",`
+    <div style="font-size:58px;text-align:center">🏃💨</div>
+    <h2 class="danger">Кто-то выхватил вещь!</h2>
+    <p>${esc(x.brand)} — ${esc(modelName(x))} — унесли прямо во время осмотра.</p>
+    <p class="muted">Лот больше недоступен.</p>
+    <button class="full" onclick="closeSheet()">Понятно</button>
+   `);
+   return;
+  }
+ }
+
+ held=id;
+
+ // Перекуп может предложить выкупить именно эту вещь с вешалки.
+ if(!x.resellerChecked){
+  x.resellerChecked=true;
+  // Перекупы интересуются только брендами уровня RARE и выше.
+  // COMMON и UNCOMMON (масс-маркет и обычный спорт) не подходят.
+  const brandTier=tiers.findIndex(t=>t[2].includes(x.brand));
+  const resellerEligible=brandTier>=2&&x.k>=2;
+  if(resellerEligible&&Math.random()<.2){
+   const asking=Math.max(100,Math.round(value(x)*rand(72,105)/100));
+   s.resellerOffer={id:x.id,name:pick(rivals)[0],amount:asking};
+  }else s.resellerOffer=null;
+ }else if(s.resellerOffer&&s.resellerOffer.id!==x.id)s.resellerOffer=null;
+
+ if(race?.id===id){
+  race=null;newRace();
+ }
+
+ render();
+
+ modal("🔍 Осмотр находки",`
+ ${art(x)}
+ ${rarity(x)}
+
+ <h2>${esc(x.brand)}</h2>
+ <p class="muted">${esc(modelName(x))}</p>
+ ${x.seen&&isTrendModel(modelName(x))?'<p class="good">🔥 TikTok-тренд · повышенный спрос · рыночная цена +65%</p>':""}
+
+ ${line("Тип",types[x.type])}
+ ${line("Размер",esc(x.size))}
+ ${line("Состояние",x.condition+"%")}
+ ${line("Цена секонда",cash(x.price))}
+ ${line("Оценка",cash(value(x)))}
+ ${line("Подлинность",x.verified?(x.fake?"❌ Реплика":"✅ Оригинал"):"Не проверена")}
+ ${x.luxury&&!x.verified?`<div class="box"><b class="danger">⏱ Проверка ограничена по времени</b><p id="luxDeadline" class="danger">Осталось ${Math.max(0,Math.ceil((x.legitDeadline-Date.now())/1000))} сек.</p></div>`:""}
+
+ ${s.resellerOffer&&s.resellerOffer.id===x.id?`<div class="npc" style="margin-top:16px"><div class="row"><b>🤝 ${esc(s.resellerOffer.name)} предлагает сделку</b><span class="tag">ПЕРЕКУП</span></div><p>Перекупу понравилась именно эта вещь с вешалки. Он готов забрать её прямо сейчас.</p>${line("Предлагает за эту вещь",cash(s.resellerOffer.amount))}<button class="full" onclick="acceptReseller()">🤝 Продать ему</button><button class="full gray" onclick="rejectReseller(${id})">Отказаться</button></div>`:""}
+
+ ${!x.verified?
+ `<button class="full gray" onclick="expert(${id})">🕵️ Изучить детали</button>`:""}
+
+ <button class="full" onclick="buy(${id})">Купить за ${cash(x.price)}</button>
+ <button class="full gray" onclick="closeSheet()">Вернуть на вешалку</button>
+ `);
+
+ if(first)reveal(x);
+}
+
+const tests=[
+ ["🏷️ Бирка","Ровная печать и чёткий шрифт","Размытый текст и неровные буквы"],
+ ["🧵 Швы","Аккуратная строчка","Кривые стежки и торчащие нитки"],
+ ["🔢 Серийный номер","Номер совпадает","Номера отличаются"],
+ ["🧶 Материал","Плотная качественная ткань","Подозрительно тонкий материал"]
+];
+function testsFor(x){if([9,10].includes(x.type))return [["🔩 Клеймо и проба","Маркировка чёткая и выглядит согласованно","Маркировка нечёткая или сомнительная"],["✨ Покрытие и металл","Цвет покрытия равномерный, нет заметных дефектов","Покрытие неоднородное или быстро стирается"],["🔒 Замок и крепления","Застёжка и соединения сделаны аккуратно","Есть люфт, заусенцы или слабые соединения"],["⚖️ Вес и обработка","Вес и обработка соответствуют типу изделия","Подозрительно лёгкое изделие или грубая обработка"]];return tests}
+
+function clueView(x,i){
+ let bad=x.clues[i];
+
+ if(i===0)return `
+ <div style="background:#e5dfcf;color:#252525;padding:20px;
+ text-align:center;font-family:monospace;border-radius:9px;
+ transform:rotate(${bad?3:0}deg);margin-top:12px">
+ <b style="font-size:19px;letter-spacing:${bad?4:1}px">
+ ${esc(x.brand)}</b><br>
+ SIZE ${esc(x.size)}<br>
+ ${bad?"MADE  IN  ??":"VINTAGE COLLECTION"}<br>
+ ${x.serial}
+ </div>`;
+
+ if(i===1&&[9,10].includes(x.type))return `<div class="box" style="text-align:center;font-size:30px">${x.type===9?"⛓️":"💍"}<p class="muted">Осмотр поверхности и соединений</p></div>`;
+ if(i===2&&[9,10].includes(x.type))return `<div class="box" style="text-align:center"><b>${bad?"MARK / 925?":"925 · STERLING"}</b><p class="muted">Условная игровая маркировка</p></div>`;
+ if(i===3&&[9,10].includes(x.type))return `<div class="box" style="text-align:center;font-size:28px">${bad?"⚠️ Неровная обработка":"✨ Ровная полировка"}</div>`;
+ if(i===1)return `
+ <svg viewBox="0 0 300 85" style="width:100%;margin-top:10px">
+ <rect width="300" height="85" rx="12" fill="${esc(x.color)}"/>
+ ${Array.from({length:17},(_,j)=>{
+ let y=bad?35+(j*13%20):42;
+ return `<path d="M${8+j*17} ${y}l12 ${bad?(j%2?8:-6):0}"
+ stroke="#f5e7c7" stroke-width="3" stroke-linecap="round"/>`;
+ }).join("")}
+ </svg>`;
+
+ if(i===2)return `
+ <div class="box" style="font-family:monospace">
+ <p>Бирка: TH-${x.serial}</p>
+ <p>Каталог: TH-${bad?x.serial+13:x.serial}</p>
+ </div>`;
+
+ return `<div style="background:${esc(x.color)};padding:23px;
+ margin-top:10px;border-radius:14px">
+ <div style="height:50px;background:repeating-linear-gradient(
+ ${bad?35:90}deg,#fff3 0 2px,transparent 2px ${bad?9:5}px)">
+ </div></div>`;
+}
+
+function expert(id){
+ let x=stock().find(a=>a.id===id);if(!x)return;
+ if(x.luxury&&x.legitDeadline&&Date.now()>x.legitDeadline&&!x.verified){
+  s.stores[s.location]=stock().filter(a=>a.id!==id);race=null;closeSheet();render();toast("⏱ Время проверки истекло — лот забрали.");return;
+ }
+
+ modal("🕵️ Экспертиза",`
+ <h2>${esc(x.brand)}</h2>
+
+ ${x.luxury?`<div class="box"><b class="danger">⏱ Осталось ${Math.max(0,Math.ceil((x.legitDeadline-Date.now())/1000))} сек.</b><p class="muted">Успей изучить признаки и вынести вердикт до того, как лот заберут.</p></div>`:""}
+ <p class="muted">
+ Рассмотри признаки и вынеси вердикт.
+ За правильный прогноз получишь 25 XP.
+ Это игровые признаки, не настоящая инструкция по проверке брендов.
+ </p>
+
+ ${testsFor(x).map((t,i)=>`
+ <div class="box">
+ <b>${t[0]}</b>
+ ${x.checked.includes(i)?
+ clueView(x,i)+`<p class="${x.clues[i]?"danger":"good"}">${t[x.clues[i]?2:1]}</p>`:
+ `<button class="full gray" onclick="clue(${id},${i})">Изучить · 5 минут</button>`}
+ </div>`).join("")}
+
+ ${x.verdict===null?
+ `<div class="flex">
+ <button onclick="guess(${id},false)">Оригинал</button>
+ <button class="gray" onclick="guess(${id},true)">Подделка</button>
+ </div>`:
+ `<p>Мой вердикт: ${x.verdict?"подделка":"оригинал"}</p>`}
+
+ <button class="full gray" onclick="verify(${id})">
+ Платная экспертиза · ${cash(dynamicPrice(Math.max(50,250-s.lens*50)))}
+ </button>
+
+ <button class="full" onclick="inspect(${id})">Вернуться к вещи</button>
+ `);
+}
+
+function clue(id,i){
+ let x=stock().find(a=>a.id===id);
+
+ if(!x||x.checked.includes(i)||!spend(0,5))return;
+
+ x.checked.push(i);s.xp+=2;
+ render();expert(id);
+}
+
+function guess(id,v){
+ let x=stock().find(a=>a.id===id);
+ if(!x||x.verdict!==null)return;
+ x.verdict=v;save();expert(id);
+}
+
+function verify(id){
+ let x=stock().find(a=>a.id===id);
+
+ if(!x||x.verified||!pay(dynamicPrice(Math.max(50,250-s.lens*50))))return;
+
+ x.verified=true;
+ playSfx(x.fake?"fake":"good");
+ if(Array.isArray(s.archive)){
+  const entry=s.archive.find(e=>e.id===x.id);
+  if(entry)entry.verified=true;
+ }
+
+ if(x.verdict===x.fake){
+  s.xp+=25;toast("Верная догадка! +25 XP");
+ }
+
+ render();inspect(id);
+}
+
+function collect(x){
+ x.seen=true;x.verified=true;
+ if(!Array.isArray(s.archive))s.archive=[];
+ if(!s.archive.some(e=>e.id===x.id))s.archive.push({id:x.id,brand:x.brand||"Без бренда",model:modelName(x),type:x.type,size:x.size||"—",condition:x.condition||0,fake:!!x.fake,verified:true,rarity:tiers[x.k]?.[0]||"Обычная находка",day:s.day});
+
+ if(!x.fake){
+  if(!s.collection.includes(x.brand))s.collection.push(x.brand);
+  s.high=Math.max(s.high,x.k);
+ }
+
+ s.inventory.push(x);
+ progressQuest(1);
+}
+
+function buy(id){
+ let x=stock().find(a=>a.id===id);
+
+ if(!x)return;
+ if(s.inventory.length>=capacity())return toast("Гардероб заполнен");
+ if(!pay(x.price))return;
+
+ if(!x.verified&&x.verdict===x.fake)s.xp+=25;
+
+ collect(x);s.xp+=12;
+
+ s.stores[s.location]=stock().filter(a=>a.id!==id);
+
+ closeSheet();render();
+
+ toast(x.fake?"😬 После покупки выяснилось: реплика!":
+ "💎 "+x.brand+" теперь в гардеробе!");
+ playSfx(x.fake?"fake":"buy");
+}
+
+/* МЕШКИ */
+
+function bags(){
+ modal("📦 Одежда на вес",`
+ <p>Цена килограмма — 400 ₽. Внутри может оказаться как мусор,
+ так и дорогая архивная вещь.</p>
+ ${[1,3,5].map(n=>`
+ <div class="box">
+ <div style="font-size:55px;text-align:center">📦</div>
+ <h3>Мешок ${n} кг</h3>
+ <small>${n*2} случайных вещей</small>
+ <button class="full" onclick="openBag(${n})">${cash(n*400)} · Купить</button>
+ </div>`).join("")}`);
+}
+
+function openBag(n){
+ if(s.location!==1)return;
+
+ if(s.inventory.length+n*2>capacity())return toast("Недостаточно места");
+ if(s.money<n*400)return toast("Не хватает денег");
+ if(!spend(2,25))return;
+
+ s.money-=n*400;
+
+ let list=[];
+
+ for(let i=0;i<n*2;i++){
+  let x=generate(1,true);x.price=200;
+  collect(x);list.push(x);
+ }
+
+ s.found+=list.length;s.xp+=n*10;render();playSfx("buy");
+
+ modal("📦 Мешок открыт!",`
+ <h2>${n*2} новых вещей</h2>
+ <p class="good">Оценка: ${cash(list.reduce((a,x)=>a+value(x),0))}</p>
+ ${grid(list)}`);
+
+ let best=list.sort((a,b)=>b.k-a.k)[0];
+
+ if(best.k>=4)reveal(best);
+}
+
+/* ИНВЕНТАРЬ */
+
+function inventory(){
+ return `<div class="row"><h2>Гардероб</h2>
+ <b>${s.inventory.length}/${capacity()}</b></div>
+
+ <div class="box">
+ <small>Оценочная стоимость вещей</small>
+ <div class="big">${cash(s.inventory.reduce((a,x)=>a+value(x),0))}</div>
+ </div>
+
+ <div class="flex">
+ <button class="gray" onclick="sortInv()">💎 По цене</button>
+ <button class="gray" onclick="go(4)">🧍 Примерка</button>
+ </div>
+
+ <button class="full pink" onclick="chooseFilm()">🎵 Снять TikTok</button>
+
+ <div style="height:12px"></div>
+ ${grid(s.inventory)}`;
+}
+
+function sortInv(){
+ s.inventory.sort((a,b)=>value(b)-value(a));render();
+}
+
+function item(id){
+ let x=get(id);if(!x)return;
+
+ // В гардеробе вещь уже принадлежит игроку, поэтому её карточка
+ // не должна оставаться скрытой после открытия.
+ if(!x.seen){x.seen=true;save();render();}
+
+ let shelf=s.shelf.includes(id);
+
+ modal("🎒 Моя вещь",`
+ ${art(x,x.photoBg,x.light)}
+ ${rarity(x)}
+ <h2>${esc(x.brand)}</h2>
+ <p class="muted">${esc(modelName(x))}</p>
+
+ ${line("Тип",types[x.type])}
+ ${line("Подлинность",x.fake?"Реплика":"Оригинал")}
+ ${line("Состояние",x.condition+"%")}
+ ${line("Расходы",cash(x.price+x.cost))}
+ ${line("Рыночная цена",cash(value(x)))}
+ ${line("Качество фото",x.photo?x.photo+"%":"Нет")}
+ ${line("Активность TikTok",num(x.traffic))}
+
+ <button class="full pink" onclick="film(${id})">🎵 Снять видео</button>
+
+ ${x.listing?
+ `<button class="full" onclick="messages(${id})">💬 Объявление · ${cash(x.listing)}</button>
+ <button class="full gray" onclick="unlist(${id})">Снять объявление</button>`:
+
+ shelf?
+ `<button class="full gray" onclick="shelfToggle(${id})">Убрать с витрины</button>`:
+
+ `<button class="full gray" onclick="wear(${id})">${equipped(x)?"Снять":"🧍 Надеть"}</button>
+
+ ${!x.wash&&x.condition<100?
+ `<button class="full gray" onclick="restore(${id},0)">🧼 Стирка · 90 ₽</button>`:""}
+
+ ${!x.repair&&x.condition<100?
+ `<button class="full gray" onclick="restore(${id},1)">🧵 Ремонт · 250 ₽</button>`:""}
+
+ <button class="full gray" onclick="customize(${id})">🧵 Кастомизация и реставрация</button>
+ <button class="full gray" onclick="camera(${id})">📸 Сделать фото</button>
+
+ <button class="full" onclick="listing(${id})">📱 Выставить на продажу</button>
+
+ ${s.shop?
+ `<button class="full gray" onclick="shelfToggle(${id})">🏪 Добавить на витрину</button>`:""}
+
+ <button class="full gray" onclick="quickSell(${id})">
+ Быстрая продажа · ${cash(value(x)*.48)}
+ </button>`}
+ `);
+}
+
+function restore(id,r){
+ let x=get(id);
+
+ if(!x||x.listing||s.shelf.includes(id))return;
+
+ let cost=r?250:90;
+
+ if((r?x.repair:x.wash)||s.money<cost)return toast("Услуга недоступна");
+ if(!spend(1,r?30:15))return;
+
+ s.money-=cost;x.cost+=cost;
+
+ if(r)x.repair=true;else x.wash=true;
+
+ let old=x.condition;
+
+ x.condition=Math.min(100,x.condition+(r?rand(18,34):rand(10,23)));
+
+ x.photo=0;s.xp+=8;
+
+ progressQuest(4);
+
+ render();item(id);
+
+ toast("✨ Состояние +"+(x.condition-old)+"%");playSfx("pop");
+}
+
+function unequip(id){
+ Object.keys(s.outfit).forEach(k=>{
+  if(s.outfit[k]===id)delete s.outfit[k];
+ });
+}
+
+function wear(id){
+ let x=get(id);
+
+ if(!x||x.listing||s.shelf.includes(id))return;
+
+ if(equipped(x))unequip(id);
+ else s.outfit[slots[x.type]]=id;
+
+ go(4);
+}
+
+/* ФОТОГРАФИРОВАНИЕ */
+
+function camera(id){
+ let x=get(id);
+ if(!x||x.listing||s.shelf.includes(id))return;
+
+ photoBg=x.photo?x.photoBg:1;
+ photoLight=x.photo?x.light:1;
+
+ cameraScreen(id);
+}
+
+function cameraScreen(id){
+ let x=get(id);if(!x)return;
+
+ photoStart=performance.now();
+
+ modal("📸 Фотостудия",`
+ <div class="box">${art(x,photoBg,photoLight)}</div>
+
+ <p class="muted">Фон фотографии</p>
+
+ <div class="flex">
+ ${bgNames.map((t,i)=>
+ `<button class="sw ${photoBg===i?"on":""}" style="background:${bg[i]}" title="${t}"
+ onclick="photoBg=${i};cameraScreen(${id})"></button>`).join("")}
+ </div>
+ <p class="muted">${bgNames[photoBg]||""} · бонус к качеству фото +${bgBonus[photoBg]??2}</p>
+
+ <p class="muted">Освещение</p>
+ <div class="flex">
+ ${[.7,1,1.25].map((v,i)=>
+ `<button class="${photoLight===v?"":"gray"}"
+ onclick="photoLight=${v};cameraScreen(${id})">
+ ${["Тускло","Мягко","Ярко"][i]}</button>`).join("")}
+ </div>
+
+ <h3>🎯 Поймай фокус</h3>
+ <p class="muted">Нажми кнопку, когда белая линия окажется в центре зелёной зоны!</p>
+
+ <div class="focus"><div id="needle"></div></div>
+
+ <button class="full" onclick="shoot(${id})">📷 СФОТОГРАФИРОВАТЬ</button>
+ `);
+}
+
+function focusPos(){
+ return 50+48*Math.sin((performance.now()-photoStart)/380);
+}
+
+setInterval(()=>{
+ let needle=$("needle");
+ if(needle)needle.style.left=focusPos()+"%";
+},25);
+
+function shoot(id){
+ let x=get(id);
+ if(!x||!spend(0,5))return;
+
+ let accuracy=Math.max(0,1-Math.abs(focusPos()-50)/48);
+
+ x.photo=Math.min(100,Math.round(
+  20+accuracy*55+
+  (photoLight===1?9:3)+
+  (bgBonus[photoBg]??2)+
+  s.studio*3+
+  (s.decor.includes(2)?8:0)
+ ));
+
+ x.photoBg=photoBg;x.light=photoLight;playSfx("shutter");
+ s.xp+=6;
+
+ render();item(id);
+
+ toast(x.photo>=90?
+ "📸 Идеальный кадр! "+x.photo+"%":
+ "📸 Качество фотографии: "+x.photo+"%");
+}
+
+/* РЫНОК И ТОРГИ */
+
+function fame(){
+ let f=s.tt.followers;
+ return f>=1000000?.5:f>=500000?.35:
+ f>=100000?.25:f>=50000?.18:
+ f>=10000?.12:f>=1000?.07:f>=100?.03:0;
+}
+
+function trafficBoost(x){
+ return Math.min(.35,Math.log10(1+x.traffic)*.055);
+}
+
+function listing(id){
+ let x=get(id);
+
+ if(!x||x.listing||s.shelf.includes(id))return;
+
+ modal("📱 ThriftMarket",`
+ ${art(x,x.photoBg,x.light)}
+ <h2>${esc(x.brand)}</h2><p class="muted">${esc(modelName(x))}</p>
+
+ ${x.fake?'<p class="danger">В объявлении будет указано, что это реплика.</p>':""}
+
+ ${line("Рыночная цена",cash(value(x)))}
+ ${line("Качество фото",x.photo+"%")}
+ ${line("Бонус блогера","+"+Math.round(fame()*100)+"%")}
+
+ <p class="muted">Слишком дорогая вещь может долго не продаваться.</p>
+
+ <input type="number" id="ask" min="1" value="${Math.round(value(x)*1.15)}">
+
+ <button class="full" onclick="publish(${id})">Опубликовать объявление</button>
+ <button class="full gray" onclick="camera(${id})">📸 Обновить фотографию</button>
+ `);
+}
+
+function publish(id){
+ let x=get(id);
+ let price=Math.round(Number($("ask").value));
+
+ if(!x||x.listing||s.shelf.includes(id))return;
+
+ if(!Number.isFinite(price)||price<1||price>10000000)
+ return toast("Некорректная цена");
+
+ if(!spend(0,5))return;
+
+ unequip(id);x.listing=price;x.offer=null;
+
+ makeOffer(x);s.xp+=5;
+
+ render();messages(id);
+}
+
+function makeOffer(x,video=false){
+ if(!x.listing||x.offer)return;
+
+ let v=value(x);
+
+ const seasonalTypes=[[0,5,7,11],[0,6,8,11],[1,2,3,5],[1,3,4,9]];
+ const seasonalBoost=seasonalTypes[s.season||0].includes(x.type)?.10:0;
+ let chance=Math.min(.96,
+ (.32+x.photo*.004+fame()*.6+trafficBoost(x)+seasonalBoost+
+  (s.reputation-50)*.002)*
+ Math.pow(v*1.15/x.listing,1.4));
+
+ if(video)chance=Math.min(.98,chance+.12);
+
+ if(Math.random()>chance)return;
+
+ let social=video||(x.traffic>0&&Math.random()<.65);
+
+ let amount=Math.round(
+ v*rand(65,100)/100*
+ (1+x.photo*.001+s.skill*.045+fame()+trafficBoost(x)*.45+(s.reputation-50)*.0015)*
+ (s.event===6?1.2:1)
+ );
+
+ x.offer={
+  name:randomNick(),
+  amount:Math.max(1,Math.min(x.listing,amount)),
+  turns:0,social,
+  mood:pick(["Спокойный","Экономный","Щедрый","Нетерпеливый"])
+ };
+
+ if(social)s.tt.customers++;
+}
+
+function bargainChance(o,raise){
+ let mood=o.mood==="Щедрый"?12:
+ o.mood==="Нетерпеливый"?-15:
+ o.mood==="Экономный"?-8:0;
+
+ return Math.max(8,Math.min(95,
+ 88-raise*1.4-o.turns*16+s.skill*3+mood
+ ));
+}
+
+function messages(id){
+ let x=get(id);
+ if(!x||!x.listing)return;
+
+ let o=x.offer;
+
+ modal("💬 Покупатель",`
+ <h3>${esc(x.brand)} · ${cash(x.listing)}</h3>
+
+ ${o?
+ `<div class="chat">
+ <b>${esc(o.name)}</b><br>
+ ${o.social?
+ "Привет! Увидел твою находку в TikTok 🔥":
+ "Привет! Вещь ещё в наличии?"}
+ </div>
+
+ <div class="chat mine">Да, могу отправить сегодня.</div>
+
+ <div class="chat">
+ ${o.turns?"Ладно, договоримся.":"Торг уместен?"}
+ Заберу за <b>${cash(o.amount)}</b>.
+ </div>
+
+ ${line("Характер",o.mood)}
+ ${line("Прибыль",cash(o.amount-x.price-x.cost))}
+
+ <button class="full" onclick="accept(${id})">
+ 🤝 Продать за ${cash(o.amount)}
+ </button>
+ <button class="full gray" onclick="rejectOffer(${id})">Отказаться от предложения</button>
+
+ ${o.turns<3&&o.amount<x.listing?
+ `<p class="muted">Попробуй поторговаться. Покупатель может уйти.</p>
+ <div class="flex">
+ ${[5,15,25].map(r=>
+ `<button class="gray" onclick="haggle(${id},${r})">
+ +${r}%<br><small>${Math.round(bargainChance(o,r))}% шанс</small>
+ </button>`).join("")}
+ </div>`:""}`:
+
+ `<div class="empty">
+ 📭 Сообщений пока нет.<br>
+ Попробуй снять ролик или снизить цену.
+ </div>`}
+
+ <button class="full pink" onclick="film(${id})">🎵 Продвинуть через TikTok</button>
+ <button class="full red" onclick="unlist(${id})">Снять с продажи</button>
+ `);
+}
+
+function rejectOffer(id){let x=get(id);if(!x||!x.offer)return;x.offer=null;render();messages(id);toast("Ты отказался от предложения покупателя.");}
+
+function haggle(id,r){
+ let x=get(id);if(!x?.offer)return;
+
+ let o=x.offer;
+ if(o.turns>=3)return;
+
+ if(Math.random()*100<bargainChance(o,r)){
+  o.amount=Math.min(x.listing,Math.round(o.amount*(1+r/100)));
+  o.turns++;
+  toast("🤝 Покупатель согласился!");playSfx("good");
+ }else{
+  x.offer=null;
+  toast("💬 «Нет, слишком дорого!» Покупатель ушёл.");playSfx("bad");
+ }
+
+ render();messages(id);
+}
+
+function unlist(id){
+ let x=get(id);if(!x)return;
+ x.listing=0;x.offer=null;
+ render();item(id);
+}
+
+function completeSale(x,n){
+ unequip(x.id);
+
+ s.shelf=s.shelf.filter(id=>id!==x.id);
+ s.inventory=s.inventory.filter(a=>a.id!==x.id);
+
+ s.money+=n;s.revenue+=n;s.sold++;recordSale(x,n,x.offer?.social?"TikTok":"ThriftMarket");
+ s.reputation=Math.min(100,s.reputation+1); playSfx("sale");
+ s.best=Math.max(s.best,n);
+ s.xp+=22+x.k*6;
+
+ if(x.offer?.social)s.tt.sales++;
+
+ progressQuest(2);
+ progressQuest(5,n);
+
+ log("Продано: "+x.brand+" за "+cash(n));
+}
+
+function accept(id){
+ let x=get(id);
+ if(!x?.offer)return;
+
+ let n=x.offer.amount;
+
+ completeSale(x,n);closeSheet();render();
+
+ toast("💸 Получено "+cash(n));
+}
+
+function quickSell(id){
+ let x=get(id);
+
+ if(!x||x.listing||s.shelf.includes(id))return;
+
+ let n=Math.round(value(x)*.48);
+
+ completeSale(x,n);closeSheet();render();
+
+ toast("💰 Быстрая продажа: +"+cash(n));
+}
+
+/* TIKTOK */
+
+function openTikTok(){
+ tab=3;page=10;race=null;
+ closeSheet();render();window.scrollTo(0,0);
+}
+
+function tikPage(){
+ let t=s.tt;
+
+ return `<div class="tiktok">
+
+ <h2>🎵 TikTok</h2>
+ <b>@${esc(s.name||"hunter")}</b>
+
+ <div class="social">
+ <div><b>${short(t.followers)}</b><small>Подписчики</small></div>
+ <div><b>${short(t.likes)}</b><small>Лайки</small></div>
+ <div><b>${short(t.views)}</b><small>Просмотры</small></div>
+ </div>
+
+ <p>Охочусь за брендами в секондах 🛍️</p>
+
+ ${line("🔥 Популярность",t.hype+"/100")}
+
+ <div class="progress">
+ <i style="width:${t.hype}%;background:#ff4267"></i>
+ </div>
+
+ <p class="good">Бонус продаж +${Math.round(fame()*100)}%</p>
+
+ <span class="chip">🔥 В тренде: ${songs[t.trend]}</span>
+
+ <p class="muted">Сегодня опубликовано: ${t.today}/3</p>
+
+ <button class="full pink" onclick="chooseFilm()">🎬 Снять видео</button>
+ </div>
+
+ <div class="flex">
+ <button class="gray" onclick="analytics()">📊 Аналитика</button>
+ <button class="gray" onclick="advert()">🤝 Реклама</button>
+ </div>
+
+ <div class="box">
+ <b>💰 Монетизация</b>
+ ${t.followers>=10000?
+ '<p class="good">Активирована · 20 ₽ за 1000 новых просмотров</p>':
+ `<p class="muted">${num(t.followers)} / 10 000 подписчиков</p>
+ <div class="progress"><i style="width:${Math.min(100,t.followers/100)}%"></i></div>`}
+
+ ${line("Доход блогера",cash(t.earnings))}
+ ${line("Покупатели",num(t.customers))}
+ </div>
+
+ <h3>Мои ролики · ${t.posts}</h3>
+
+ ${t.videos.length?
+ `<div class="grid">
+ ${t.videos.map(v=>`
+ <div class="card" onclick="videoDetails(${v.id})">
+ ${art(v.item,v.bg)}
+ <h4>${esc(v.item.brand)}</h4>
+ <small>${topics[v.topic]}</small>
+ <div class="price" style="font-size:14px">
+ ▶ ${short(v.views)} · ❤️ ${short(v.likes)}
+ </div>
+ ${v.views>=100000?'<p style="color:#ff6e8d">🔥 В рекомендациях</p>':""}
+ </div>`).join("")}
+ </div>`:
+ '<div class="empty">Пока нет публикаций.</div>'}
+
+ <p class="muted">В профиле отображаются последние 60 роликов.</p>`;
+}
+
+function chooseFilm(){
+ if(s.tt.today>=3)return toast("Сегодня уже снято 3 ролика");
+
+ if(!s.inventory.length){
+  modal("🎬 Съёмка",`
+  <div class="empty">Сначала найди вещь!</div>
+  <button class="full" onclick="go(0)">В город</button>`);
+  return;
+ }
+
+ modal("🎬 Выбери находку",grid(s.inventory,"film"));
+}
+
+function film(id){
+ let x=get(id);if(!x)return;
+
+ if(s.tt.today>=3)return toast("Лимит: 3 ролика в день");
+
+ let topic=topics.findIndex((a,i)=>!x.filmed.includes(i));
+
+ if(topic<0)return toast("Все форматы для этой вещи уже сняты");
+
+ draft={id,topic,music:0,edit:0,format:0,bg:x.photoBg||3,caption:""};
+
+ filmScreen();
+}
+
+function videoTitle(x,f){
+ const titles=[
+  "МОЯ НОВАЯ НАХОДКА", "КУПИЛ ПОЧТИ ЗА КОПЕЙКИ", "ОРИГИНАЛ ИЛИ ПОДДЕЛКА?",
+  "СОБИРАЮ ОБРАЗ ИЗ СЕКОНДА", "РАСПАКОВКА МОЕЙ ПОКУПКИ", "РЕДКАЯ ВЕЩЬ В СЕКОНДЕ!",
+  "СМОТРИМ ДО И ПОСЛЕ", "3 СПОСОБА НОСИТЬ ЭТО", "GRWM: СОБИРАЮ ОБРАЗ",
+  "РАЗБИРАЮ ДЕТАЛИ ВЕЩИ", "СКОЛЬКО ЭТО СТОИТ?", "МОЙ THRIFT HAUL",
+  "ИЩЕМ СОКРОВИЩА В СЕКОНДЕ", "СТОИТ ЛИ ПОКУПКИ?", "POV: НАШЁЛ GRAIL",
+  "КАЧЕСТВО И ДЕТАЛИ", "СНИМАЮ НАХОДКУ", "ЧТО НАПИСАНО НА БИРКАХ?",
+  "КАК ВЕЩЬ СИДИТ НА МНЕ", "СРАВНИВАЕМ ДВЕ ВЕЩИ", "НАХОДКИ ЭТОГО ДНЯ",
+  "ЧТО МОЖНО НАЙТИ ЗА 10 МИНУТ", "ОЦЕНИТЕ МОЮ НАХОДКУ", "ЧТО ВНУТРИ ПАКЕТА?",
+  "РАЗБИРАЮ СВОЙ ГАРДЕРОБ", "ВОЗВРАЩАЕМ ВЕЩИ ЖИЗНЬ", "ОТВЕЧАЮ НА ВАШ ВОПРОС",
+  "ЭСТЕТИКА ВИНТАЖА"
+ ];
+ return titles[Number(f)]||"НОВАЯ НАХОДКА ИЗ СЕКОНДА";
+}
+function videoPreview(x,f,b,caption,views=0,likes=0,com=0,track=0,format=0){
+ let vf=videoFormats[Number(format)]||videoFormats[0];
+ return `<div class="video ${vf.kind}" style="aspect-ratio:${vf.ratio}">
+ ${art(x,b)}
+
+ <div class="vtop">${videoTitle(x,f)}</div>
+
+ <div class="vside">
+ ❤️<small>${short(likes)}</small>
+ 💬<small>${short(com)}</small>
+ ↗<small>${short(views*.006)}</small>
+ </div>
+
+ <div class="vbottom">
+ <b>@${esc(s.name||"hunter")}</b>
+ <p>${esc(caption||x.brand+" — находка дня!")} ${x.fake?"· Реплика":""}</p>
+ #секонд #thrift #находки
+ <p>🎵 ${songs[track]}</p>
+ </div>
+ </div>`;
+}
+
+function filmScreen(){
+ if(!draft)return;
+
+ let d=draft,x=get(d.id);
+ if(!x)return;
+
+ modal("🎬 Создание TikTok",`
+ ${videoPreview(x,d.topic,d.bg,d.caption,0,0,0,d.music,d.format)}
+
+ <b>Формат видео</b>
+ <select onchange="changeDraft('topic',this.value)">
+ ${topics.map((a,i)=>`
+ <option value="${i}" ${i===d.topic?"selected":""}
+ ${x.filmed.includes(i)?"disabled":""}>
+ ${a}${x.filmed.includes(i)?" ✓":""}
+ </option>`).join("")}
+ </select>
+
+ <b>Формат кадра</b>
+ <select onchange="changeDraft('format',this.value)">
+ ${videoFormats.map((a,i)=>`<option value="${i}" ${i===d.format?"selected":""}>${a.name}</option>`).join("")}
+ </select>
+
+ <b>Музыка</b>
+ <select onchange="changeDraft('music',this.value)">
+ ${songs.map((a,i)=>`
+ <option value="${i}" ${i===d.music?"selected":""}>
+ ${a}${i===s.tt.trend?" 🔥":""}</option>`).join("")}
+ </select>
+
+ <b>Монтаж</b>
+ <select onchange="changeDraft('edit',this.value)">
+ ${["Без монтажа","Быстрые переходы","Кинематографичный"].map((a,i)=>
+ `<option value="${i}" ${i===d.edit?"selected":""}>
+ ${a} · ${[15,30,60][i]} мин.</option>`).join("")}
+ </select>
+
+ <b>Фон</b>
+ <select onchange="changeDraft('bg',this.value)">
+ ${bgNames.map((a,i)=>
+ `<option value="${i}" ${i===d.bg?"selected":""}>${a}</option>`).join("")}
+ </select>
+
+ <input maxlength="100" value="${esc(d.caption)}"
+ placeholder="Подпись к видео" oninput="draft.caption=this.value">
+
+ ${line("Энергия",(1+d.edit)+" ⚡")}
+ ${line("Время",[15,30,60][d.edit]+" минут")}
+
+ <button class="full pink" onclick="publishVideo()">🚀 Опубликовать</button>
+ `);
+}
+
+function changeDraft(key,v){
+ if(!draft)return;
+ let pos=$("sheet").scrollTop;
+ draft[key]=Number(v);filmScreen();
+ $("sheet").scrollTop=pos;
+}
+
+function publishVideo(){
+ if(!draft)return;
+
+ let d=draft,x=get(d.id),t=s.tt;
+
+ if(!x||t.today>=3||x.filmed.includes(d.topic))return;
+
+ if(!spend(1+d.edit,[15,30,60][d.edit]))return;
+
+ let quality=1+d.edit*.33+s.studio*.1+x.photo*.002;
+
+ if(d.music===t.trend)quality*=1.5;
+ if(d.topic===1)quality*=1.25;
+ if(d.topic===3&&equipped(x))quality*=1.5;
+ if(d.topic===3&&s.decor.includes(5))quality*=1.3;
+ if(d.topic===4&&x.bagged)quality*=1.8;
+ if(d.topic===5)quality*=1+x.k*.18;
+ if(d.topic===6&&(x.wash||x.repair))quality*=1.8;
+ if(s.event===5)quality*=1.7;
+ if(s.decor.includes(3))quality*=1.3;
+
+ quality*=.85+t.hype*.004;
+
+ let rare=1+x.k*x.k*.16;
+ if(x.fake&&d.topic!==2)rare*=.55;
+
+ let base=rand(80,520)+Math.min(300000,t.followers*.35);
+
+ let r=Math.random();
+
+ let viral=r<.005?rand(90,260):
+ r<.05?rand(12,40):r<.23?rand(3,7):1;
+
+ let reach=Math.max(30,Math.min(8000000,
+ Math.floor(base*quality*rare*viral/(1+t.today*.25))));
+
+ let v={
+  id:++s.uid,itemId:x.id,
+  item:{
+   type:x.type,color:x.color,seen:true,
+   condition:x.condition,brand:x.brand,price:x.price,
+   base:x.base,fake:x.fake,k:x.k
+  },
+  topic:d.topic,music:d.music,edit:d.edit,format:Number(d.format)||0,bg:d.bg,
+  caption:d.caption.trim(),day:s.day,
+  views:0,likes:0,comments:0,followers:0,income:0,
+  reach,lines:[]
+ };
+
+ t.posts++;t.today++;
+ t.hype=Math.min(100,t.hype+(viral>=12?18:5));
+
+ t.videos.unshift(v);t.videos=t.videos.slice(0,60);
+
+ x.filmed.push(d.topic);
+ s.xp+=18;
+ progressQuest(3);
+
+ addViews(v,Math.floor(reach*.45));playSfx(v.views>=100000?"viral":"pop");
+
+ draft=null;render();
+
+ modal("🎉 Видео опубликовано!",`
+ ${videoPreview(v.item,v.topic,v.bg,v.caption,v.views,v.likes,v.comments,v.music,(Number(v.format)===1?1:0))}
+
+ <div class="social">
+ <div><b>${short(v.views)}</b><small>Просмотры</small></div>
+ <div><b>${short(v.likes)}</b><small>Лайки</small></div>
+ <div><b>+${short(v.followers)}</b><small>Подписчики</small></div>
+ </div>
+
+ ${v.views>=100000?'<h3 style="color:#ff7190">🔥 ТЫ В РЕКОМЕНДАЦИЯХ!</h3>':""}
+
+ <p class="muted">Ролик продолжит набирать просмотры в следующие игровые дни.</p>
+
+ ${x.offer?.social?'<p class="good">💬 Подписчик уже хочет купить вещь!</p>':""}
+
+ <button class="full pink" onclick="videoDetails(${v.id})">Статистика</button>
+ <button class="full gray" onclick="openTikTok()">Профиль</button>
+ `);
+}
+
+function addViews(v,n){
+ if(n<=0)return;
+
+ let t=s.tt;
+
+ let likes=Math.floor(n*rand(4,15)/100);
+ let com=Math.floor(n*rand(2,10)/1000*(v.topic===2?2:1));
+ let followers=Math.floor(n*rand(3,15)/1000*(v.topic===3?1.6:1));
+ let income=t.followers>=10000?Math.floor(n*.02):0;
+
+ v.views+=n;v.likes+=likes;v.comments+=com;
+ v.followers+=followers;v.income+=income;
+
+ t.views+=n;t.likes+=likes;t.comments+=com;
+ t.followers+=followers;t.earnings+=income;
+
+ s.money+=income;
+
+ t.best=Math.max(t.best,v.views);
+
+ while(v.lines.length<Math.min(10,v.comments)){
+  v.lines.push({
+   name:pick(buyers)+"_"+rand(1,999),
+   text:pick(comments)
+  });
+ }
+
+ let x=get(v.itemId);
+
+ if(x){
+  x.traffic+=Math.floor(n*(v.topic===0?1.6:1));
+
+  if(x.listing&&!x.offer)makeOffer(x,true);
+ }
+
+ if(v.views>=100000&&v.views-n<100000){
+  log("🔥 Ролик про "+v.item.brand+" набрал 100 000 просмотров!");
+ }
+}
+
+function growVideos(){
+ let t=s.tt;
+
+ let oldViews=t.views,oldFollowers=t.followers,oldIncome=t.earnings;
+
+ t.videos.forEach(v=>{
+  let age=s.day-v.day;
+
+  if(age>=1&&age<=5){
+   let n=Math.floor(v.reach*[0,.26,.14,.08,.05,.02][age]);
+
+   if(Math.random()<.025)n*=rand(3,10);
+
+   addViews(v,n);
+  }
+ });
+
+ return [t.views-oldViews,t.followers-oldFollowers,t.earnings-oldIncome];
+}
+
+function videoDetails(id){
+ let v=s.tt.videos.find(a=>a.id===id);
+ if(!v)return;
+
+ let x=get(v.itemId);
+
+ modal("🎵 Статистика",`
+ ${videoPreview(v.item,v.topic,v.bg,v.caption,v.views,v.likes,v.comments,v.music,(Number(v.format)===1?1:0))}
+
+ ${line("Просмотры",num(v.views))}
+ ${line("Лайки",num(v.likes))}
+ ${line("Комментарии",num(v.comments))}
+ ${line("Новые подписчики","+"+num(v.followers))}
+ ${line("Монетизация",cash(v.income))}
+ ${line("День публикации",v.day)}
+
+ ${x?`<button class="full" onclick="item(${x.id})">Открыть вещь</button>`:
+ '<p class="good">Вещь уже продана.</p>'}
+
+ <h3>💬 Комментарии</h3>
+
+ ${v.lines.map(c=>`
+ <div class="comment">
+ <b>@${esc(c.name)}</b><br>${esc(c.text)}
+ </div>`).join("")||"<small>Комментариев пока нет.</small>"}
+ `);
+}
+
+function analytics(){
+ let t=s.tt;
+
+ modal("📊 Аналитика",`
+ <div class="tiktok">
+ <h2>@${esc(s.name)}</h2>
+ <div class="big">${num(t.followers)}</div>
+ <small>Подписчиков</small>
+ </div>
+
+ ${line("Ролики",num(t.posts))}
+ ${line("Просмотры",num(t.views))}
+ ${line("Лайки",num(t.likes))}
+ ${line("Комментарии",num(t.comments))}
+ ${line("Лучший ролик",num(t.best))}
+ ${line("Покупатели",num(t.customers))}
+ ${line("Продажи",num(t.sales))}
+ ${line("Доход",cash(t.earnings))}
+ ${line("Бонус к цене","+"+Math.round(fame()*100)+"%")}
+ `);
+}
+
+function advert(){
+ let t=s.tt;
+ let reward=Math.min(120000,Math.round(500+t.followers*.12));
+
+ modal("🤝 Рекламная интеграция",`
+ <div class="tiktok">
+ <h2>CREATOR DEALS</h2>
+ <p>Предложения от виртуальных магазинов.</p>
+ </div>
+
+ ${t.followers<5000?
+ `<p>Нужно 5 000 подписчиков.</p>
+ ${line("Прогресс",num(t.followers)+" / 5 000")}`:
+
+ `<div class="box">
+ <b>Реклама Vintage District</b>
+ <p>Сними рекламную интеграцию для магазина.</p>
+
+ ${line("Гонорар",cash(reward))}
+ ${line("Энергия","3 ⚡")}
+ ${line("Время","60 минут")}
+ ${line("Популярность","−5")}
+
+ <button class="full pink" onclick="takeAd()" ${t.adDay===s.day?"disabled":""}>
+ ${t.adDay===s.day?"Контракт выполнен":"Принять предложение"}
+ </button>
+ </div>`}
+ `);
+}
+
+function takeAd(){
+ let t=s.tt;
+
+ if(t.followers<5000||t.adDay===s.day||!spend(3,60))return;
+
+ let reward=Math.min(120000,Math.round(500+t.followers*.12));
+
+ t.adDay=s.day;t.earnings+=reward;t.hype=Math.max(0,t.hype-5);
+
+ s.money+=reward;s.xp+=30;
+
+ log("Реклама принесла "+cash(reward));
+
+ closeSheet();render();toast("🤝 +"+cash(reward));
+}
+
+/* ОБНОВЛЕНИЯ: новые записи добавляй в начало списка. */
+const gameUpdates=[
+ ["🌍","AROUND THE WORLD 12.0 — доступны три новые страны!","Глобальное обновление: теперь можно отправиться из Перми в Майами, Варшаву и Амстердам. В каждой стране свои секонды, бренды, валюта и атмосфера. Открой плашку перелётов на карте и начни путешествие!"],
+ ["🧙","Новый персонаж: Перекуп-маг!","Только по средам, ищи в телефоне. Угадай орла или решку (3 попытки) и купи вещь за полцены."],
+ ["🎁","Mystery Box","Закрытые коробки с одеждой. Что внутри, узнаешь после покупки. Ищи в телефоне."],
+ ["👥","Продавцы","Смотри их вещи, торгуйся о скидке и читай сообщения. Ищи в телефоне."],
+ ["🏛️","Архив и история продаж","Твои самые редкие находки и все продажи теперь под рукой в телефоне."],
+ ["🛋️","Мебель для дома","Новый каталог: обставь квартиру по своему вкусу. Загляни в «Дом»."],
+ ["🐾","Питомцы","Заведи собаку, кота, попугая, хомяка или рыбку и дай ему имя."]
+];
+function updatesBanner(){
+ return `<div class="box" style="margin-top:14px"><b>Что нового</b>
+ ${gameUpdates.map((u,i)=>i===0?`<div style="display:flex;gap:11px;padding:13px;margin-top:12px;border:1px solid var(--green);border-left:4px solid var(--green);border-radius:14px;background:linear-gradient(120deg,rgba(197,255,71,.16),rgba(197,255,71,.045))">
+ <span style="font-size:25px">${u[0]}</span>
+ <div><div style="font-size:14px;font-weight:900;letter-spacing:.1px">${u[1]}</div><div style="font-size:12px;line-height:1.45;margin-top:5px;color:#e3ecd9">${u[2]}</div><div style="display:inline-block;margin-top:8px;padding:4px 8px;border-radius:7px;background:var(--green);color:#17210b;font-size:10px;font-weight:900;letter-spacing:.5px">ГЛОБАЛЬНОЕ ОБНОВЛЕНИЕ</div></div></div>`:`<div style="display:flex;gap:10px;padding-top:12px">
+ <span style="font-size:20px">${u[0]}</span>
+ <div><div style="font-size:13px;font-weight:700">${u[1]}</div><div class="muted" style="font-size:12px;line-height:1.4;margin-top:2px">${u[2]}</div></div></div>`).join("")}
+ </div>`;
+}
+
+// Случайные никнеймы покупателей, например vintage_fox или denim.kira27.
+function randomNick(){
+ const a=["vintage","thrift","denim","retro","sweet","dark","lucky","moon","y2k","archive","cozy","mr","mrs","just"];
+ const b=["fox","cat","kira","max","lord","girl","boy","panda","wolf","queen","vibe","frog","ghost","cherry"];
+ return pick(a)+pick(["_",".",""])+pick(b)+(Math.random()<.5?rand(1,99):"");
+}
+
+// Разделы покупателей и продавцов визуально разделены цветом и фоном.
+function chatSection(title,color,rows,emptyText){
+ const cls=title.includes("Покупатели")?"chat-buyers":"chat-sellers";
+ return `<section class="chat-section ${cls}" style="--chat-accent:${color}">
+ <h3 class="chat-section-title">${title}<span class="chat-section-mark">${cls==="chat-buyers"?"ПОКУПКА":"ПРОДАВЦЫ"}</span></h3>
+ <div class="chat-section-body">${rows||`<div class="empty">${emptyText}</div>`}</div></section>`;
+}
+
+/* ЧАТ: аватарка с первой буквой и пузырь сообщения. */
+function chatRow(name,meta,text,label,action){
+ const n=String(name||"?"),hue=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;
+ return `<div style="display:flex;gap:10px;align-items:flex-start;margin:14px 0">
+ <div aria-hidden="true" style="flex:0 0 40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:hsl(${hue} 35% 38%)">${esc([...n][0].toUpperCase())}</div>
+ <div style="flex:1;min-width:0">
+ <div style="font-size:12px;margin-bottom:4px"><b>${esc(n)}</b> <span class="muted">${meta}</span></div>
+ <div style="background:var(--card);border:1px solid #ffffff14;border-radius:4px 18px 18px 18px;padding:11px 13px;font-size:14px;line-height:1.45;overflow-wrap:anywhere">${text}</div>
+ <button class="gray" style="margin-top:6px;font-size:12px;padding:8px 14px" onclick="${action}">${label}</button>
+ </div></div>`;
+}
+
+/* МЕЛОЧИ: фраза мага и строчки на экране телефона. Меняются по дням, на игру не влияют. */
+const mageQuotes=[
+ "Среда — лучший день недели. Спроси любую монету.",
+ "Мне триста лет, а торговаться так и не научились.",
+ "Монета всё знает. Но тебе не скажет.",
+ "Борода седая, зато ценники свежие.",
+ "Проиграешь — не расстраивайся. Я-то не расстроюсь.",
+ "Эту куртку носил сам Мерлин. Наверное.",
+ "Колпак не продаётся. Даже не спрашивай."
+];
+const petMoods=[
+ "Скучаю. Возвращайся скорее!",
+ "Опять новая вещь? А мне вкусняшку?",
+ "Сегодня я в отличном настроении!",
+ "Всё утро охраняю твой гардероб.",
+ "Поспал на свитере. Теперь он мой.",
+ "Удачной охоты в секонде!"
+];
+function phoneRow(icon,title,text,action){
+ return `<div ${action?`onclick="${action}"`:""} style="display:flex;align-items:center;gap:10px;padding:8px 0;${action?"cursor:pointer":""}">
+ <span style="font-size:20px">${icon}</span>
+ <div style="flex:1;min-width:0;overflow-wrap:anywhere"><div style="font-size:13px;font-weight:700">${title}</div>
+ <div class="muted" style="font-size:12px;line-height:1.4;margin-top:2px">${text}</div></div>
+ ${action?'<span class="muted">›</span>':""}</div>`;
+}
+function phoneExtras(count){
+ const pet={dog:"🐶",cat:"🐱",parrot:"🦜",hamster:"🐹",fish:"🐠"}[s.petChoice];
+ let h=phoneRow("💬","Сообщения",count?"Новых: "+count:"Новых нет","appPage(2)");
+ if(mageOpen()&&mageLeft())h+=phoneRow("🧙","Маг сегодня принимает","Осталось попыток: "+mageLeft(),"openMage()");
+ if(pet)h+=phoneRow(pet,esc(s.petName||"Питомец"),petMoods[s.day%petMoods.length]);
+ return `<div class="box" style="margin:0 0 12px">${h}</div>`;
+}
+
+/* ПЕРЕКУП-МАГ */
+
+const mageArt=`<svg viewBox="0 0 200 220" role="img" aria-label="Старый колдун с седой бородой в колпаке" style="height:230px;max-width:100%">
+<path d="M30 220Q45 135 100 130Q155 135 170 220Z" fill="#41306b"/>
+<circle cx="100" cy="98" r="36" fill="#e8b894"/>
+<path d="M64 98Q55 160 100 205Q145 160 136 98Q122 125 100 118Q78 125 64 98Z" fill="#d5d8dc"/>
+<path d="M76 117Q90 106 100 116Q110 106 124 117Q110 126 100 121Q90 126 76 117Z" fill="#f4f5f6"/>
+<circle cx="87" cy="92" r="4" fill="#222"/><circle cx="113" cy="92" r="4" fill="#222"/>
+<path d="M76 83Q87 76 96 84M104 84Q113 76 124 83" stroke="#eee" stroke-width="5" fill="none"/>
+<path d="M97 93Q92 112 103 112" stroke="#b9845f" stroke-width="4" fill="none"/>
+<path d="M52 72Q78 45 112 4Q116 40 148 72Z" fill="#584095"/>
+<ellipse cx="100" cy="72" rx="56" ry="10" fill="#6d52b5"/>
+<path d="M100 32l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd35a"/>
+</svg>`;
+
+// Маг играет только по средам, 3 броска каждую среду. Всё сохраняется.
+const MAGE_TRIES=3;
+// Шансы редкости в процентах: COMMON…EPIC вместе 50, LEGENDARY…GRAIL вместе 50.
+const mageOdds=[18,14,11,7,30,13,5.5,1.5];
+function mageToday(){return s.mage&&s.mage.day===s.day?s.mage:null}
+function mageLeft(){return Math.max(0,MAGE_TRIES-(s.mageDay===s.day?s.mageUsed||0:0))}
+function mageOffer(){const m=mageToday();return !!(m&&m.item&&!m.bought)}
+function mageOpen(){return weekday().toLowerCase().startsWith("ср")}
+
+function openMage(){
+ if(!mageOpen())return toast("🧙 Маг сейчас недоступен. Он принимает только по средам.");
+ appPage(20);
+}
+
+let mageSpin=false,mageReveal=false;
+function mageCoin(result){
+ const face='position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff0a8,#d9a11f);border:6px solid #b98513;color:#5a3b00;font-weight:900;font-size:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden';
+ return `<style>@keyframes mageSpin{0%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-90px) rotateY(1080deg)}100%{transform:translateY(0) rotateY(${result==="Орёл"?2160:2340}deg)}}</style>
+ <div class="box" id="mageCoinBox" style="position:relative;height:340px;text-align:center"><div style="position:absolute;left:0;right:0;top:calc(50% - 65px);perspective:700px">
+ <div style="position:relative;width:130px;height:130px;margin:auto;transform-style:preserve-3d;animation:mageSpin 2.2s ease-in-out forwards">
+ <div style="${face}"><span style="font-size:48px">🦅</span>Орёл</div>
+ <div style="${face};transform:rotateY(180deg)"><span style="font-size:48px">5</span>Решка</div>
+ </div></div><p style="position:absolute;left:0;right:0;bottom:12px">Монета в воздухе…</p></div>`;
+}
+
+// Вспышка и фиолетовый дым при выигрыше, играют один раз.
+function mageSmoke(){
+ return `<div class="mage-fx" aria-hidden="true">${[[20,30],[75,25],[50,50],[25,70],[80,72],[55,18],[45,82]].map((p,i)=>`<i style="left:${p[0]}%;top:${p[1]}%;animation-delay:${i*.08}s"></i>`).join("")}<b></b></div>`;
+}
+
+function mageItem(){
+ let r=Math.random()*100,k=0;
+ while(k<7&&r>=mageOdds[k]){r-=mageOdds[k];k++}
+ const tier=tiers[k];
+ const x=generate(0,false);
+ Object.assign(x,{k,brand:pick(tier[2]),base:rand(tier[3],tier[4]),condition:rand(70,100),fake:false,verified:true,seen:true,cost:0});
+ x.price=Math.round(value(x)*.5);
+ return x;
+}
+
+function mageFlip(side){
+ if(mageSpin||!mageOpen()||!mageLeft()||mageOffer())return;
+ s.mageUsed=MAGE_TRIES-mageLeft()+1;s.mageDay=s.day;
+ const result=Math.random()<.5?"Орёл":"Решка";
+ s.mage={day:s.day,side,result,item:side===result?mageItem():null,bought:false};
+ mageSpin=true;
+ render();
+ $("mageCoinBox")?.scrollIntoView({block:"center"});
+ setTimeout(()=>{
+  mageSpin=false;
+  playSfx(side===result?"good":"bad");
+  if(page===20){mageReveal=side===result;render();mageReveal=false;
+   $("mageWin")?.scrollIntoView({block:"center",behavior:"smooth"});toast("Выпало: "+result+(side===result?" · Угадал!":" · Не угадал"))}
+ },2600);
+}
+
+function mageDecline(){
+ if(!mageOffer())return;
+ s.mage.item=null;s.mage.declined=true;render();
+}
+
+function mageBuy(){
+ const m=mageToday();
+ if(!m||!m.item||m.bought)return;
+ if(s.inventory.length>=capacity())return toast("Гардероб заполнен");
+ if(!pay(m.item.price))return;
+ m.bought=true;
+ s.inventory.push(m.item);s.found++;progressQuest(1);s.xp+=12;
+ log("Покупка у перекупа-мага: "+m.item.brand+" "+m.item.model+" за "+cash(m.item.price));
+ playSfx("buy");render();toast("🧙 Вещь в гардеробе");
+}
+
+function magePage(){
+ if(!mageOpen())return '<div class="empty">🧙 Маг сейчас недоступен. Он принимает только по средам.</div>';
+ const m=mageToday();
+ let h=`<div class="hero" style="text-align:center;background:linear-gradient(160deg,#1d1838,#4a2d63)">
+ <h2>Перекуп-маг</h2>${mageArt}
+ <p>«Угадаешь монету — отдам вещь за полцены»</p>
+ <p class="muted" style="font-size:12px">${mageQuotes[Math.floor(s.day/7)%mageQuotes.length]}</p></div>`;
+ h+=`<div class="box">${line("Попыток в среду",mageLeft()+" из "+MAGE_TRIES)}</div>`;
+ if(mageSpin)return h+mageCoin(m.result);
+ if(m)h+=`<div class="box"><b>Выпало: ${m.result}</b><p>Твой выбор: ${m.side}. ${m.side===m.result?"Угадал!":"Не угадал."}${m.declined?" От вещи отказался.":""}</p></div>`;
+ const x=m&&m.item;
+ if(x)h+=`<div class="box ${mageReveal?"mage-win":""}" id="mageWin">${mageReveal?mageSmoke():""}${art(x,0,1)}${rarity(x)}<h3>${esc(x.brand)} · ${esc(modelName(x))}</h3>
+ ${line("Состояние",x.condition+"%")}${line("Рыночная цена",cash(value(x)))}${line("Цена мага",cash(x.price))}
+ <button class="full" onclick="mageBuy()" ${m.bought?"disabled":""}>${m.bought?"Куплено":"Купить за "+cash(x.price)}</button>
+ ${m.bought?"":'<button class="full gray" onclick="mageDecline()">Отказаться</button>'}</div>`;
+ if(mageOffer())return h;
+ if(!mageLeft())return h+`<div class="empty">Попытки на сегодня кончились. Приходи в следующую среду.</div>`;
+ return h+`<div class="box"><b>Орёл или решка?</b><div class="flex" style="margin-top:10px">
+ <button onclick="mageFlip('Орёл')">🦅 Орёл</button>
+ <button onclick="mageFlip('Решка')">🪙 Решка</button></div></div>`;
+}
+
+/* ТЕЛЕФОН */
+
+function phone(){
+ if(page===0){
+  let count=s.inventory.filter(x=>x.offer).length+(s.sellerMessages||[]).filter(x=>!x.read).length;
+
+  return `<div class="hero" style="background:linear-gradient(135deg,#263947,#49345c)">
+  <div style="font-size:44px;font-weight:900">${clock()}</div>
+  <p>${weekday()} · День ${s.day} · ${weather[s.weather]}</p>
+  </div>
+  ${phoneExtras(count)}
+
+  <div class="phonegrid">
+  ${[
+   ["🛒","Market"],["💬","Сообщения"],["📸","Камера"],
+   ["💳","Банк"],["📚","Коллекция"],["🏆","Награды"],
+   ["📊","Навыки"],["📰","Новости"],["🎵","TikTok"],
+   ["⚙️","Настройки"],["🎯","Задания"],["🏪","Магазин"],
+   ["🧺","Блошиный рынок"],["👥","Продавцы"],["📰","Рекомендации"],
+   ["🏛️","Архив"],["📜","История"],["🎁","Mystery Box"],
+   ["🧙","Перекуп-маг"]
+  ].map((a,i)=>i===1?"":`
+  <button class="appicon"
+  style="${i===8?"background:#371f2c;border-color:#a83757":""}"
+  onclick="${i===11?"myShop()":i===18?"openMage()":i===19?"appPage(21)":`appPage(${i===8?10:i===9?9:i>=12?i:i+1})`}">
+  <span>${a[0]}</span>${a[1]}</button>`).join("")}
+  </div>
+
+  ${updatesBanner()}
+
+  `;
+ }
+
+ let h='<button class="gray" onclick="appPage(0)">← Телефон</button>';
+
+ if(page===1){
+  h+='<h2>ThriftMarket</h2>';
+
+  h+=s.inventory.filter(x=>x.listing).map(x=>`
+  <div class="box">
+  ${art(x,x.photoBg,x.light)}
+  <h3>${esc(x.brand)} ${x.fake?"· Реплика":""}</h3>
+  ${line("Цена",cash(x.listing))}
+  <button class="full" onclick="messages(${x.id})">
+  ${x.offer?"💬 Есть покупатель":"Посмотреть объявление"}
+  </button></div>`).join("")||
+  '<div class="empty">Пока нет объявлений.</div>';
+
+  h+='<button class="full" onclick="go(2)">Выбрать вещь для продажи</button>';
+ }
+
+ if(page===2){
+  h+='<h2>Сообщения</h2>';
+
+  s.inventory.forEach(x=>{if(x.offer&&buyers.includes(x.offer.name))x.offer.name=randomNick()});
+  const buyerMessages=s.inventory.filter(x=>x.offer).map(x=>chatRow(x.offer.name,x.offer.social?"из TikTok":"",`Здравствуйте! Возьму «<b>${esc([x.brand,x.model].filter(Boolean).join(" "))}</b>» за <b>${cash(x.offer.amount)}</b>.`,"Ответить",`messages(${x.id})`)).join("");
+  const sellerMessages=(s.sellerMessages||[]).map((m,i)=>({m,i})).filter(({m})=>!m.read).map(({m,i})=>{
+   const safeText=esc(m.text);
+   const itemName=m.itemName||"";
+   const safeItem=esc(itemName);
+   const highlighted=safeItem&&safeText.includes(safeItem)?safeText.replace(safeItem,`<b>${safeItem}</b>`):safeText;
+   return chatRow(rivals[m.seller]?.[0]||"Продавец","День "+m.day,highlighted,"Открыть профиль продавца",`openSellerMessage(${i})`);
+  }).join("");
+  h+=chatSection("🛍️ Покупатели","#75ed8a",buyerMessages,"Нет предложений от покупателей.")+chatSection("🏷️ Сообщения от продавцов","#f1f3f1",sellerMessages,"Пока нет сообщений от продавцов.");
+ }
+
+ if(page===3){
+  h+='<h2>Камера</h2>'+
+  grid(s.inventory.filter(x=>!x.listing&&!s.shelf.includes(x.id)),"camera");
+ }
+
+ if(page===4){
+  h+=`<div class="hero">
+  <span class="tag">THRIFT BANK</span>
+  <h2>${cash(s.money)}</h2>
+  <p>${esc(s.name)}</p>
+  </div>
+
+  <div class="box">
+  ${line("Продано вещей",s.sold)}
+  ${line("Выручка",cash(s.revenue))}
+  ${line("Доход блогера",cash(s.tt.earnings))}
+  ${line("Лучшая продажа",cash(s.best))}
+  ${line("Вещей осмотрено",s.found)}
+  ${line("Задолженность",cash(s.debt))}
+  ${line("Уровень",level())}
+  <button class="full" onclick="appPage(16)">📜 История продаж · ${s.salesHistory.length}</button>
+  </div>
+
+  <div class="box">
+  <b>Цель — миллион</b>
+  <p>${cash(s.money)} / 1 000 000 ₽</p>
+  <div class="progress">
+  <i style="width:${Math.min(100,s.money/10000)}%"></i>
+  </div></div>`;
+ }
+
+ if(page===5){
+  h+=`<h2>Коллекция · ${s.collection.length}</h2>`;
+
+  tiers.forEach(t=>{
+   h+=`<div class="box">
+   <b style="color:${t[1]}">${t[0]}</b>
+   <p>${t[2].map(b=>s.collection.includes(b)?"✅ "+b:"🔒 ???").join("<br>")}</p>
+   </div>`;
+  });
+ }
+
+ if(page===6){
+  h+='<h2>Достижения</h2>';
+
+  achievements.forEach((a,i)=>{
+   let done=a[1](s),claimed=s.claimed.includes(i);
+
+   h+=`<div class="box">
+   <b>${claimed?"🏆":done?"🎁":"🔒"} ${a[0]}</b>
+   <p class="good">${cash(a[2])}</p>
+
+   <button class="full ${done?"":"gray"}"
+   ${!done||claimed?"disabled":""}
+   onclick="claim(${i})">
+   ${claimed?"Получено":done?"Забрать":"Не выполнено"}
+   </button></div>`;
+  });
+ }
+
+ if(page===7)h+=skills();
+
+ if(page===8){
+  h+='<h2>Новости</h2>'+
+  s.log.map(t=>`<div class="box">${esc(t)}</div>`).join("");
+ }
+
+ if(page===9){
+  h+=`<h2>Настройки</h2>
+
+  <div class="box">
+  <b>AROUND THE WORLD 12.0</b>
+  <p>${storageOK?"Автосохранение активно.":"Браузер не разрешает автосохранение."}</p>
+
+  <h3>Цветовая тема</h3>
+  <p class="muted">Выбери основной цвет и оформление приложения.</p>
+  <div class="flex" style="gap:7px;margin:12px 0">
+  ${themes.map((t,i)=>`<button onclick="setTheme(${i})" style="flex:1;min-width:76px;background:${t.primary};color:#171717;border:3px solid ${s.theme===i?"white":"transparent"};padding:10px 5px;font-size:11px">${s.theme===i?"✓ ":""}${t.name}</button>`).join("")}
+  </div>
+  <button class="full gray" onclick="createCharacter()">Изменить персонажа</button>
+  <button class="full gray" onclick="toggleSound()">🔊 Звуки и вибрация: ${s.sound?"включены":"выключены"}</button>
+  <button class="full gray" onclick="exportSave()">💾 Сохранить прогресс</button>
+  <button class="full gray" onclick="importSave()">📂 Загрузить прогресс</button>
+  <button class="full red" onclick="resetConfirm()">Удалить прогресс</button>
+  </div>`;
+ }
+
+ if(page===16){
+  const history=Array.isArray(s.salesHistory)?s.salesHistory:[];
+  h+='<h2>📜 История продаж</h2>';
+  h+=`<div class="box">${line("Всего продаж",s.sold)}${line("Общая выручка",cash(s.revenue))}${line("Записей в истории",history.length)}</div>`;
+  h+=history.length?history.map((sale,i)=>`<div class="box">
+   <div class="row"><b>${esc(sale.brand||"Без бренда")}</b><b class="good">+${cash(sale.amount||0)}</b></div>
+   <p>${esc(sale.model||"Вещь")}</p>
+   <small>День ${Number(sale.day)||1} · ${esc(sale.time||"Время неизвестно")} · ${esc(sale.channel||"Продажа")}${sale.fake?" · Реплика":""}</small>
+  </div>`).join(""):'<div class="empty">Продаж пока нет. Когда продашь первую вещь, она появится здесь.</div>';
+ }
+
+ if(page===10)h+=tikPage();
+
+ if(page===11)h+=questHTML();
+ if(page===12)h+=fleaHTML();
+ if(page===13)h+=rivalsHTML();
+ if(page===14)h+=feedHTML();
+ if(page===15)h+=archivePage();
+ if(page===17)h+=mysteryBoxesPage();
+ if(page===19)h+=furniturePage();
+ if(page===20)h+=magePage();
+
+ return h;
+}
+
+function archivePage(){
+ const allEntries=Array.isArray(s.archive)?s.archive:[];
+ const archiveRank={LEGENDARY:4,MYTHIC:5,SECRET:6,GRAIL:7};
+ const entries=allEntries.filter(e=>(archiveRank[String(e.rarity||"").toUpperCase()]??-1)>=4);
+ const brands=[...new Set(entries.map(e=>e.brand).filter(Boolean))];
+ const researched=entries.filter(e=>e.verified).length;
+ let h=`<div class="hero" style="background:linear-gradient(135deg,#263a3c,#51405f)">
+  <span class="tag">PET OWNER · RESEARCH</span>
+  <h2>🏛️ Fashion Archive</h2>
+  <p>Личная база найденных винтажных вещей и изученных моделей.</p>
+  <div class="row"><div><b style="font-size:24px">${entries.length}</b><small>Записей</small></div><div><b style="font-size:24px">${brands.length}</b><small>Брендов</small></div><div><b style="font-size:24px">${researched}</b><small>Изучено</small></div></div>
+ </div>`;
+ h+=`<div class="box"><b>Как пополняется архив</b><p class="muted">Здесь отображаются только вещи редкости LEGENDARY и выше: LEGENDARY, MYTHIC, SECRET и GRAIL. Более низкие категории не показываются. Продажа вещи не удаляет её архивную запись.</p></div>`;
+ if(!entries.length)return h+'<div class="empty">Пока нет архивных находок уровня LEGENDARY или выше. Ищи редкие вещи в секондах.</div>';
+ h+=`<h3>Архивные записи</h3>`;
+ h+=entries.slice().reverse().map(e=>{
+  const brand=esc(e.brand||'Без бренда'),model=esc(e.model||'Vintage Piece');
+  const status=e.verified?'<span class="good">✓ Изучено</span>':'<span class="muted">◷ Требует изучения</span>';
+  const type=types[e.type]||'Одежда';
+  return `<div class="box"><div class="row"><b>${brand}</b>${status}</div><h3 style="margin:8px 0">${model}</h3><p class="muted">${esc(type)} · ${esc(e.size||'Размер неизвестен')} · День ${Number(e.day)||1}</p><div class="flex"><span class="tag">${e.rarity||'Обычная находка'}</span>${e.fake?'<span class="tag">Реплика</span>':''}</div><p class="muted" style="font-size:12px;margin-top:10px">${e.verified?'Запись дополнена результатом экспертизы.':'Запись создана после первого осмотра.'}</p></div>`;
+ }).join('');
+ return h;
+}
+
+const mysteryBoxTypes=[
+ {id:"starter",name:"STARTER BOX",subtitle:"Небольшая коробка для начала охоты",price:4500,count:2,emoji:"📦",tone:"#344638"},
+ {id:"street",name:"STREET BOX",subtitle:"Больше вещей и шанс на интересную находку",price:12500,count:3,emoji:"🧥",tone:"#3d354d"},
+ {id:"archive",name:"ARCHIVE BOX",subtitle:"Самая большая коробка с четырьмя случайными вещами",price:29000,count:4,emoji:"💎",tone:"#4a3c2a"}
+];
+function ensureMysteryBoxState(){
+ if(!Number.isFinite(s.mysteryBoxDay)||s.mysteryBoxDay!==s.day){
+  s.mysteryBoxDay=s.day;s.mysteryBoxBought=[];save();
+ }
+ if(!Array.isArray(s.mysteryBoxBought))s.mysteryBoxBought=[];
+}
+function mysteryBoxesPage(){
+ ensureMysteryBoxState();
+ const total=mysteryBoxTypes.reduce((n,b)=>n+b.count,0);
+ let h=`<div class="hero mystery-hero"><span class="tag">DAILY DROP</span><h2>🎁 Mystery Boxes</h2><p>Три закрытые коробки с одеждой. Содержимое узнаешь только после покупки.</p><div class="row"><b>День ${s.day}</b><span class="muted">Обновление каждый игровой день</span></div></div>`;
+ h+=`<div class="box"><b>Как это работает</b><p class="muted">В каждой коробке случайные вещи, сгенерированные по обычным правилам игры. Редкость и подлинность заранее не раскрываются. Все найденные вещи попадают в гардероб и при необходимости проходят обычную проверку.</p></div>`;
+ h+=mysteryBoxTypes.map(b=>{
+  const bought=s.mysteryBoxBought.includes(b.id),price=b.price;
+  return `<div class="box mystery-card"><div class="mystery-cover" style="background:linear-gradient(135deg,${b.tone},#1c211e)"><span>${b.emoji}</span><b>${b.name}</b><small>CONTENTS UNKNOWN</small></div><h3>${b.name}</h3><p class="muted">${b.subtitle}</p><div class="line"><span>Количество вещей</span><b>${b.count}</b></div><div class="line"><span>Цена</span><b>${cash(price)}</b></div><button class="full" onclick="openMysteryBox('${b.id}')" ${bought?"disabled":""}>${bought?"Уже открыта сегодня":"Купить и открыть"}</button></div>`;
+ }).join("");
+ h+=`<p class="muted" style="text-align:center">Каждую коробку можно купить один раз за игровой день. Всего сегодня доступно до ${total} вещей.</p>`;
+ return h;
+}
+function openMysteryBox(id){
+ ensureMysteryBoxState();
+ const box=mysteryBoxTypes.find(b=>b.id===id);
+ if(!box)return;
+ if(s.mysteryBoxBought.includes(id))return toast("Эта коробка уже открыта сегодня");
+ if(s.inventory.length+box.count>capacity())return toast("Не хватает места в гардеробе для всех вещей из коробки");
+ const price=box.price;
+ if(!pay(price))return;
+ const items=[];
+ for(let n=0;n<box.count;n++){
+  const x=generate(0,true);
+  x.seen=true;x.cost=Math.round(price/box.count);x.price=x.cost;
+  items.push(x);
+ }
+ s.inventory.push(...items);s.found+=items.length;s.xp+=items.length*5;
+ progressQuest(1,items.length);
+ s.mysteryBoxBought.push(id);
+ log(`Открыта ${box.name}: получено ${items.length} вещей.`);
+ save();render();playSfx("find");
+ const cards=items.map(x=>`<div class="box mystery-reveal-item">${art(x,0,1)}<div class="row"><b>${esc(x.brand)}</b><span class="tag">${tiers[x.k][0]}</span></div><h3>${esc(modelName(x))}</h3><p class="muted">${esc(types[x.type]||"Одежда")} · ${esc(x.size)} · Состояние ${x.condition}%</p><p class="muted">Подлинность можно проверить обычным способом.</p></div>`).join("");
+ modal(`🎁 ${box.name} открыта!`,`<div class="hero"><h2>Внутри ${items.length} ${items.length===1?"вещь":items.length<5?"вещи":"вещей"}!</h2><p>Все находки уже добавлены в твой гардероб.</p></div>${cards}<button class="full" onclick="closeSheet();go(2)">Перейти в гардероб</button>`);
+}
+
+
+function appPage(n){
+ if(isAbroad()&&n===19)return toast("🏨 Мебель и оформление доступны только в доме в Перми.");
+ page=n;render();window.scrollTo(0,0);
+}
+
+function openPetMenu(){
+ tab=3;page=18;closeSheet();render();window.scrollTo(0,0);
+}
+
+function claim(i){
+ let a=achievements[i];
+
+ if(!a||!a[1](s)||s.claimed.includes(i))return;
+
+ s.claimed.push(i);s.money+=a[2];playSfx("good");
+
+ render();toast("🏆 +"+cash(a[2]));
+}
+
+const upgrades=[
+ ["lens","🔍 Эксперт",550,"Экспертиза дешевле на 50 ₽"],
+ ["pack","🎒 Рюкзак",900,"+5 мест в гардеробе"],
+ ["skill","🤝 Торговля",1500,"Повышает цены и шанс успешного торга"],
+ ["studio","📸 Студия",2500,"Улучшает фото и охваты роликов"],
+ ["speed","🏃 Реакция",1300,"+2 секунды до захвата вещи конкурентом"]
+];
+
+function skills(){
+ return '<h2>Прокачка</h2>'+
+ upgrades.map((a,i)=>`
+ <div class="box">
+ <b>${a[1]} · ${s[a[0]]}/5</b>
+ <p class="muted">${a[3]}</p>
+ <button class="full" onclick="upgrade(${i})">
+ ${s[a[0]]>=5?"Максимум":cash((s[a[0]]+1)*a[2])}
+ </button></div>`).join("");
+}
+
+function upgrade(i){
+ let a=upgrades[i],k=a[0];
+
+ if(s[k]>=5)return toast("Максимальный уровень");
+
+ if(!pay((s[k]+1)*a[2]))return;
+
+ s[k]++;render();toast("🚀 Улучшение куплено!");
+}
+
+/* КВАРТИРА */
+
+function room(){
+ // Предметы распределены по двум боковым зонам: центр остаётся свободным для персонажа.
+ let pos=[
+ [68,66],[79,42],[4,9],[72,34],[4,39],[79,8]
+ ];
+
+ let wall=roomWalls[s.wallColor]||roomWalls[0];
+ let floor=roomFloors[s.floorColor]||roomFloors[0];
+ let h=`<div class="room" style="background:linear-gradient(${wall.color} 0 70%,${floor.color} 70%)">`;
+
+ h+=`<div class="furniture room-bed"><svg viewBox="0 0 180 130" role="img" aria-label="Кровать" xmlns="http://www.w3.org/2000/svg"><ellipse cx="90" cy="112" rx="78" ry="9" fill="#000" opacity=".2"/><rect x="20" y="49" width="140" height="52" rx="10" fill="#76543d"/><rect x="27" y="35" width="126" height="54" rx="12" fill="#d5d0c3"/><rect x="33" y="42" width="55" height="27" rx="8" fill="#f0ece3"/><rect x="94" y="42" width="53" height="27" rx="8" fill="#f0ece3"/><path d="M28 86H153" stroke="#9b7658" stroke-width="5"/><path d="M32 98V111M148 98V111" stroke="#5d4635" stroke-width="8" stroke-linecap="round"/></svg></div>`;
+
+ s.decor.forEach(i=>{
+  h+=`<div class="furniture room-item item-${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%">${furnitureArt(i)}</div>`;
+ });
+
+ h+=avatar()+petRoom()+"</div>";
+ return h;
+}
+
+const petTypes={
+ dog:{name:"Собачка",emoji:"🐶"},cat:{name:"Кошка",emoji:"🐱"},parrot:{name:"Попугай",emoji:"🦜"},hamster:{name:"Хомяк",emoji:"🐹"},fish:{name:"Рыбка",emoji:"🐠"}
+};
+function petRoom(){
+ if(!s.petChoice)return "";
+ if(s.petChoice==="fish")return `<div class="pet-companion fish" aria-label="Аквариум с рыбкой"><svg viewBox="0 0 100 100" role="img"><circle cx="50" cy="50" r="44" fill="#8edcff" fill-opacity=".2" stroke="#bceeff" stroke-width="4"/><ellipse cx="50" cy="83" rx="31" ry="6" fill="#7bc8d8" fill-opacity=".55"/><path d="M27 67Q50 78 73 67" fill="none" stroke="#d5f7ff" stroke-width="2"/><text x="50" y="61" font-size="38" text-anchor="middle">🐠</text><circle cx="31" cy="27" r="5" fill="#fff" fill-opacity=".7"/><circle cx="43" cy="18" r="3" fill="#fff" fill-opacity=".6"/></svg></div>`;
+ return `<div class="pet-companion" aria-label="${petTypes[s.petChoice].name}"><span class="pet-emoji">${petTypes[s.petChoice].emoji}</span></div>`;
+}
+function petPage(){
+ if(!s.petChoice){
+  return `<h2>🐾 Выбери питомца</h2><div class="hero"><b>Важно: питомца можно выбрать только один раз.</b><p>После выбора заменить его другим будет нельзя.</p></div><div class="pet-choice-grid">${Object.entries(petTypes).map(([key,p])=>`<button class="pet-choice" onclick="choosePet('${key}')"><span class="pet-emoji">${p.emoji}</span>${p.name}</button>`).join("")}</div>`;
+ }
+ const p=petTypes[s.petChoice];
+ return `<h2>🐾 Мой питомец</h2><div class="pet-profile"><span class="pet-emoji">${p.emoji}</span><div><b>${esc(s.petName||p.name)}</b><p class="muted">${p.name} · твой единственный питомец</p></div></div>${s.petNameChosen?"":`<div class="box"><label for="petNameInput">Имя питомца</label><input id="petNameInput" maxlength="20" value="" placeholder="Напиши имя" style="width:100%;margin:8px 0"/><button class="full" onclick="savePetName()">Сохранить имя</button></div>`}<p class="muted">Питомец всегда будет рядом с персонажем в жилище. Выбор питомца изменить нельзя.</p>`;
+}
+function choosePet(key){
+ if(s.petChoice)return toast("Питомец уже выбран — выбор только один раз.");
+ if(!petTypes[key])return;
+ s.petChoice=key;s.petName="";save();render();toast("🐾 Питомец выбран!");
+}
+function savePetName(){
+ if(!s.petChoice||s.petNameChosen)return;
+ const input=$("petNameInput");
+ const name=String(input?.value||"").trim().slice(0,20);
+ if(!name)return toast("Введи имя питомца перед сохранением.");
+ s.petName=name;s.petNameChosen=true;save();render();toast("🐾 Имя питомца сохранено! Изменить его больше нельзя.");
+}
+
+function hotelPage(){
+ const c=cities[s.city||0];
+ return `<div class="row"><h2>🏨 Отель · ${esc(c.name)}</h2><span class="tag">ВРЕМЕННОЕ ЖИЛЬЁ</span></div>
+ <div class="room" style="background:linear-gradient(#8a8275 0 70%,#594b40 70%);min-height:230px;position:relative;overflow:hidden">
+ <div style="position:absolute;left:8%;top:9%;width:30%;height:43%;background:linear-gradient(135deg,#9cc4d4,#dce8e7);border:8px solid #554d45;border-radius:5px;box-shadow:0 5px 18px #0005"></div>
+ <div style="position:absolute;right:7%;bottom:16%;width:48%;height:32%;background:#ddd5c5;border:9px solid #604b3d;border-radius:12px 12px 5px 5px;box-shadow:0 9px 16px #0005"></div>
+ <div style="position:absolute;right:12%;bottom:48%;width:38%;height:12%;background:#f1e8d8;border-radius:9px"></div>
+ <div style="position:absolute;left:44%;bottom:8%;transform:translateX(-50%)">${avatar()}</div>
+ </div>
+ <div class="hero"><span class="tag">${c.flag} ${esc(c.country)}</span><h2>Ты остановился в отеле</h2><p>Твой дом и питомец остались в Перми. Здесь доступен только гостиничный номер — без покупки мебели, смены обоев и пола или улучшения жилья.</p></div>
+ <div class="box"><b>🛎️ Проживание</b>${line("Аренда за игровой день",cash(hotelRent()))}<p class="muted">Стоимость отеля зависит от страны и твоего текущего баланса. Оплата списывается автоматически при завершении игрового дня.</p></div>
+ <button class="full" onclick="nextDay()">🌙 Остаться в отеле · завершить день</button>`;
+}
+
+function home(){
+ if(isAbroad())return hotelPage();
+ let rooms=["Комната в общаге","Студия","Квартира","Лофт","Пентхаус"];
+
+ return `<div class="row">
+ <h2>${esc(s.name||"Охотник")}</h2>
+ <button class="gray" onclick="createCharacter()">✎ Изменить</button>
+ </div>
+
+ ${room()}
+
+ <div class="box">
+ <b>👕 Твой образ</b>
+
+ <p>${Object.values(s.outfit).map(id=>get(id)).filter(Boolean)
+ .map(x=>`<span class="chip">${esc(x.brand)}</span>`).join("")||
+ "Базовый комплект"}</p>
+
+ <button class="full gray" onclick="go(2)">Открыть гардероб</button>
+ <button class="full pink" onclick="chooseFilm()">Снять TikTok</button>
+ </div>
+
+ <div class="box">
+ <b>🏠 ${rooms[s.home]}</b>
+
+ ${line("Мест в гардеробе",capacity())}
+ ${line("Аренда жилья в день",cash(rent()))}
+ ${line("Куплено мебели",s.decor.length+"/6")}
+
+ <button class="full gray" onclick="appPage(19)">🛋️ Выбрать мебель</button>
+ <button class="full gray" onclick="decorateRoom()">🎨 Изменить стены и пол</button>
+
+ ${s.home<4?
+ `<button class="full" onclick="newHome()">Улучшить жильё ·
+ ${cash([6000,25000,85000,250000][s.home])}</button>`:""}
+ </div>
+
+ <div class="box pet-home-section">
+ ${petPage()}
+ </div>
+
+ <button class="full" onclick="nextDay()">🌙 Спать до утра</button>
+ <button class="full gray" onclick="rest()">☕ Отдохнуть · 60 минут</button>
+ <button class="full gray" onclick="eat()">🍲 Поесть · ${cash(dynamicPrice(350))} · +5 энергии</button>
+
+ <button class="full gray" onclick="job()" ${s.job?"disabled":""}>
+ ${s.job?"Подработка выполнена":"📦 Подработка · +450 ₽"}
+ </button>
+
+ <button class="full gray" onclick="myShop()">🏪 Собственный магазин</button>`;
+}
+
+// Аренда жилья и содержание собственного магазина считаются отдельно.
+function isAbroad(){return (s.city||0)!==0;}
+function hotelRent(){
+ // Отель дороже в туристических направлениях; стоимость масштабируется с капиталом игрока.
+ const base=({1:2400,2:1500,3:1900})[s.city]||1500;
+ return dynamicPrice(base);
+}
+function rent(){
+ return dynamicPrice([350,650,1100,1900,3200][s.home]);
+}
+function shopCost(n){
+ if(!n)return 0;
+ const housing=[350,650,1100,1900,3200][s.home];
+ return dynamicPrice(housing+n*450)-dynamicPrice(housing);
+}
+
+const roomWalls=[
+ {name:"Тёплый серый",color:"#797265"},{name:"Белый",color:"#c9c7bd"},
+ {name:"Бежевый",color:"#aa9277"},{name:"Графитовый",color:"#45494a"},
+ {name:"Оливковый",color:"#65705a"},{name:"Пыльно-голубой",color:"#718795"},
+ {name:"Тёмно-коричневый",color:"#59463e"},{name:"Бордовый",color:"#754b50"}
+];
+const roomFloors=[
+ {name:"Тёмное дерево",color:"#594c3d"},{name:"Светлое дерево",color:"#b28b60"},
+ {name:"Орех",color:"#76533d"},{name:"Серый бетон",color:"#777a78"},
+ {name:"Чёрный",color:"#292b2c"},{name:"Светлый камень",color:"#b8b5aa"},
+ {name:"Красное дерево",color:"#713f35"},{name:"Бежевый",color:"#a99a82"}
+];
+function decorateRoom(){
+ if(isAbroad())return toast("🏨 В другой стране ты живёшь в отеле. Изменять интерьер можно только дома, в Перми.");
+ const swatches=(kind,items,current)=>items.map((item,i)=>`<button class="gray" style="display:flex;align-items:center;gap:9px;width:100%;margin:6px 0;border:1px solid ${i===current?'#c5ff47':'#ffffff20'}" onclick="setRoomColor('${kind}',${i})"><span style="width:28px;height:28px;flex:none;border-radius:8px;background:${item.color};border:1px solid #ffffff55"></span><span>${item.name}</span>${i===current?' ✓':''}</button>`).join("");
+ modal("🎨 Цвет комнаты",`<h3>Стены</h3>${swatches('wall',roomWalls,s.wallColor||0)}<hr><h3>Пол</h3>${swatches('floor',roomFloors,s.floorColor||0)}`);
+}
+function setRoomColor(kind,index){
+ if(isAbroad())return toast("🏨 Изменять интерьер можно только дома, в Перми.");
+ if(kind==="wall"&&Number.isInteger(index)&&roomWalls[index])s.wallColor=index;
+ else if(kind==="floor"&&Number.isInteger(index)&&roomFloors[index])s.floorColor=index;
+ else return;
+ render();decorateRoom();
+}
+
+function decorate(){
+ appPage(19);
+}
+
+function furnitureArt(i){
+ const common=`<svg viewBox="0 0 320 220" role="img" aria-label="${esc(furniture[i][1])}" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="wood${i}" x2="1" y2="1"><stop stop-color="#d7b58a"/><stop offset="1" stop-color="#805b3d"/></linearGradient><linearGradient id="metal${i}" x2="0" y2="1"><stop stop-color="#e1e4df"/><stop offset="1" stop-color="#727b78"/></linearGradient><filter id="shadow${i}" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+ <ellipse cx="160" cy="190" rx="112" ry="13" fill="#000" opacity=".22" filter="url(#shadow${i})"/>
+ ${[
+ `<path d="M52 119Q52 104 68 104H252Q268 104 268 120V160H52Z" fill="#657b70"/><rect x="43" y="91" width="234" height="65" rx="17" fill="#789184"/><rect x="57" y="70" width="94" height="66" rx="17" fill="#8fa69a"/><rect x="161" y="70" width="102" height="66" rx="17" fill="#718a7d"/><path d="M58 155V180M261 155V180" stroke="#5d4635" stroke-width="10" stroke-linecap="round"/><path d="M48 119H272" stroke="#a8b9ad" stroke-width="3" opacity=".6"/>`,
+ `<path d="M160 35C120 43 102 75 110 112C117 146 140 166 160 167C180 166 203 146 210 112C218 75 200 43 160 35Z" fill="#527a58"/><path d="M160 165Q117 112 83 126Q99 165 160 176Q221 165 237 126Q203 112 160 165Z" fill="#6e9a6f"/><path d="M160 166V191" stroke="#75543a" stroke-width="7"/><path d="M125 190H195" stroke="#75543a" stroke-width="7" stroke-linecap="round"/><path d="M160 164Q148 102 160 60M160 125Q125 94 119 83M160 135Q193 94 201 82" stroke="#b6d2a7" stroke-width="4" fill="none"/>`,
+ `<path d="M100 154V72Q100 56 116 56H204Q220 56 220 72V154Z" fill="#d5d0c3"/><path d="M116 56H204Q220 56 220 72V87H100V72Q100 56 116 56Z" fill="#e9e4d7"/><path d="M113 88L92 111M207 88L228 111" stroke="#c2b9a7" stroke-width="8" stroke-linecap="round"/><path d="M120 154V178M200 154V178" stroke="#5d5145" stroke-width="7" stroke-linecap="round"/><path d="M145 105H175" stroke="#b6aa97" stroke-width="3" stroke-linecap="round"/>`,
+ `<rect x="68" y="55" width="184" height="108" rx="10" fill="#252d32"/><rect x="78" y="65" width="164" height="87" rx="4" fill="#657b87"/><rect x="88" y="75" width="144" height="67" rx="3" fill="#17232b"/><path d="M101 127L126 105L147 119L177 88L219 127Z" fill="#6e9b86"/><circle cx="160" cy="102" r="11" fill="#c5ff47" opacity=".75"/><path d="M160 163V177M121 179H199" stroke="#a9b0aa" stroke-width="8" stroke-linecap="round"/><rect x="135" y="177" width="50" height="7" rx="3" fill="#d4d7d1"/>`,
+ `<rect x="82" y="43" width="156" height="128" rx="9" fill="url(#wood${i})"/><rect x="93" y="55" width="134" height="51" rx="4" fill="#b88b60"/><rect x="93" y="114" width="134" height="46" rx="4" fill="#c49a6c"/><path d="M160 55V106M160 114V160" stroke="#765238" stroke-width="3"/><circle cx="150" cy="82" r="3" fill="#e6d3b5"/><circle cx="170" cy="137" r="3" fill="#e6d3b5"/><path d="M96 171V187M224 171V187" stroke="#684a34" stroke-width="8" stroke-linecap="round"/>`,
+ `<path d="M91 43Q160 20 229 43V173Q160 196 91 173Z" fill="#d6d1c5"/><path d="M105 54Q160 36 215 54V162Q160 180 105 162Z" fill="#f0ece3"/><path d="M119 67Q160 55 201 67V150Q160 163 119 150Z" fill="#c8c3b8"/><path d="M160 42V172" stroke="#a49e91" stroke-width="3"/><path d="M91 108H229" stroke="#a49e91" stroke-width="3"/>`
+ ][i]}
+ </svg>`;
+ return `<div class="furniture-art furniture-art-${i}">${common}</div>`;
+}
+
+function furniturePage(){
+ const owned=s.decor.length;
+ return `<button class="full gray" onclick="appPage(0)">← Назад в дом</button>
+ <div class="row"><h2>Каталог мебели</h2><span class="tag">${owned}/6</span></div>
+ <p class="muted">Подбери мебель для своего жилья. Купленные предметы сразу появятся в комнате.</p>
+ <div class="furniture-catalog">${furniture.map((a,i)=>`<article class="furniture-card">
+  ${furnitureArt(i)}
+  <div class="furniture-card-info"><div class="furniture-card-kicker">ДЛЯ ДОМА · ${String(i+1).padStart(2,"0")}</div><h3>${a[1]}</h3><p class="muted">${a[3]}</p>
+  <div class="furniture-card-bottom"><strong>${cash(a[2])}</strong><button onclick="buyFurniture(${i})" ${s.decor.includes(i)?"disabled":""}>${s.decor.includes(i)?"Установлено":"Купить"}</button></div></div>
+ </article>`).join("")}</div>`;
+}
+
+function buyFurniture(i){
+ if(isAbroad())return toast("🏨 Покупка и установка мебели доступны только дома, в Перми.");
+ if(s.decor.includes(i)||!pay(furniture[i][2]))return;
+
+ s.decor.push(i);
+
+ render();toast("🏠 Мебель установлена!");
+}
+
+function eat(){if(s.energy>=maxEnergy())return toast("Энергия уже полная");const price=dynamicPrice(350);if(!pay(price))return;if(!spend(0,25)){s.money+=price;return;}s.energy=Math.min(maxEnergy(),s.energy+5);render();toast("🍲 Ты поел: +5 энергии");}
+
+function rest(){
+ if(s.energy>=maxEnergy())return toast("Энергия уже полная");
+ if(!spend(0,60))return;
+
+ let n=s.decor.includes(0)?7:4;
+
+ s.energy=Math.min(maxEnergy(),s.energy+n);
+
+ render();toast("⚡ Отдых восстановил энергию");
+}
+
+function job(){
+ if(s.job||!spend(2,90))return;
+
+ s.job=true;s.money+=450;s.xp+=15;
+
+ render();toast("📦 Подработка: +450 ₽");
+}
+
+function newHome(){
+ if(isAbroad())return toast("🏨 Улучшать собственное жильё можно только в Перми.");
+ if(s.home>=4)return;
+
+ if(!pay([6000,25000,85000,250000][s.home]))return;
+
+ s.home++;render();toast("🏠 С новосельем!");
+}
+
+/* МАГАЗИН */
+
+function shopChance(){
+ return Math.min(.88,.24+s.shop*.08+fame()*.5);
+}
+
+function myShop(){
+ if(isAbroad())return toast("🏨 В поездке доступен только отель. Управление домом — в Перми.");
+ if(!s.shop){
+  modal("🏪 Собственный магазин",`
+  <div class="hero">
+  <h2>STREET STORE</h2>
+  <p>Открой собственный винтажный бутик.</p></div>
+
+  <p>Выставляй вещи на витрину. Каждый игровой день
+  покупатели могут приобрести их автоматически.</p>
+
+  ${line("Стоимость открытия",cash(50000))}
+  ${line("Первая витрина","4 места")}
+
+  <button class="full" onclick="openShop()">Открыть магазин</button>
+  `);
+  return;
+ }
+
+ modal("🏪 STREET STORE",`
+ <div class="hero">
+ <h2>Магазин · Ур. ${s.shop}</h2>
+ <p>Витрина: ${s.shelf.length}/${s.shop*4}</p>
+ </div>
+
+ ${line("Шанс продажи",Math.round(shopChance()*100)+"%")}
+ ${line("Подписчики",num(s.tt.followers))}
+
+ <p class="muted">Вещи из популярных роликов продаются быстрее.</p>
+
+ ${grid(s.shelf.map(id=>get(id)).filter(Boolean))}
+
+ <button class="full" onclick="go(2)">Выбрать вещи из гардероба</button>
+
+ ${s.shop<5?
+ `<button class="full gray" onclick="expandShop()">
+ Расширить · ${cash(s.shop*40000)}
+ </button>`:""}
+ `);
+}
+
+function openShop(){
+ if(s.shop||!pay(50000))return;
+
+ s.shop=1;render();myShop();
+}
+
+function expandShop(){
+ if(s.shop>=5||!pay(s.shop*40000))return;
+ s.shop++;render();myShop();
+}
+
+function shelfToggle(id){
+ let x=get(id);
+
+ if(!x||!s.shop||x.listing)return;
+
+ if(s.shelf.includes(id)){
+  s.shelf=s.shelf.filter(a=>a!==id);
+ }else{
+  if(s.shelf.length>=s.shop*4)return toast("Витрина заполнена");
+
+  unequip(id);s.shelf.push(id);
+ }
+
+ render();myShop();
+}
+
+// Каждую из четырёх работ можно сделать с вещью один раз.
+const dyeColors=[["#292826","Чёрный"],["#e8e1d5","Молочный"],["#8a8f94","Серый"],["#b83b45","Красный"],["#e58bad","Розовый"],["#d98236","Оранжевый"],["#d9b83f","Жёлтый"],["#5d8a55","Зелёный"],["#5fa8c9","Голубой"],["#31528a","Синий"],["#7a5aa8","Фиолетовый"],["#8b6247","Коричневый"]];
+let dyeColor=dyeColors[0][0];
+const customNames=["Усиленный ремонт","Перекрашивание","Авторский принт","Замена фурнитуры"];
+function customDone(x){
+ // Вещи из старых сохранений помнят только одну выполненную работу.
+ return Array.isArray(x.customDone)?x.customDone:x.customized?[customNames.indexOf(x.customType)]:[];
+}
+function pickDye(el,color){
+ dyeColor=color;
+ el.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===el));
+}
+function dyePicker(){
+ return `<div class="flex" style="margin:8px 0">${dyeColors.map(c=>`<button class="sw ${c[0]===dyeColor?"on":""}" style="background:${c[0]}" aria-label="${c[1]}" title="${c[1]}" onclick="pickDye(this,'${c[0]}')"></button>`).join("")}</div>`;
+}
+
+function customize(id){
+ const x=get(id);if(!x)return;
+ if(x.listing||s.shelf.includes(id))return toast("Сначала убери вещь с продажи или витрины");
+ const options=[
+  ["🪡 Усиленный ремонт",650,18,"repair"],
+  ["🎨 Перекрасить",850,12,"dye"],
+  ["🖨️ Нанести принт",1100,8,"print"],
+  ["🔩 Заменить фурнитуру",950,10,"hardware"]
+ ];
+ modal("🧵 Мастерская",`${art(x)}<h2>${esc(x.brand)} · ${esc(modelName(x))}</h2><p class="muted">Улучши вещь перед продажей. Каждая работа требует денег и времени, а результат влияет на её рыночную стоимость.</p>${line("Состояние",x.condition+"%")}${line("Текущая оценка",cash(value(x)))}${options.map((o,i)=>`<div class="box"><b>${o[0]}</b><p class="muted">${i===0?"Восстановление ткани и швов":i===1?"Новый цвет и обновлённый внешний вид":i===2?"Авторский принт или графика": "Новые пуговицы, молнии и металлические детали"}</p>${i===1&&!customDone(x).includes(1)?dyePicker():""}${line("Стоимость",cash(dynamicPrice(o[1])))}<button class="full" onclick="applyCustom(${id},${i})" ${customDone(x).includes(i)?"disabled":""}>${customDone(x).includes(i)?"✓ Сделано":"Выполнить работу"}</button></div>`).join("")}<p class="muted">Выполнено работ: ${customDone(x).length} из 4</p>`);
+}
+function applyCustom(id,i){
+ const x=get(id);if(!x||customDone(x).includes(i)||x.listing||s.shelf.includes(id))return;
+ const options=[[650,18,"Усиленный ремонт"],[850,12,"Перекрашивание"],[1100,8,"Авторский принт"],[950,10,"Замена фурнитуры"]];
+ const o=options[i];if(!o)return;
+ const cost=dynamicPrice(o[0]);if(!pay(cost))return;
+ if(!spend(1,35)){s.money+=cost;return;}
+ x.cost=(x.cost||0)+cost;x.condition=Math.min(100,x.condition+o[1]);x.customDone=[...customDone(x),i];x.customized=true;x.customType=o[2];x.photo=0;
+ if(i===1)x.color=dyeColor;
+ if(i===2)x.pattern="graphic";
+ if(i===3)x.pattern=x.pattern==="solid"?"contrast":x.pattern;
+ s.xp+=18;log(o[2]+": "+x.brand+" / "+modelName(x));
+ const top=$("sheet").scrollTop;render();customize(id);$("sheet").scrollTop=top;toast("✨ Работа выполнена: "+o[2]);playSfx("pop");
+}
+
+/* НОВЫЙ ДЕНЬ */
+
+function nextDay(){
+ modal("🌙 Завершить день",`
+ <div class="hero">
+ <h2>${weekday()} · День ${s.day}</h2>
+ <p>Завтра начнётся новый завоз.</p>
+ </div>
+
+ ${line("Баланс",cash(s.money))}
+ ${line(isAbroad()?"Аренда отеля":"Аренда жилья",cash(isAbroad()?hotelRent():rent()))}
+ ${line("Питание за день",cash(dynamicPrice(250)))}
+ ${line("Объявления",s.inventory.filter(x=>x.listing).length)}
+ ${line("На витрине",s.shelf.length)}
+ ${line("Подписчики",num(s.tt.followers))}
+
+ <p class="muted">
+ Энергия восстановится. Текущие предложения покупателей
+ истекут. Невостребованная награда задания дня сгорит.
+ </p>
+
+ <button class="full" onclick="advance()">Спать до 08:00</button>
+ `);
+}
+
+function advance(){
+ let income=0,count=0;
+ let food=dynamicPrice(250);
+ let housingCost=isAbroad()?hotelRent():rent();
+ let storeCost=shopCost(s.shop);
+ let expense=housingCost+storeCost+food;
+
+ race=null;held=null;
+
+ s.day++;s.time=480;
+ s.season=Math.floor((s.day-1)/7)%4;
+
+ s.weather=rand(0,3);
+ s.event=Math.random()<.34?0:rand(1,6);
+ s.demand=rand(0,11);
+
+ s.stores={};s.location=-1;s.visited=[];s.job=false;makeSellerStock();sellerDailyMessages();
+
+ s.quest={id:rand(0,5),n:0,claimed:false};
+
+ s.tt.hype=Math.max(0,s.tt.hype-(s.tt.today?3:12));
+ s.tt.today=0;s.tt.trend=rand(0,songs.length-1);
+
+ s.inventory.forEach(x=>{
+  x.traffic=Math.floor(x.traffic*.55);
+  if(x.listing)x.offer=null;
+ });
+
+ let growth=growVideos();
+
+ [...s.shelf].forEach(id=>{
+  let x=get(id);if(!x)return;
+
+  let chance=Math.min(.97,shopChance()+trafficBoost(x)*.45);
+
+  if(Math.random()<chance){
+   let n=Math.round(
+    value(x)*(1+s.shop*.07+fame()*.4)*rand(82,113)/100
+   );
+
+   completeSale(x,n);income+=n;count++;
+  }
+ });
+
+ s.inventory.forEach(x=>{
+  if(x.listing&&!x.offer)makeOffer(x);
+ });
+
+ let due=expense+s.debt;
+ let paid=Math.min(s.money,due);
+
+ s.money-=paid;s.debt=due-paid;
+
+ s.energy=maxEnergy();
+
+ log("День "+s.day+": "+events[s.event][0]);playSfx("morning");
+
+ go(0);
+
+ modal("☀️ Доброе утро!",`
+ <div class="hero">
+ <h2>${weekday()} · День ${s.day}</h2>
+ <p>${weather[s.weather]} · ${events[s.event][0]}</p>
+ </div>
+
+ ${line("Продажи магазина",count)}
+ ${line("Выручка магазина",cash(income))}
+ ${line(isAbroad()?"Аренда отеля":"Аренда жилья",cash(Math.min(paid,housingCost)))}
+ ${line("Питание",cash(Math.min(Math.max(0,paid-housingCost-storeCost),food)))}
+ ${line("Всего обязательных расходов",cash(expense))}
+ ${line("Задолженность",cash(s.debt))}
+ ${line("Новые сообщения",s.inventory.filter(x=>x.offer).length)}
+
+ <div class="tiktok">
+ <b>🎵 TikTok за ночь</b>
+
+ ${line("Просмотры","+"+num(growth[0]))}
+ ${line("Подписчики","+"+num(growth[1]))}
+ ${line("Монетизация","+"+cash(growth[2]))}
+ ${line("В тренде",songs[s.tt.trend])}
+ </div>
+
+ <p class="good">📈 Сегодня в моде: ${types[s.demand]}</p>
+
+ <button class="full" onclick="closeSheet()">Начать охоту</button>
+ `);
+}
+
+/* ПЕРСОНАЖ */
+
+function createCharacter(){
+ modal("🧍 Создание персонажа",`
+ <div id="preview">${avatar()}</div>
+
+ <p class="muted">Имя персонажа и ник TikTok</p>
+
+ <p>Пол персонажа</p>
+ <div class="flex">
+  <button class="${s.gender===0?"":"gray"}" onclick="styleChar('gender',0)">Мужской</button>
+  <button class="${s.gender===1?"":"gray"}" onclick="styleChar('gender',1)">Женский</button>
+ </div>
+
+ <input id="nickname" maxlength="18"
+ placeholder="Например, Даня" value="${esc(s.name)}">
+
+ <p>Тон кожи</p>
+ <div class="flex">
+ ${skins.map((c,i)=>
+ `<button style="background:${c};height:37px"
+ onclick="styleChar('skin',${i})"></button>`).join("")}
+ </div>
+
+ <p>Причёска</p>
+ <div class="flex" style="gap:7px">
+ ${["Короткая","С чёлкой","Пробор","Объёмная","Кудри"].map((n,i)=>`<button class="${s.hair===i?"":"gray"}" onclick="styleChar('hair',${i})">${n}</button>`).join("")}
+ </div>
+ <p>Цвет волос</p>
+ <div class="flex">
+ ${hairs.map((c,i)=>
+ `<button style="background:${c};height:37px;border:1px solid #777"
+ onclick="styleChar('hairColor',${i})"></button>`).join("")}
+ </div>
+
+ <button class="full" onclick="finishChar()">
+ ${s.name?"Сохранить":"Начать игру"}
+ </button>
+ `);
+}
+
+function styleChar(k,i){
+ if(k==="gender"){s.gender=i;s.hair=0;}else s[k]=i;
+ const input=$("nickname");
+ const value=input?input.value:"";
+ $("preview").innerHTML=avatar();
+ const sheet=$("sheet");
+ if(k==="gender"){
+  const pos=sheet.innerHTML;
+  createCharacter();
+  const next=$("nickname");if(next)next.value=value;
+ }
+}
+
+function finishChar(){
+ let isNew=!s.name;
+
+ s.name=$("nickname").value.trim()||"Охотник";
+
+ closeSheet();render();
+
+ if(isNew){
+  modal("🎮 Добро пожаловать!",`
+  <div class="hero">
+  <h2>Твой первый завоз</h2>
+  <p>В кармане 1 500 ₽. Всё остальное зависит от тебя.</p>
+  </div>
+
+  <p>① Нажми на районный секонд на карте.</p>
+  <p>② Пройди очередь и осматривай одежду.</p>
+  <p>③ Успей схватить вещь раньше конкурента.</p>
+  <p>④ Купи находку и открой гардероб.</p>
+  <p>⑤ Сделай фото, сними TikTok и продай вещь.</p>
+  <p>⑥ Выполняй задания и развивай бизнес.</p>
+
+  <button class="full" onclick="closeSheet()">Погнали!</button>
+  `);
+ }else toast("Персонаж сохранён!");
+}
+
+/* СОХРАНЕНИЯ */
+
+function exportSave(){
+ let code=btoa(unescape(encodeURIComponent(JSON.stringify(s))));
+
+ modal("💾 Сохранение",`
+ <p>Скопируй код целиком в заметки телефона.</p>
+ <textarea id="saveText" readonly onclick="this.select()"
+ style="height:160px">${code}</textarea>
+
+ <button class="full" onclick="copySave()">Скопировать</button>
+ `);
+}
+
+async function copySave(){
+ let el=$("saveText");
+ el.select();
+
+ try{
+  await navigator.clipboard.writeText(el.value);
+  toast("Скопировано!");
+ }catch(e){
+  toast("Код выделен. Скопируй вручную.");
+ }
+}
+
+function importSave(){
+ modal("📂 Загрузка",`
+ <p>Вставь код сохранения THRIFT HUNTER. Поддерживаются старые версии.</p>
+
+ <textarea id="loadText" style="height:160px"></textarea>
+
+ <button class="full" onclick="loadGame()">Загрузить</button>
+ `);
+}
+
+function loadGame(){
+ let old=s;
+
+ try{
+  let raw=$("loadText").value.trim();
+  if(raw.length>3000000)throw Error();
+
+  let a=JSON.parse(decodeURIComponent(escape(atob(raw))));
+
+  const valid=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+
+  if(!a||![4,5,6,7,8].includes(a.version)||!a.tt||!a.stores||!a.quest||
+  !a.outfit||typeof a.name!=="string")throw Error();
+
+  for(let k of ["inventory","visited","collection","shelf",
+  "claimed","log","decor"]){
+   if(!Array.isArray(a[k]))throw Error();
+  }
+
+  for(let k of ["money","day","time","energy","xp","uid",
+  "found","high","sold","revenue","best","debt"]){
+   if(!Number.isSafeInteger(a[k])||a[k]<0)throw Error();
+  }
+
+  for(let k of ["pack","skill","lens","studio","speed","shop"]){
+   if(!valid(a[k],0,5))throw Error();
+  }
+
+  if(!valid(a.skin,0,3)||!valid(a.hair,0,4)||
+  (a.gender!==undefined&&!valid(a.gender,0,1))||
+  !valid(a.location,-1,6)||!valid(a.event,0,6)||
+  !valid(a.weather,0,3)||!valid(a.home,0,4)||
+  !valid(a.demand,0,11)||!valid(a.quest.id,0,5)||
+  !Number.isSafeInteger(a.quest.n)||
+  !valid(a.tt.trend,0,songs.length-1)||
+  a.decor.some(i=>!valid(i,0,5)))throw Error();
+
+  for(let k of ["followers","views","likes","comments",
+  "posts","best","earnings","today","adDay","customers","sales","hype"]){
+   if(!Number.isFinite(a.tt[k])||a.tt[k]<0)throw Error();
+  }
+
+  if(!Array.isArray(a.tt.videos)||a.tt.videos.length>60)throw Error();
+
+  let checkItem=x=>x&&valid(x.type,0,11)&&valid(x.k,0,7)&&
+  typeof x.brand==="string"&&x.brand.length<=60&&/^#[0-9a-fA-F]{6}$/.test(x.color)&&
+  valid(x.condition,0,100)&&Number.isFinite(x.base)&&
+  Number.isFinite(x.price);
+
+  if(Object.values(a.stores).some(v=>!Array.isArray(v)))throw Error();
+
+  let all=[...a.inventory,...Object.values(a.stores).flat()];
+
+  for(let x of all){
+   if(!checkItem(x)||!Number.isSafeInteger(x.id)||
+   !Number.isSafeInteger(x.serial)||
+   !Array.isArray(x.checked)||!Array.isArray(x.clues)||
+   !Array.isArray(x.filmed)||!Number.isFinite(x.cost)||
+   !Number.isFinite(x.photo)||!Number.isFinite(x.listing)||
+   !Number.isFinite(x.traffic)||!valid(x.photoBg,0,bg.length-1)||
+   !Number.isFinite(x.light))throw Error();
+
+   if(x.offer&&((!buyers.includes(x.offer.name)&&!/^[a-z0-9_.]{1,30}$/.test(x.offer.name))||
+   !Number.isFinite(x.offer.amount)||
+   !Number.isInteger(x.offer.turns)||
+   !["Спокойный","Экономный","Щедрый","Нетерпеливый"].includes(x.offer.mood)))
+   throw Error();
+  }
+
+  for(let v of a.tt.videos){
+   if(!checkItem(v.item)||!Number.isSafeInteger(v.id)||
+   !valid(v.topic,0,6)||!valid(v.bg,0,bg.length-1)||
+   !valid(v.music,0,songs.length-1)||!Array.isArray(v.lines)||
+   !Number.isInteger(v.day))throw Error();
+
+   for(let k of ["views","likes","followers","comments","income","reach"]){
+    if(!Number.isFinite(v[k]))throw Error();
+   }
+  }
+
+  if(a.version<7){
+   a.reputation=Number.isFinite(a.reputation)?Math.max(0,Math.min(100,a.reputation)):50;
+   a.sound=typeof a.sound==="boolean"?a.sound:true;
+   a.season=Math.floor((a.day-1)/7)%4;
+   a.feedLikes=Array.isArray(a.feedLikes)?a.feedLikes:[];
+   a.version=7;
+  }
+  a.wallColor=Number.isInteger(a.wallColor)&&a.wallColor>=0&&a.wallColor<roomWalls.length?a.wallColor:0;
+  a.floorColor=Number.isInteger(a.floorColor)&&a.floorColor>=0&&a.floorColor<roomFloors.length?a.floorColor:0;
+  a.city=Number.isInteger(a.city)&&a.city>=0&&a.city<cities.length?a.city:0;
+  a.sellerBought=Array.isArray(a.sellerBought)?a.sellerBought:[];
+  a.resellerOffer=null;
+  s=a;race=null;draft=null;
+  go(0);toast("Прогресс загружен!");
+
+ }catch(e){
+  s=old;render();
+  toast("Некорректный код сохранения");
+ }
+}
+
+function resetConfirm(){
+ modal("Удалить прогресс?",`
+ <p>Все деньги, вещи, ролики и подписчики будут потеряны.</p>
+
+ <button class="full red" onclick="resetGame()">Начать заново</button>
+ <button class="full gray" onclick="closeSheet()">Отмена</button>
+ `);
+}
+
+function resetGame(){
+ s=fresh();draft=null;race=null;
+ go(0);createCharacter();
+}
+
+/* НАВИГАЦИЯ */
+
+function go(n){
+ tab=n;page=0;
+
+ closeSheet();
+
+ if(n!==1)race=null;
+ if(n===1&&s.location>=0&&!race)newRace();
+
+ render();window.scrollTo(0,0);
+}
+
+function render(){
+ applyTheme(s.theme||0);
+ let h=`<div class="row">
+ <div>
+ <div class="logo">THRIFT<i>HUNTER</i></div>
+ <small style="letter-spacing:2px;font-size:9px">AROUND THE WORLD 12.0 · ${seasonName()}</small>
+ </div>
+
+ <div class="money">${cash(s.money)}</div>
+ </div>
+
+ <div class="stats">
+ <div class="stat"><small>${weekday()}</small><b>${s.day}</b></div>
+ <div class="stat"><small>ВРЕМЯ</small><b>${clock()}</b></div>
+ <div class="stat"><small>ЭНЕРГИЯ</small><b>⚡${s.energy}/${maxEnergy()}</b></div>
+ <div class="stat"><small>УРОВЕНЬ</small><b>★ ${level()}</b></div>
+ </div>
+
+ <div class="progress">
+ <i style="width:${s.xp%140/1.4}%"></i>
+ </div>
+
+ ${s.debt>0?`<p class="danger">Задолженность: ${cash(s.debt)}</p>`:""}
+ <div class="muted">⭐ Репутация продавца: ${s.reputation}/100 · ${repLabel()}</div>`;
+
+ h+=[mapPage,storePage,inventory,phone,home][tab]();
+
+ if(page===19)h=furniturePage();
+ $("app").innerHTML=h;
+ $("app").classList.toggle("home-tab",tab===4);
+ $("app").classList.toggle("phone-tab",tab===3);
+ $("app").classList.toggle("items-tab",tab===2);
+ $("app").classList.toggle("second-tab",tab===1);
+
+ $("nav").innerHTML=[
+ ["🗺️","Город"],
+ ["🏪","Секонд"],
+ ["🎒","Вещи"],
+ ["📱","Телефон"],
+ ["🏠","Дом"]
+ ].map((a,i)=>`
+ <button class="${tab===i?"active":""}" onclick="go(${i})">
+ <span>${a[0]}</span>
+ ${a[1]}${i===3&&s.inventory.some(x=>x.offer)?" 🔴":""}
+ </button>`).join("");
+
+ save();
+}
+
+
+function seasonName(){return ["🌱 Весна","☀️ Лето","🍂 Осень","❄️ Зима"][s.season||0]}
+function repLabel(){return s.reputation>=90?"Легенда рынка":s.reputation>=70?"Надёжный продавец":s.reputation>=40?"Известный продавец":"Новичок"}
+let audioCtx=null,lastSfx=0,lastLuxTick=-1;
+function unlockAudio(){
+ if(!s.sound)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audioCtx)audioCtx=new AC();
+  if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+  if(!audioCtx._unlocked){
+   const b=audioCtx.createBuffer(1,1,22050),src=audioCtx.createBufferSource();
+   src.buffer=b;src.connect(audioCtx.destination);src.start(0);audioCtx._unlocked=true;
+  }
+ }catch(e){}
+}
+// n: ноты [задержка, частота, длительность, тип, громкость, частота-в-конце]; v: вибрация (мс)
+const SFX={
+ tap:{n:[[0,900,.04,"triangle",.05]]},
+ buy:{n:[[0,988,.07,"square",.06],[.07,1319,.2,"square",.06]],v:[20]},
+ sale:{n:[[0,1047,.09,"triangle",.14],[.09,1319,.09,"triangle",.14],[.18,1568,.09,"triangle",.14],[.27,2093,.3,"sine",.14]],v:[30,40,60]},
+ good:{n:[[0,660,.08,"triangle",.12],[.08,990,.18,"triangle",.12]],v:[20]},
+ bad:{n:[[0,300,.12,"sawtooth",.08,200],[.13,200,.2,"sawtooth",.08,140]],v:[40,30,40]},
+ fake:{n:[[0,220,.18,"sawtooth",.1,110],[.2,160,.3,"sawtooth",.1,70]],v:[140]},
+ lost:{n:[[0,600,.25,"triangle",.1,150]],v:[60,40,60]},
+ pop:{n:[[0,500,.12,"sine",.12,1000]],v:[15]},
+ shutter:{n:[[0,1800,.025,"square",.06],[.07,1200,.04,"square",.06]],v:[25]},
+ tick:{n:[[0,1500,.05,"square",.06]],v:[10]},
+ morning:{n:[[0,523,.14,"triangle",.1],[.14,659,.14,"triangle",.1],[.28,784,.3,"triangle",.1]]},
+ find:{n:[[0,784,.1,"triangle",.12],[.1,1047,.25,"triangle",.12]],v:[30,40,30]},
+ rare:{n:[[0,523,.1,"triangle",.14],[.1,659,.1,"triangle",.14],[.2,784,.1,"triangle",.14],[.3,1047,.12,"triangle",.14],[.42,1319,.5,"sine",.15]],v:[40,60,40,60,160]},
+ grail:{n:[[0,523,.1,"triangle",.15],[.1,659,.1,"triangle",.15],[.2,784,.1,"triangle",.15],[.3,1047,.1,"triangle",.15],[.4,1319,.1,"triangle",.15],[.5,1568,.12,"sine",.16],[.65,2093,.8,"sine",.17]],v:[50,60,50,60,50,60,250]}
+};
+SFX.viral=SFX.rare;
+function buzz(p){
+ if(!s.sound||!p)return;
+ try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}
+}
+function playSfx(kind){
+ if(!s.sound)return;
+ const d=SFX[kind];if(!d)return;
+ const now=Date.now();
+ if(kind==="tap"){if(now-lastSfx<150)return}
+ else lastSfx=now;
+ buzz(d.v);
+ try{
+  unlockAudio();
+  const c=audioCtx;if(!c)return;
+  const t0=c.currentTime+.01;
+  d.n.forEach(([dl,f,dur,type,vol,end])=>{
+   const o=c.createOscillator(),g=c.createGain(),t=t0+dl;
+   o.type=type;o.frequency.setValueAtTime(f,t);
+   if(end)o.frequency.exponentialRampToValueAtTime(end,t+dur);
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.exponentialRampToValueAtTime(vol,t+.01);
+   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+   o.connect(g);g.connect(c.destination);
+   o.start(t);o.stop(t+dur+.03);
+  });
+ }catch(e){}
+}
+function toggleSound(){s.sound=!s.sound;save();render();toast(s.sound?"Звуки и вибрация включены":"Звуки и вибрация выключены");if(s.sound)playSfx("good")}
+function fleaHTML(){let open=[0,6].includes(s.day%7);let stock=["Лот №1 · случайная вещь","Лот №2 · случайная вещь","Лот №3 · случайная вещь","Лот №4 · случайная вещь","Лот №5 · случайная вещь","Лот №6 · случайная вещь"];return `<h2>🧺 Блошиный рынок</h2><div class="hero"><h2>${open?"Рынок открыт!":"Рынок закрыт"}</h2><p>Работает по субботам и воскресеньям. День недели: ${["Вс","Пн","Вт","Ср","Чт","Пт","Сб"][s.day%7]}</p></div>${open?stock.map((x,i)=>`<div class="box"><b>${["👕","👖","🧶","🧥","👜","🏃"][i]} ${x}</b><p class="muted">Лот независимого продавца · состояние ${75+i*3}%</p><div class="line"><span>Цена</span><b>${cash(450+i*280)}</b></div><button class="full" onclick="fleaBuy(${i})">Купить лот</button></div>`).join(""):`<div class="box">Приезжай в субботу или воскресенье. Здесь появляются редкие вещи и выгодные лоты.</div>`}`}
+function fleaBuy(i){
+ const costs=[450,730,1010,1290,1570,1850];
+ if(!Number.isInteger(i)||i<0||i>=costs.length)return;
+ if(![0,6].includes(s.day%7))return toast("Блошиный рынок сейчас закрыт");
+ if(s.inventory.length>=capacity())return toast("Гардероб заполнен");
+ let cost=costs[i];
+ if(s.money<cost)return toast("Не хватает денег");
+ let x=generate(0,false);
+ s.money-=cost;x.price=cost;x.cost=0;
+ collect(x);s.found++;playSfx("buy");
+ log("Покупка на блошином рынке: "+x.brand);
+ render();toast("Лот куплен!");
+}
+const sellerProfiles=[
+ {bio:"Охотится за спортивным винтажом и редкими вещами с заметными логотипами.",style:"Спортивный винтаж",followers:274,sales:69,reputation:68,items:[
+  {brand:"adidas",model:"Vintage Track Jacket",type:4,k:3,size:"M",condition:91,price:6800,base:14500,emoji:"🧥"},
+  {brand:"Nike",model:"90s Swoosh Crewneck",type:3,k:2,size:"L",condition:86,price:4200,base:9800,emoji:"🧶"},
+  {brand:"Puma",model:"Archive Logo Tee",type:0,k:1,size:"M",condition:95,price:1900,base:3900,emoji:"👕"}
+ ]},
+ {bio:"Собирает архивные модели, изучает бирки и ищет редкие дизайнерские находки.",style:"Архивные бренды",followers:411,sales:115,reputation:73,items:[
+  {brand:"Burberry",model:"Vintage Nova Check Shirt",type:0,k:4,size:"S",condition:88,price:12500,base:32000,emoji:"👔"},
+  {brand:"Ralph Lauren",model:"Cable Knit Sweater",type:3,k:3,size:"M",condition:93,price:7900,base:18500,emoji:"🧶"},
+  {brand:"Diesel",model:"Archive Denim Jacket",type:4,k:3,size:"L",condition:82,price:8900,base:21000,emoji:"🧥"}
+ ]},
+ {bio:"Специализируется на джинсах, необычных посадках и плотном дениме.",style:"Деним и силуэты",followers:548,sales:161,reputation:78,items:[
+  {brand:"Levi's",model:"501 Original Denim",type:2,k:3,size:"W32",condition:90,price:5600,base:13500,emoji:"👖"},
+  {brand:"Lee",model:"Baggy Carpenter Jeans",type:2,k:2,size:"W34",condition:87,price:4900,base:11200,emoji:"👖"},
+  {brand:"Diesel",model:"Y2K Low Rise Bootcut",type:2,k:4,size:"W28",condition:84,price:9800,base:24500,emoji:"👖"}
+ ]},
+ {bio:"Следит за Y2K, клубной эстетикой и яркими вещами начала нулевых.",style:"Y2K и streetwear",followers:685,sales:207,reputation:83,items:[
+  {brand:"Juicy Couture",model:"Velour Zip Hoodie",type:1,k:3,size:"S",condition:92,price:7200,base:17500,emoji:"🧥"},
+  {brand:"GAP",model:"Y2K Logo Hoodie",type:1,k:2,size:"M",condition:89,price:3900,base:8900,emoji:"👕"},
+  {brand:"Von Dutch",model:"Trucker Cap",type:8,k:3,size:"OS",condition:85,price:6100,base:14500,emoji:"🧢"}
+ ]},
+ {bio:"Работает с дизайнерской одеждой, обувью и аксессуарами премиального сегмента.",style:"Дизайнерские вещи",followers:822,sales:253,reputation:88,items:[
+  {brand:"Prada",model:"Nylon Shoulder Bag",type:7,k:5,size:"OS",condition:90,price:38500,base:92000,emoji:"👜"},
+  {brand:"Maison Margiela",model:"Replica Low Sneakers",type:6,k:5,size:"42",condition:87,price:29500,base:76000,emoji:"👟"},
+  {brand:"Dolce & Gabbana",model:"Archive Graphic Tee",type:0,k:4,size:"L",condition:91,price:16800,base:42000,emoji:"👕"}
+ ]}
+];
+const sellerExtras=[
+ [
+  ["adidas","Equipment Windbreaker",4,3,"L",88,5900,13800,"🧥"],["Nike","ACG Fleece Pullover",3,4,"M",84,7600,19000,"🧶"],["Reebok","Classic Vector Hoodie",1,2,"L",92,3600,8500,"👕"],["Umbro","90s Football Shirt",0,3,"M",89,4800,11900,"👕"],["Kappa","Track Pants",2,2,"L",90,3200,7600,"👖"],["adidas","Firebird Track Pants",2,3,"M",86,5400,12900,"👖"],["Nike","Vintage Swoosh Tee",0,2,"S",94,2900,6800,"👕"],["Champion","Reverse Weave Hoodie",1,3,"XL",83,6500,15800,"🧥"],["Asics","Archive Running Jacket",4,3,"M",87,6100,14900,"🧥"],["Puma","T7 Track Jacket",4,2,"S",91,3900,9200,"🧥"]
+ ],
+ [
+  ["Burberry","Nova Check Wool Scarf",7,4,"OS",92,14500,36000,"🧣"],["Polo Ralph Lauren","Bear Knit Sweater",3,4,"M",89,11900,29500,"🧶"],["Lacoste","Vintage Croc Cardigan",3,3,"S",86,7900,18800,"🧶"],["Aquascutum","Club Check Shirt",0,4,"L",88,13200,33000,"👔"],["Yves Saint Laurent","Rive Gauche Blazer",4,5,"M",82,24500,61000,"🧥"],["Celine","Vintage Silk Scarf",7,5,"OS",94,21000,52000,"🧣"],["Burberry","Prorsum Polo Shirt",0,4,"M",90,15400,38500,"👕"],["Ralph Lauren","Polo Sport Fleece",1,3,"L",87,8200,19900,"🧥"],["Loewe","Leather Belt",7,5,"OS",91,18500,46000,"👜"],["Versace","Archive Pattern Shirt",0,5,"L",84,22500,57000,"👔"]
+ ],
+ [
+  ["Levi's","SilverTab Loose Jeans",2,3,"W34",91,6800,16500,"👖"],["Lee","Riders Bootcut Denim",2,3,"W30",88,5900,14200,"👖"],["Wrangler","Cowboy Cut Jeans",2,3,"W32",93,6200,14900,"👖"],["Diesel","Industry Denim Shorts",2,3,"W31",85,7100,17400,"🩳"],["Evisu","Seagull Selvedge Denim",2,5,"W32",87,18900,48000,"👖"],["G-Star","Raw Elwood Jeans",2,4,"W33",90,9700,23800,"👖"],["Levi's","501XX Selvedge",2,5,"W32",82,16800,43000,"👖"],["Edwin","Made in Japan Denim",2,4,"W30",89,12500,31000,"👖"],["Diesel","D-Akemi Flared Jeans",2,4,"W28",86,11200,27800,"👖"],["Carhartt","Double Knee Carpenter",2,4,"W34",92,13400,33000,"👖"]
+ ],
+ [
+  ["Juicy Couture","Vintage Velour Pants",2,3,"S",91,5900,14500,"👖"],["Baby Phat","Rhinestone Logo Tee",0,4,"S",86,7800,19500,"👕"],["Von Dutch","Y2K Zip Hoodie",1,3,"M",89,6500,15900,"🧥"],["GAP","Logo Track Jacket",4,2,"M",92,4100,9800,"🧥"],["Miss Sixty","Low Rise Flare Jeans",2,4,"W27",84,9800,24500,"👖"],["Ed Hardy","Graphic Longsleeve",5,4,"S",87,8900,22000,"👕"],["Diesel","Y2K Shoulder Bag",7,4,"OS",90,9400,23500,"👜"],["Oakley","Software Shell Jacket",4,5,"L",83,16900,42000,"🧥"],["D&G","Logo Mini Skirt",2,4,"S",88,11200,28000,"👗"],["Guess","Triangle Logo Top",0,3,"S",93,5200,12800,"👕"]
+ ],
+ [
+  ["Gucci","GG Canvas Belt",7,5,"OS",90,32500,82000,"👜"],["Prada","Sport Nylon Jacket",4,5,"M",88,42500,108000,"🧥"],["Dolce & Gabbana","Archive Denim",2,5,"W32",85,28900,74000,"👖"],["Saint Laurent","Rive Gauche Shirt",0,5,"M",91,36500,92000,"👔"],["Balenciaga","Logo Track Jacket",4,5,"L",86,48900,125000,"🧥"],["Miu Miu","Leather Shoulder Bag",7,6,"OS",89,68500,175000,"👜"],["Rick Owens","DRKSHDW Sneaker",6,6,"42",84,59500,155000,"👟"],["Bottega Veneta","Intrecciato Wallet",7,6,"OS",92,54500,138000,"👛"],["Chrome Hearts","Cross Patch Tee",0,6,"L",82,79500,205000,"👕"],["Versace","Baroque Silk Shirt",0,5,"L",87,39500,99000,"👔"]
+ ]
+];
+function makeSellerStock(){
+ s.sellerStock=sellerProfiles.map((d,i)=>{
+  const pool=d.items.concat(sellerExtras[i].map(a=>({brand:a[0],model:a[1],type:a[2],k:a[3],size:a[4],condition:a[5],price:a[6],base:a[7],emoji:a[8]})));
+  const shuffled=pool.slice();
+  for(let n=shuffled.length-1;n>0;n--){const j=rand(0,n);[shuffled[n],shuffled[j]]=[shuffled[j],shuffled[n]];}
+  return shuffled.slice(0,rand(4,13)).map(x=>{
+   // Every seller prices each listing independently within -15% to +15% of market value.
+   const market=estimated(x);
+   const variation=rand(85,115)/100;
+   const ask=Math.round(market*variation/100)*100;
+   return {...x,price:Math.max(500,ask)};
+  });
+ });
+ s.sellerStockDay=s.day;
+ s.sellerBought=[];s.sellerNegotiated=[];
+}
+// Seller listings use a fixed, precomputed asking price. Never apply the player's
+// wealth multiplier to seller prices or to the purchase transaction.
+if(s.sellerPricingVersion!==4){makeSellerStock();s.sellerPricingVersion=4;save();}
+function currentSellerItems(i){
+ if(!Array.isArray(s.sellerStock)||s.sellerStockDay!==s.day||!Array.isArray(s.sellerStock[i]))makeSellerStock();
+ return s.sellerStock[i];
+}
+function sellerDailyMessages(){
+ if(!Array.isArray(s.sellerMessages))s.sellerMessages=[];
+ if(Math.random()>.68)return;
+ const howMany=Math.random()<.22?2:1;
+ for(let n=0;n<howMany;n++){
+  const i=rand(0,sellerProfiles.length-1),items=currentSellerItems(i),j=rand(0,items.length-1),x=items[j];
+  const texts=[
+   `Привет! Сегодня попалась ${x.brand} ${x.model}. Думаю, тебе может понравиться. Загляни в мой профиль.`,
+   `Есть свежий завоз по теме «${sellerProfiles[i].style}». Выставил ${x.brand} ${x.model}.`,
+   `Нашёл интересную вещь: ${x.brand} ${x.model}. Могу немного уступить, если заберёшь сегодня.`,
+   `Сегодня обновил ассортимент. В продаже ${x.brand} ${x.model} — состояние ${x.condition}%.` 
+  ];
+  s.sellerMessages.unshift({seller:i,day:s.day,item:j,itemName:`${x.brand} ${x.model}`,text:pick(texts),read:false});
+ }
+ s.sellerMessages=s.sellerMessages.slice(0,30);
+}
+function openSellerMessage(n){
+ const m=s.sellerMessages[n];if(!m)return;
+ m.read=true;save();
+ if(m.day===s.day&&currentSellerItems(m.seller)[m.item])sellerProfile(m.seller,m.item);
+ else sellerProfile(m.seller);
+}
+function rivalsHTML(){
+ return `<h2>👥 Другие продавцы</h2><p class="muted">У каждого продавца свой ассортимент. Каждый день в профилях появляется от 4 до 13 случайных вещей.</p>${rivals.map((r,i)=>{const d=sellerProfiles[i],items=currentSellerItems(i);return `<button class="box full seller-profile" onclick="sellerProfile(${i})"><div class="row"><h3>${r[1]} ${r[0]}</h3><span class="tag">LVL ${i+2}</span></div><p class="muted">${d.style}</p><div class="row"><span>⭐ ${d.reputation}/100</span><span>👥 ${num(d.followers)}</span><span>Продаж ${d.sales}</span></div><p class="good" style="margin-bottom:0">Посмотреть профиль и ${items.length} вещей →</p></button>`}).join("")}`;
+}
+function sellerProfile(i,focusIndex=-1){
+ const r=rivals[i],d=sellerProfiles[i];if(!r||!d)return;
+ const items=currentSellerItems(i);
+ const cards=items.map((x,j)=>{
+  const key=i+":"+j, bought=(s.sellerBought||[]).includes(key),negotiated=(s.sellerNegotiated||[]).includes(key);
+  const visual={...x,id:900000+i*100+j,color:x.color||colors[(i*7+j*3)%colors.length],pattern:x.pattern||(["solid","stripe","washed","check"][(i+j)%4]),seen:true};
+  return `<div class="box seller-item">${art(visual,0,1).replace('class="art"','class="art seller-art"')}<div class="row"><span class="muted">${esc(rivals[i][0])}</span><span class="tag">${tiers[x.k][0]}</span></div><h3>${esc(x.brand)} · ${esc(x.model)}</h3><p class="muted">Размер ${esc(x.size)} · Состояние ${x.condition}%</p><div class="line"><span>Цена продавца</span><b>${cash(x.price)}</b></div><div class="line"><span>Примерная цена перепродажи</span><b>${cash(Math.round(estimated(x)*.95))}–${cash(Math.round(estimated(x)*1.05))}</b></div><p class="muted" style="font-size:11px;margin:3px 0 8px">Ориентир с погрешностью около ±5%; фактическая продажа зависит от спроса и состояния.</p><button class="full" onclick="buyFromSeller(${i},${j})" ${bought?"disabled":""}>${bought?"Уже куплено сегодня":"Купить по цене продавца"}</button><div class="seller-deals"><button class="gray" onclick="sellerNegotiate(${i},${j},10)" ${bought||negotiated?"disabled":""}>−10%<br><small>${cash(Math.round(x.price*.90))}</small></button><button class="gray" onclick="sellerNegotiate(${i},${j},15)" ${bought||negotiated?"disabled":""}>−15%<br><small>${cash(Math.round(x.price*.85))}</small></button><button class="gray" onclick="sellerNegotiate(${i},${j},20)" ${bought||negotiated?"disabled":""}>−20%<br><small>${cash(Math.round(x.price*.80))}</small></button></div><p class="muted" style="text-align:center;margin:5px 0 0">Предложить свою цену</p>${negotiated&&!bought?'<p class="muted">По этой вещи ты уже торговался сегодня.</p>':""}</div>`;
+ }).join("");
+ modal(`${r[1]} ${r[0]}`,`<div class="hero seller-hero"><h2>${esc(r[0])}</h2><p>${esc(d.bio)}</p><div class="seller-stats"><div class="seller-stat"><span class="seller-stat-label">⭐ Репутация</span><strong>${d.reputation}/100</strong></div><div class="seller-stat"><span class="seller-stat-label">👥 Подписчики</span><strong>${num(d.followers)}</strong></div><div class="seller-stat"><span class="seller-stat-label">Продажи</span><strong>${d.sales}</strong></div><div class="seller-stat"><span class="seller-stat-label">Специализация</span><strong>${esc(d.style)}</strong></div></div></div><h3>Вещи в продаже · ${items.length}</h3>${cards}<p class="muted">Ассортимент обновляется каждый игровой день. Покупки добавляются в твой гардероб.</p>`);
+ if(focusIndex>=0){const el=$("sheet").querySelectorAll(".box")[focusIndex];if(el)el.scrollIntoView({block:"center"});}
+}
+function sellerNegotiate(i,j,discount){
+ const items=currentSellerItems(i),x=items[j],d=sellerProfiles[i];if(!x||!d||![10,15,20].includes(discount))return;
+ const key=i+":"+j;s.sellerNegotiated=Array.isArray(s.sellerNegotiated)?s.sellerNegotiated:[];
+ if(s.sellerNegotiated.includes(key)||(s.sellerBought||[]).includes(key))return toast("По этой вещи ты уже торговался сегодня");
+ s.sellerNegotiated.push(key);
+ const chance=Math.max(.22,Math.min(.94,.91-(discount-10)*.018+(d.reputation-75)*.002));
+ if(Math.random()<chance){
+  const price=Math.round(x.price*(1-discount/100));
+  toast("🤝 Продавец согласился на твою цену!");
+  buyFromSeller(i,j,price);
+ }else{
+  save();sellerProfile(i);toast("Продавец не согласился. Сегодня цена останется прежней.");playSfx("bad");
+ }
+}
+const sellerPurchaseLocks=new Set();
+function buyFromSeller(i,j,priceOverride=null){
+ const items=currentSellerItems(i),x=items&&items[j];if(!x)return;
+ const key=i+":"+j;
+ s.sellerBought=Array.isArray(s.sellerBought)?s.sellerBought:[];
+ if(s.sellerBought.includes(key)||sellerPurchaseLocks.has(key))return toast("Эта вещь уже куплена сегодня");
+ if(s.inventory.length>=capacity())return toast("Гардероб заполнен");
+ // The seller's displayed price (or the agreed negotiation price) is the
+ // complete transaction amount. It is intentionally independent of dynamicPrice().
+ const price=Math.max(0,Math.round(priceOverride===null?Number(x.price):Number(priceOverride)));
+ if(!Number.isFinite(price))return toast("Некорректная цена");
+ sellerPurchaseLocks.add(key);
+ try{
+  // Debit the exact displayed amount once; do not route seller purchases
+  // through any wealth-based price calculation.
+  if(s.money<price){toast("Не хватает денег");playSfx("bad");return;}
+  s.money-=price;
+  const item=generate(0,false);
+  Object.assign(item,{k:x.k,type:x.type,brand:x.brand,model:x.model,size:x.size,condition:x.condition,price,base:x.base,verified:false,verdict:null,seen:true,serial:rand(10000,99999),checked:[],cost:0});
+  s.inventory.push(item);s.found++;progressQuest(1);s.sellerBought.push(key);s.xp+=12;
+  log("Покупка у продавца "+rivals[i][0]+": "+x.brand+" "+x.model+" за "+cash(price));
+  save();
+  render();sellerProfile(i);toast("Покупка у продавца оформлена! Списано "+cash(price));playSfx("buy");
+ }finally{
+  sellerPurchaseLocks.delete(key);
+ }
+}
+if(!Array.isArray(s.sellerStock)||s.sellerStockDay!==s.day||s.sellerStock.length!==sellerProfiles.length){makeSellerStock();save();}
+
+function feedHTML(){
+ const allPosts=[
+  ["Вика Архив","Нашла Ralph Lauren за смешные деньги 🔥","🧶",124],
+  ["Даня Винтаж","Сегодня охочусь за хорошим денимом","👖",86],
+  ["Кирилл Хайп","Новый дроп уже в профиле","📦",203],
+  ["Саша Реселл","Проверяйте фурнитуру и бирки перед покупкой","🔎",97],
+  ["Миша Секонд","Сегодня удачный завоз, советую заглянуть в секонды","🏷️",142],
+  ["Алина Archive","Собираю образ из вещей нулевых","🧥",118],
+  ["Рома Denim","Нашёл отличную пару широких джинсов","👖",76],
+  ["Лера Vintage","Не забывайте проверять состояние подкладки","🪡",91]
+ ];
+ const start=(s.day-1)%allPosts.length;
+ const idx=Array.from({length:4},(_,i)=>(start+i)%allPosts.length);
+ const posts=idx.map(k=>allPosts[k]);
+ s.feedLikes=Array.isArray(s.feedLikes)?s.feedLikes:[];
+ return `<h2>📰 Рекомендации</h2>
+ <p class="muted">Свежие находки, объявления и советы продавцов · День ${s.day}</p>
+ <div class="box"><b>Лента</b><p class="muted">Публикации доступны сразу. Отмечай понравившиеся записи.</p></div>
+ ${posts.map((p,i)=>`<div class="box">
+  <b>${p[2]} ${p[0]}</b><p>${p[1]}</p>
+  <div class="row"><span class="muted">❤️ ${p[3]+(s.feedLikes.includes(idx[i])?1:0)}</span>
+  <button class="gray" onclick="likePost(${idx[i]})">${s.feedLikes.includes(idx[i])?"❤️":"♡"} Лайк</button></div>
+ </div>`).join("")}`;
+}
+function likePost(i){s.feedLikes.includes(i)?s.feedLikes=s.feedLikes.filter(x=>x!==i):s.feedLikes.push(i);render()}
+
+document.addEventListener("pointerdown",()=>unlockAudio(),{passive:true});
+document.addEventListener("touchend",()=>unlockAudio(),{passive:true});
+document.addEventListener("click",()=>unlockAudio(),{passive:true});
+document.addEventListener("click",e=>{if(e.target.closest("button")&&s.sound)playSfx("tap")});
+render();
+refreshFx();
+
+if(!s.name)createCharacter();
+</script>
+</body>
+</html>
