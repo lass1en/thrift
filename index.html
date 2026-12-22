@@ -4,7 +4,7 @@
 <script>(function(){function fmt(a){if(a instanceof Error)return a.message;if(typeof a==="object"&&a!==null){try{return JSON.stringify(a)}catch(e){return String(a)}}return String(a)}function send(t,m,l){try{parent.postMessage({__stc:1,type:t,msg:m,line:l},"*")}catch(e){}}["log","info","warn","error"].forEach(function(m){var o=console[m];console[m]=function(){send(m,Array.prototype.map.call(arguments,fmt).join(" "));if(o)o.apply(console,arguments)}});window.addEventListener("error",function(e){send("error",e.message,e.lineno)});window.addEventListener("unhandledrejection",function(e){send("error","Promise: "+fmt(e.reason))});})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>THRIFTHUNTER · AROUND THE WORLD 12.0</title>
+<title>THRIFTHUNTER · ACCESSORIES 13.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -466,10 +466,10 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({
 const KEY="THRIFT_HUNTER_4_STREET";
 
 const tiers=[
- ["COMMON","#c4ccc3",["H&M","Zara","Bershka","Uniqlo","Pull&Bear","Mango","Weekday","ASOS","Topman","Stradivarius","Befree","O’stin","Sela","Zarina","House","Cropp","Reserved","Mohito"],300,1000],
- ["UNCOMMON","#75ed8a",["Levi’s","Gap","Columbia","Abercrombie & Fitch","Lee","adidas","Nike","Adidas","Levi's","Puma","Vans","Champion","Reebok","Tommy Hilfiger","GAP","Jack & Jones","Fila","Kappa","Fred Perry","SHU","12 STOREEZ","Anteater","Zolla","4F","Big Star","Medicine","Vistula","Próchnik"],900,3200],
+ ["COMMON","#c4ccc3",["H&M","Zara","Bershka","Uniqlo","Pull&Bear","Mango","Gap","Calvin Klein","Guess","Stradivarius","Befree","O’stin","Sela","Zarina","House","Cropp","Reserved","Mohito"],300,1000],
+ ["UNCOMMON","#75ed8a",["Levi’s","Gap","Columbia","Abercrombie & Fitch","Lee","adidas","Nike","Adidas","Levi's","Puma","Vans","Champion","Reebok","Tommy Hilfiger","GAP","Jack & Jones","Fila","Kappa","Fred Perry","SHU","12 STOREEZ","Anteater","Zolla","4F","Big Star","Medicine","Vistula","Hugo Boss"],900,3200],
  ["RARE","#61b6ff",["Harley-Davidson","Dr. Martens","Juicy Couture","Von Dutch","Carhartt","Stüssy","The North Face","Patagonia","Lacoste","Dickies","Ralph Lauren","Polo Ralph Lauren","Diesel","Napapijri","Helly Hansen","G-Star RAW","Evisu"],2800,8500],
- ["EPIC","#c78aff",["Stone Island","Supreme","BAPE","Palace","Off-White","C.P. Company","A.P.C.","Comme des Garçons","Our Legacy","Y-3","Acne Studios"],8000,22000],
+ ["EPIC","#c78aff",["Stone Island","Supreme","BAPE","Palace","Off-White","C.P. Company","A.P.C.","Comme des Garçons","Armani Exchange","Y-3","Acne Studios"],8000,22000],
  ["LEGENDARY","#ffb940",["Louis Vuitton","Saint Laurent","Bottega Veneta","Celine","Loewe","Gucci","Prada","Balenciaga","Dior","Burberry","Moncler","Dolce & Gabbana","Versace","Miu Miu","Fendi","Givenchy","Yves Saint Laurent"],22000,75000],
  ["MYTHIC","#ff5b79",["Chrome Hearts","Rick Owens","Maison Margiela","Vetements","Jean Paul Gaultier","Ann Demeulemeester","Jil Sander"],75000,175000],
  ["SECRET","#62ffdf",["Raf Simons Archive","Helmut Lang 1998","Yohji Archive","Undercover 2003"],175000,450000],
@@ -479,12 +479,12 @@ const tiers=[
 const brandRank=b=>tiers.findIndex(t=>t[2].includes(b));
 const types=[
  "Футболка","Худи","Джинсы","Свитер","Куртка","Лонгслив",
- "Кроссовки","Сумка","Кепка","Цепочка","Кольцо","Шорты"
+ "Кроссовки","Сумка","Кепка","Цепочка","Кольцо","Шорты","Ремень","Очки","Шарф"
 ];
 
 const slots=[
  "top","top","bottom","top","top","top",
- "feet","bag","hat","neck","ring","bottom"
+ "feet","bag","hat","neck","ring","bottom","waist","eyes","scarf"
 ];
 
 // Популярные TikTok-модели получают повышенную рыночную стоимость независимо от бренда.
@@ -543,9 +543,9 @@ const weather=["☀️ Ясно","🌧️ Дождь","☁️ Облачно","�
 
 const cities=[
  {name:"Пермь",country:"Россия",flag:"🇷🇺",currency:"RUB",fare:0,tag:"Родной город: районные секонды, европейские завозы и винтажные находки",shops:["Секонд на Компросе","Ангар на вес","Европейский завоз","Премиум-комиссионка","Винтажный чердак","Спорт-сток","LUX STOCK"],brands:["Befree","O’stin","Sela","Zarina","Gloria Jeans","ТВОЕ","Love Republic","Concept Club","SHU","Anteater","Zolla","Krakatau","2Mood","12 STOREEZ","Volchok","Ushatáva","Baon","Red September","Gosha Rubchinskiy","ZNWR","Outlaw Moscow","Grunge John Orchestra","Walk of Shame","Lesyanebo","Viva Vox"]},
- {name:"Майами",country:"США",flag:"🇺🇸",currency:"USD",fare:0,tag:"Американский thrift: спортивная одежда, workwear, denim и college vintage",shops:["Miami Thrift Market","Pound Bins Outlet","Sunshine Import Thrift","Brickell Premium Resale","Ralph’s Vintage","Sneaker Avenue","LUX STOCK"],brands:["American Eagle","Old Navy","J.Crew","Hollister","Aeropostale","American Apparel","Eddie Bauer","L.L.Bean","Kith","Fear of God","Noah","Aimé Leon Dore","Rhude","Tom Ford","Ralph Lauren Purple Label"]},
- {name:"Варшава",country:"Польша",flag:"🇵🇱",currency:"PLN",fare:0,tag:"Польские second handy: европейский casual, спорт и винтаж",shops:["Warsaw Second Hand","Ciuchy na wagę","Euro Second Hand","Premium Komis","Vintage Śródmieście","Sneaker Spot","LUX STOCK"],brands:["Reserved","Cropp","House","Mohito","Sinsay","4F","Big Star","Medicine","Diverse","Tatuum","Vistula","Próchnik","Solar","Lancerto","Local Heroes","MISBHV","PLNY LALA","Prosto","Mass Denim","Magda Butrym","Robert Kupisz","La Mania"]},
- {name:"Амстердам",country:"Нидерланды",flag:"🇳🇱",currency:"EUR",fare:0,tag:"Амстердамский vintage и streetwear: denim, outdoor и архивные вещи",shops:["Amsterdam Thrift","Kilo Kringloop","Canal Import Thrift","Premium Resale Zuid","Nine Streets Vintage","Sneaker Canal","LUX STOCK"],brands:["HEMA","WE Fashion","America Today","Kuyichi","Denham","Scotch & Soda","Björn Borg","G-Star RAW","Patta","Daily Paper","The New Originals","Filling Pieces","Olaf Hussein","ETQ Amsterdam","Viktor & Rolf","Iris van Herpen"]}
+ {name:"Майами",country:"США",flag:"🇺🇸",currency:"USD",fare:0,tag:"Американский thrift: спортивная одежда, workwear, denim и college vintage",shops:["Miami Thrift Market","Pound Bins Outlet","Sunshine Import Thrift","Brickell Premium Resale","Ralph’s Vintage","Sneaker Avenue","LUX STOCK"],brands:["American Eagle","Old Navy","Tommy Hilfiger","Hollister","Aeropostale","American Apparel","Eddie Bauer","L.L.Bean","Kith","Fear of God","Guess","Calvin Klein","Armani Exchange","Tom Ford","Ralph Lauren Purple Label"]},
+ {name:"Варшава",country:"Польша",flag:"🇵🇱",currency:"PLN",fare:0,tag:"Польские second handy: европейский casual, спорт и винтаж",shops:["Warsaw Second Hand","Ciuchy na wagę","Euro Second Hand","Premium Komis","Vintage Śródmieście","Sneaker Spot","LUX STOCK"],brands:["Reserved","Cropp","House","Mohito","Sinsay","4F","Big Star","Medicine","Diverse","Tatuum","Vistula","Hugo Boss","Solar","Lancerto","Guess","MISBHV","Michael Kors","Diesel","Levi’s","Magda Butrym","Robert Kupisz","La Mania"]},
+ {name:"Амстердам",country:"Нидерланды",flag:"🇳🇱",currency:"EUR",fare:0,tag:"Амстердамский vintage и streetwear: denim, outdoor и архивные вещи",shops:["Amsterdam Thrift","Kilo Kringloop","Canal Import Thrift","Premium Resale Zuid","Nine Streets Vintage","Sneaker Canal","LUX STOCK"],brands:["HEMA","WE Fashion","America Today","Tommy Hilfiger","Denham","Scotch & Soda","Björn Borg","G-Star RAW","Patta","Daily Paper","Calvin Klein","Filling Pieces","Armani Exchange","ETQ Amsterdam","Viktor & Rolf","Iris van Herpen"]}
 ];
 // Региональные бренды распределены по редкости отдельно от международного пула.
 const localBrandTiers={
@@ -554,10 +554,10 @@ const localBrandTiers={
  "12 STOREEZ":2,"Volchok":2,"Ushatáva":2,"Baon":2,"Red September":2,
  "Gosha Rubchinskiy":3,"ZNWR":3,"Outlaw Moscow":3,"Grunge John Orchestra":3,
  "Walk of Shame":4,"Lesyanebo":4,"Viva Vox":4,
- "American Eagle":0,"Old Navy":0,"J.Crew":0,"Hollister":0,"Aeropostale":0,
- "American Apparel":1,"Eddie Bauer":1,"L.L.Bean":1,"Kith":3,"Fear of God":3,"Noah":3,"Aimé Leon Dore":3,"Rhude":3,"Tom Ford":4,"Ralph Lauren Purple Label":4,
- "Reserved":0,"Cropp":0,"House":0,"Mohito":0,"Sinsay":0,"4F":1,"Big Star":1,"Medicine":1,"Diverse":1,"Tatuum":1,"Vistula":2,"Próchnik":2,"Solar":2,"Lancerto":2,"Local Heroes":2,"MISBHV":3,"PLNY LALA":3,"Prosto":3,"Mass Denim":3,"Magda Butrym":4,"Robert Kupisz":4,"La Mania":4,
- "HEMA":0,"WE Fashion":0,"America Today":0,"Kuyichi":1,"Denham":1,"Scotch & Soda":1,"Björn Borg":1,"Patta":2,"Daily Paper":2,"The New Originals":2,"Filling Pieces":3,"Olaf Hussein":3,"ETQ Amsterdam":3,"Viktor & Rolf":4,"Iris van Herpen":4
+ "American Eagle":0,"Old Navy":0,"Tommy Hilfiger":0,"Hollister":0,"Aeropostale":0,
+ "American Apparel":1,"Eddie Bauer":1,"L.L.Bean":1,"Kith":3,"Fear of God":3,"Guess":3,"Calvin Klein":3,"Armani Exchange":3,"Tom Ford":4,"Ralph Lauren Purple Label":4,
+ "Reserved":0,"Cropp":0,"House":0,"Mohito":0,"Sinsay":0,"4F":1,"Big Star":1,"Medicine":1,"Diverse":1,"Tatuum":1,"Vistula":2,"Hugo Boss":2,"Solar":2,"Lancerto":2,"Guess":2,"MISBHV":3,"Michael Kors":3,"Diesel":3,"Levi’s":3,"Magda Butrym":4,"Robert Kupisz":4,"La Mania":4,
+ "HEMA":0,"WE Fashion":0,"America Today":0,"Tommy Hilfiger":1,"Denham":1,"Scotch & Soda":1,"Björn Borg":1,"Patta":2,"Daily Paper":2,"Calvin Klein":2,"Filling Pieces":3,"Armani Exchange":3,"ETQ Amsterdam":3,"Viktor & Rolf":4,"Iris van Herpen":4
 };
 for(const city of cities) city.brands.forEach(b=>{const k=localBrandTiers[b];if(Number.isInteger(k)&&!tiers[k][2].includes(b))tiers[k][2].push(b);});
 const palBrands=["Locoste","Dolshe&Kabbana","Guccy","Louise Vuitton","Pradaaa","Balenciagaa","Burberri","Adibas","Nikke","Pumma","Versache","Monclerre","Tommy Hilfger","Armani Exchangee","Calvin Kleinн"];
@@ -934,8 +934,14 @@ function generate(loc=0,bag=false){
 
  let k=r<.018?7:r<.09?6:r<.32?5:r<1.2?4:r<4.5?3:r<15?2:r<43?1:0;
 
- let type=loc===5?pick([6,6,6,6,7,8,9,10]):rand(0,11);
- let models=[["Boxy Logo Tee","Archive Graphic Tee","Heavyweight Cotton Tee","Ringer T-Shirt","Washed Print Tee"],["Full-Zip Hoodie","Full-Zip Hoodie","Heavyweight Pullover","Vintage Track Hoodie","Faded Zip Sweatshirt"],["501 Original","550 Relaxed Fit","Baggy Carpenter","Baggy Carpenter","Low Rise Bootcut","Low Rise Bootcut","Loose Straight Denim","Y2K Flare Jean","Y2K Flare Jean"],["Cable Knit Crewneck","Ribbed Wool Jumper","V-Neck Knit","Argyle Sweater"],["Utility Shell Jacket","Racing Jacket","Puffer Jacket","Harrington Jacket","Field Coat","Alaska Parka","Alaska Parka","Alaska Down Jacket","Fur-Trim Parka"],["Ribbed Long Sleeve","Thermal Henley","Graphic Longsleeve"],["Campus Runner","Retro Court Low","Trail Runner","Suede Skate Shoe"],["Mini Shoulder Bag","Messenger Bag","Archive Tote","Bowling Bag"],["Logo Cap","Trucker Cap","Six-Panel Cap"],["Cuban Link Chain","Box Chain","Figaro Chain","Rope Chain"],["Signet Ring","Oval Crest Ring","Chunky Band","Engraved Ring"],["Baggy Cargo Short","Denim Jort","Denim Jort","Track Short","Tailored Short"]];
+ let type;
+ // Новые аксессуары появляются отдельным шансом и не меняют старую таблицу одежды.
+ if(loc===5) type=Math.random()<.18?pick([12,13,14]):pick([6,6,6,6,7,8,9,10]);
+ else type=Math.random()<.18?pick([12,13,14]):rand(0,11);
+ let models=[["Boxy Logo Tee","Archive Graphic Tee","Heavyweight Cotton Tee","Ringer T-Shirt","Washed Print Tee"],["Full-Zip Hoodie","Full-Zip Hoodie","Heavyweight Pullover","Vintage Track Hoodie","Faded Zip Sweatshirt"],["501 Original","550 Relaxed Fit","Baggy Carpenter","Baggy Carpenter","Low Rise Bootcut","Low Rise Bootcut","Loose Straight Denim","Y2K Flare Jean","Y2K Flare Jean"],["Cable Knit Crewneck","Ribbed Wool Jumper","V-Neck Knit","Argyle Sweater"],["Utility Shell Jacket","Racing Jacket","Puffer Jacket","Harrington Jacket","Field Coat","Alaska Parka","Alaska Parka","Alaska Down Jacket","Fur-Trim Parka"],["Ribbed Long Sleeve","Thermal Henley","Graphic Longsleeve"],["Campus Runner","Retro Court Low","Trail Runner","Suede Skate Shoe"],["Mini Shoulder Bag","Messenger Bag","Archive Tote","Bowling Bag"],["Logo Cap","Trucker Cap","Six-Panel Cap"],["Cuban Link Chain","Box Chain","Figaro Chain","Rope Chain"],["Signet Ring","Oval Crest Ring","Chunky Band","Engraved Ring"],["Baggy Cargo Short","Denim Jort","Denim Jort","Track Short","Tailored Short"],
+ ["Leather Logo Belt","Classic Buckle Belt","Reversible Leather Belt","Vintage Studded Belt"],
+ ["Rectangular Sunglasses","Aviator Sunglasses","Oval Frame Shades","Sport Wrap Sunglasses"],
+ ["Wool Check Scarf","Cashmere Logo Scarf","Fringed Knit Scarf","Silk Pattern Scarf"]];
 
  let tier=tiers[k];
 
@@ -945,7 +951,12 @@ function generate(loc=0,bag=false){
  (rand(100,580)+rand(0,k*180))*p[4]*cityFactor*(s.event===1?.65:1)*seasonFactor/10
  )*10;
 
- let brand=pickRegionalBrand(k,loc);
+ let brand;
+ if(type>=12){
+  const localSet=new Set(cities[s.city||0]?.brands||[]);
+  const intl=tiers[k][2].filter(b=>!localSet.has(b)&&!palBrands.includes(b));
+  brand=pick(intl.length?intl:tiers[k][2].filter(b=>!localSet.has(b)));
+ }else brand=pickRegionalBrand(k,loc);
  let pal=(s.city||0)===0&&palBrands.includes(brand);
  let fake=pal||((s.city||0)===0&&k>=2&&Math.random()<.7);
 
@@ -958,10 +969,11 @@ function generate(loc=0,bag=false){
  return {
   id:++s.uid,k,type,brand,model:chosenModel,price,
   base:rand(tier[3],tier[4]),
-  color:pick(type===9?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d"]:type===10?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d","#9b7ac4"]:colors),
-  pattern:pick(["solid","solid","solid","solid","solid","solid","stripe","stripe","washed","washed","graphic","contrast","check"]),
-  size:type===6?rand(36,46):pick(["XS","S","M","L","XL"]),
-  condition:rand(22,100),fake,pal,
+  color:pick(type===9?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d"]:type===10?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d","#9b7ac4"]:type===12?["#8b3f2f","#242a35","#6b4a32","#c49a52","#315b4a","#a8a29a","#6c426e","#d7d0c0"]:type===13?["#171b24","#6d8b9b","#9b633e","#c49a52","#7b4e83","#d4d8dc","#b84d42","#476b57"]:type===14?["#b34c43","#315d7a","#d0a34d","#526d4f","#8a668e","#d6d0c3","#343b46","#b87950"]:colors),
+  pattern:type===14&&brand==="Burberry"?"burberry-check":pick(["solid","solid","solid","solid","solid","solid","stripe","stripe","washed","washed","graphic","contrast","check"]),
+  ...(type===14&&brand==="Burberry"?{color:"#c8ad7b"}:{}),
+  size:type===6?rand(36,46):type>=12?"OS":pick(["XS","S","M","L","XL"]),
+  condition:rand(22,100),fake:type>=12?false:fake,pal:type>=12?false:pal,
   serial,clues,checked:[],seen:false,verified:!!pal,verdict:null,
   wash:false,repair:false,cost:0,
   photo:0,photoBg:0,light:1,
@@ -975,6 +987,66 @@ function rarity(x){
 }
 
 function art(x,b=0,light=1){
+ // Аксессуары получают отдельную предметную отрисовку: цветную ткань/оправу,
+ // материалы, блики, швы и фурнитуру вместо условных чёрных пиктограмм.
+ if(x.type>=12){
+  const c=esc(x.color||"#52675e"), id=`acc-${x.id}`;
+  let body="";
+  if(x.type===12){ // ремень
+   body=`<path d="M22 82 Q120 55 218 79 L216 105 Q118 82 24 110Z" fill="url(#${id}-mat)" stroke="#171b19" stroke-width="3"/>
+   <path d="M29 88Q120 65 209 85M31 101Q120 79 208 98" fill="none" stroke="#ffffff55" stroke-width="2"/>
+   <path d="M108 76L150 70 157 111 115 119Z" fill="url(#${id}-metal)" stroke="#272923" stroke-width="4"/>
+   <path d="M119 82L143 78 148 103 124 108Z" fill="#252a27" stroke="#d7d2c4" stroke-width="3"/>
+   <circle cx="177" cy="91" r="3" fill="#e6d6a9"/><circle cx="190" cy="94" r="3" fill="#e6d6a9"/><circle cx="203" cy="97" r="3" fill="#e6d6a9"/>`;
+  }else if(x.type===13){ // очки
+   body=`<path d="M25 67L14 49 9 43M215 67L226 49 231 43" fill="none" stroke="#272a29" stroke-width="8" stroke-linecap="round"/>
+   <path d="M22 65Q48 48 91 61L102 91Q91 119 56 116Q24 112 22 65Z" fill="url(#${id}-lens)" stroke="url(#${id}-metal)" stroke-width="7"/>
+   <path d="M218 65Q192 48 149 61L138 91Q149 119 184 116Q216 112 218 65Z" fill="url(#${id}-lens)" stroke="url(#${id}-metal)" stroke-width="7"/>
+   <path d="M99 72Q120 58 141 72" fill="none" stroke="#d4d0c5" stroke-width="7" stroke-linecap="round"/>
+   <path d="M37 73Q55 61 78 69M155 69Q180 61 201 73" fill="none" stroke="#ffffff99" stroke-width="5" stroke-linecap="round"/>`;
+  }else{ // шарф
+   body=`<path d="M45 25Q80 8 111 29Q139 48 172 23L195 42Q168 75 132 66Q103 59 83 48Q67 65 39 55Z" fill="url(#${id}-mat)" stroke="#292b27" stroke-width="3"/>
+   <path d="M83 47Q102 74 119 89L153 142 184 126 151 71Q129 69 111 29" fill="url(#${id}-mat)" stroke="#292b27" stroke-width="3"/>
+   <path d="M50 29Q79 17 106 36M48 40Q75 29 99 48M126 78L157 133M139 72L170 127" fill="none" stroke="#ffffff66" stroke-width="3"/>
+   <path d="M153 139l-5 11m14-17-4 13m15-19-3 13m14-19-2 12" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
+   ${x.brand==="Burberry"?`<g opacity=".95" fill="none" stroke-linecap="square">
+    <path d="M42 25L91 12 111 29 166 57 190 42M48 38L84 26 104 42 160 69 181 57M58 50L78 42 99 57 151 82" stroke="#f3e7c9" stroke-width="5"/>
+    <path d="M62 20L51 53 73 61 95 43 112 31M130 67L159 143M143 63L174 132M155 58L185 121" stroke="#7b292b" stroke-width="3"/>
+    <path d="M70 18L60 48M120 59L151 132M164 54L192 112" stroke="#242b35" stroke-width="2"/>
+   </g>`:""}`;
+  }
+  return `<div class="art" style="background:${bg[b]||bg[0]}"><svg viewBox="0 0 240 160" style="filter:brightness(${Number(light)}) drop-shadow(0 10px 8px #0007)">
+   <defs>
+    <linearGradient id="${id}-mat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".35"/><stop offset=".28" stop-color="${c}"/><stop offset=".72" stop-color="${c}"/><stop offset="1" stop-color="#111" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="${id}-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d2"/><stop offset=".45" stop-color="#9c927e"/><stop offset="1" stop-color="#eee2c2"/></linearGradient>
+    <linearGradient id="${id}-lens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c}" stop-opacity=".95"/><stop offset=".55" stop-color="#18232b" stop-opacity=".88"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></linearGradient>
+   </defs>
+   <ellipse cx="120" cy="137" rx="91" ry="10" fill="#000" opacity=".22"/>${body}</svg>${!x.seen?'<span class="question">?</span>':""}</div>`;
+ }
+ // Отдельная чистая отрисовка украшений: без старых пересекающихся контуров.
+ const c=x.color||colors[0];
+ if(x.type===9){ // цепочка
+  const metal=`jewel-metal-${x.id}`;
+  return `<div class="art" style="background:${bg[b]||bg[0]}"><svg viewBox="0 0 240 160" style="filter:brightness(${Number(light)}) drop-shadow(0 8px 7px #0006)">
+   <defs><linearGradient id="${metal}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="${esc(c)}"/><stop offset=".62" stop-color="#777"/><stop offset="1" stop-color="#eee"/></linearGradient></defs>
+   <path d="M65 28C38 53 48 105 91 126Q120 141 149 126C192 105 202 53 175 28" fill="none" stroke="#242724" stroke-opacity=".35" stroke-width="13" stroke-linecap="round" transform="translate(0 3)"/>
+   <path d="M65 28C38 53 48 105 91 126Q120 141 149 126C192 105 202 53 175 28" fill="none" stroke="url(#${metal})" stroke-width="9" stroke-linecap="round"/>
+   <path d="M65 28C38 53 48 105 91 126Q120 141 149 126C192 105 202 53 175 28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 5"/>
+   <path d="M120 128V139" stroke="url(#${metal})" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="143" r="5" fill="url(#${metal})" stroke="#777" stroke-width="1"/>
+  </svg>${!x.seen?'<span class="question">?</span>':""}</div>`;
+ }
+ if(x.type===10){ // кольцо
+  const metal=`ring-metal-${x.id}`;
+  return `<div class="art" style="background:${bg[b]||bg[0]}"><svg viewBox="0 0 240 160" style="filter:brightness(${Number(light)}) drop-shadow(0 8px 7px #0006)">
+   <defs><linearGradient id="${metal}" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="${esc(c)}"/><stop offset=".55" stop-color="#777"/><stop offset=".82" stop-color="#eee"/><stop offset="1" stop-color="#999"/></linearGradient></defs>
+   <ellipse cx="120" cy="88" rx="57" ry="34" fill="none" stroke="#252825" stroke-opacity=".35" stroke-width="25" transform="translate(0 4)"/>
+   <ellipse cx="120" cy="85" rx="57" ry="34" fill="none" stroke="url(#${metal})" stroke-width="22"/>
+   <ellipse cx="120" cy="78" rx="54" ry="29" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+   <path d="M111 51L120 38 129 51" fill="none" stroke="url(#${metal})" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M120 37L128 45 120 53 112 45Z" fill="#dce7ed" stroke="#fff" stroke-width="2"/>
+  </svg>${!x.seen?'<span class="question">?</span>':""}</div>`;
+ }
+
  const paths=[
  "M43 28L22 37 6 65 28 77 36 63 36 125 104 125 104 63 112 77 134 65 118 37 97 28 85 24Q70 40 55 24Z",
  "M45 35Q38 5 70 5Q102 5 95 35L117 43 136 115 114 122 101 72 104 132 36 132 39 72 26 122 4 115 23 43Z",
@@ -1002,10 +1074,11 @@ function art(x,b=0,light=1){
  "M54 35Q76 53 69 87M19 86H115",
  "M70 110V134M61 124H79",
  "M55 34L70 17 85 34",
- "M32 37H108M70 25V62M36 46L49 61M104 46L91 61"
+ "M32 37H108M70 25V62M36 46L49 61M104 46L91 61",
+ "M20 70H120M62 62V79H78V62",
+ "M18 61Q36 47 56 61L64 72 76 61Q104 47 122 61M18 61L20 82Q40 92 60 78M122 61L120 82Q100 92 80 78",
+ "M38 20Q70 38 102 20M38 30Q70 48 102 30M70 38V136"
  ];
-
- let c=x.color||colors[0];
 
  return `<div class="art" style="background:${bg[b]||bg[0]}">
  <svg viewBox="0 0 140 145" style="filter:brightness(${Number(light)}) drop-shadow(0 8px 6px #0006)">
@@ -1161,6 +1234,8 @@ function avatar(){
  <defs>
   <linearGradient id="av-shade-${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
   <filter id="av-blur-${u}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+  <linearGradient id="av-lens-${u}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${esc(o.eyes?.color||"#52675e")}" stop-opacity=".95"/><stop offset=".55" stop-color="#18232b" stop-opacity=".88"/><stop offset="1" stop-color="${esc(o.eyes?.color||"#52675e")}" stop-opacity=".75"/></linearGradient>
+  <linearGradient id="av-frame-${u}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff" stop-opacity=".9"/><stop offset=".35" stop-color="${esc(o.eyes?.color||"#171b24")}"/><stop offset="1" stop-color="${esc(o.eyes?.color||"#171b24")}"/></linearGradient>
   <clipPath id="av-top-${u}"><path d="${TOP}"/></clipPath>
   <clipPath id="av-pants-${u}"><path d="${g.p}"/></clipPath>
   <clipPath id="av-short-${u}"><rect x="0" y="0" width="180" height="${cut?192:260}"/></clipPath>
@@ -1187,6 +1262,25 @@ function avatar(){
  ${o.bag?`<path d="M58 83L130 148" stroke="${esc(o.bag.color)}" stroke-width="10"/>
  <rect x="88" y="127" width="53" height="38" rx="9" fill="${esc(o.bag.color)}" stroke="#0004"/>`:""}
  ${o.ring?'<circle cx="142" cy="170" r="4" fill="none" stroke="#ffe477" stroke-width="3"/>':""}
+ ${o.waist?`<g>
+  <path d="M55 151Q90 156 125 151L124 161Q90 166 56 161Z" fill="${esc(o.waist.color||"#49352a")}" stroke="#171916" stroke-width="1.5"/>
+  <path d="M58 154Q90 159 122 154" fill="none" stroke="#fff" opacity=".22" stroke-width="1.5"/>
+  <rect x="82" y="152" width="16" height="12" rx="2" fill="#b9a16a" stroke="#453b2a" stroke-width="2"/>
+  <rect x="86" y="155" width="8" height="6" rx="1" fill="none" stroke="#51452e" stroke-width="1.5"/>
+  <circle cx="64" cy="157" r="1" fill="#d9c79b"/><circle cx="72" cy="158" r="1" fill="#d9c79b"/><circle cx="108" cy="158" r="1" fill="#d9c79b"/><circle cx="116" cy="157" r="1" fill="#d9c79b"/>
+ </g>`:""}
+ ${o.scarf?`<g>
+  <path d="M69 76Q90 87 111 76L116 91Q90 105 64 91Z" fill="${esc(o.scarf.color||"#9b3438")}" stroke="#222" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M72 83Q90 94 109 83M70 89Q90 100 112 89" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M105 91Q115 111 108 131L96 128Q101 108 96 94Z" fill="${esc(o.scarf.color||"#9b3438")}" stroke="#222" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M98 127l-3 7m7-7-1 8m6-8 1 7" stroke="${esc(o.scarf.color||"#9b3438")}" stroke-width="2" stroke-linecap="round"/>
+ </g>`:""}
+ ${o.eyes?`<g>
+  <path d="M57 44Q68 35 82 43L84 54Q70 62 59 54Z" fill="url(#av-lens-${u})" stroke="url(#av-frame-${u})" stroke-width="3.5"/>
+  <path d="M96 43Q110 35 121 44L119 54Q108 62 94 54Z" fill="url(#av-lens-${u})" stroke="url(#av-frame-${u})" stroke-width="3.5"/>
+  <path d="M83 47Q90 43 97 47M58 43L51 39M120 43L127 39" fill="none" stroke="url(#av-frame-${u})" stroke-width="4" stroke-linecap="round"/>
+  <path d="M63 44L75 41M101 42L113 40" stroke="#fff" stroke-opacity=".65" stroke-width="2.5" stroke-linecap="round"/>
+ </g>`:""}
  </svg></div>`;
 }
 
@@ -1212,7 +1306,7 @@ function card(x,mode="bag"){
  ${x.listing?'<small> 📢 В продаже</small>':""}
  ${x.offer?'<small class="good"> 💬 Покупатель</small>':""}
  ${s.shelf.includes(x.id)?'<small> 🏪 Витрина</small>':""}
- ${x.verified&&x.fake?'<small class="danger"> Реплика</small>':""}
+ ${x.verified&&x.fake&&!x.pal?'<small class="danger"> Реплика</small>':""}
  ${x.traffic>0?`<small> 🔥 ${short(x.traffic)}</small>`:""}
  </div>`;
 }
@@ -1410,7 +1504,7 @@ function enterStore(){
 
  if(!s.stores[i]){
   s.stores[i]=Array.from(
-   {length:s.event===4?22:16},()=>generate(i)
+   {length:s.event===4?33:24},()=>generate(i)
   );
 
   if(s.day===1&&i===0){
@@ -1604,7 +1698,7 @@ function reveal(x){
 
  <h2>${esc(x.brand)}</h2><p>${esc(modelName(x))}</p>
  <div class="big">${cash(appraisal(x))}</div>
- <p>${x.pal?"ПАЛЬ":(x.verified?(x.fake?"Реплика":"Оригинал"):"Предварительная оценка. Проверь подлинность!")}</p>
+ <p>${x.pal?"Подлинность пока неизвестна":(x.verified?(x.fake?"Реплика":"Оригинал"):"Предварительная оценка. Проверь подлинность!")}</p>
 
  <button class="full" onclick="$('reveal').style.display='none'">
  Продолжить
@@ -1961,7 +2055,7 @@ function item(id){
  <div style="height:1px;background:var(--line,#39423b);margin:18px 0"></div>
  <button class="full pink" onclick="film(${id})">🎵 Снять TikTok</button>
  ${!x.wash&&x.condition<100?
- `<button class="full gray" onclick="restore(${id},0)">${x.type===9||x.type===10?"✨ Обработка · 90 ₽":"🧼 Стирка · 90 ₽"}</button>`:""}
+ `<button class="full gray" onclick="restore(${id},0)">${[9,10,12,13].includes(x.type)?"✨ Обработка · 90 ₽":"🧼 Стирка · 90 ₽"}</button>`:""}
  ${!x.repair&&x.condition<100?
  `<button class="full gray" onclick="restore(${id},1)">🧵 Ремонт · 250 ₽</button>`:""}
  ${!x.pal&&!x.verified&&x.k>=2?`<button class="full gray" onclick="expert(${id})">🕵️ Проверить подлинность</button>`:""}
@@ -2757,7 +2851,7 @@ function takeAd(){
 
 /* ОБНОВЛЕНИЯ: новые записи добавляй в начало списка. */
 const gameUpdates=[
- ["🌍","AROUND THE WORLD 12.0 — доступны три новые страны!","Глобальное обновление: теперь можно отправиться из Перми в Майами, Варшаву и Амстердам. В каждой стране свои секонды, бренды, валюта и атмосфера. Открой плашку перелётов на карте и начни путешествие!"],
+ ["🧣","ACCESSORIES 13.0 — новые аксессуары!","Большое обновление аксессуаров: ремни, очки и шарфы с разными цветами, материалами и деталями. Теперь аксессуары отображаются на персонаже. Ищи новинки во всех секондах!"],
  ["🧙","Новый персонаж: Перекуп-маг!","Только по средам, ищи в телефоне. Угадай орла или решку (3 попытки) и купи вещь за полцены."],
  ["🎁","Mystery Box","Закрытые коробки с одеждой. Что внутри, узнаешь после покупки. Ищи в телефоне."],
  ["👥","Продавцы","Смотри их вещи, торгуйся о скидке и читай сообщения. Ищи в телефоне."],
@@ -3081,7 +3175,7 @@ function phone(){
   h+=`<h2>Настройки</h2>
 
   <div class="box">
-  <b>AROUND THE WORLD 12.0</b>
+  <b>ACCESSORIES 13.0</b>
   <p>${storageOK?"Автосохранение активно.":"Браузер не разрешает автосохранение."}</p>
 
   <h3>Цветовая тема</h3>
@@ -3949,7 +4043,7 @@ function render(){
  let h=`<div class="row">
  <div>
  <div class="logo">THRIFT<i>HUNTER</i></div>
- <small style="letter-spacing:2px;font-size:9px">AROUND THE WORLD 12.0 · ${seasonName()}</small>
+ <small style="letter-spacing:2px;font-size:9px">ACCESSORIES 13.0 · ${seasonName()}</small>
  </div>
 
  <div class="money">${cash(s.money)}</div>
