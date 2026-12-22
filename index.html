@@ -466,8 +466,8 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({
 const KEY="THRIFT_HUNTER_4_STREET";
 
 const tiers=[
- ["COMMON","#c4ccc3",["H&M","Zara","Bershka","Uniqlo","Pull&Bear","Mango","Weekday","ASOS","Topman","Stradivarius"],300,1000],
- ["UNCOMMON","#75ed8a",["Levi’s","Gap","Columbia","Abercrombie & Fitch","Lee","adidas","Nike","Adidas","Levi's","Puma","Vans","Champion","Reebok","Tommy Hilfiger","GAP","Jack & Jones","Fila","Kappa","Fred Perry"],900,3200],
+ ["COMMON","#c4ccc3",["H&M","Zara","Bershka","Uniqlo","Pull&Bear","Mango","Weekday","ASOS","Topman","Stradivarius","Befree","O’stin","Sela","Zarina","House","Cropp","Reserved","Mohito"],300,1000],
+ ["UNCOMMON","#75ed8a",["Levi’s","Gap","Columbia","Abercrombie & Fitch","Lee","adidas","Nike","Adidas","Levi's","Puma","Vans","Champion","Reebok","Tommy Hilfiger","GAP","Jack & Jones","Fila","Kappa","Fred Perry","SHU","12 STOREEZ","Anteater","Zolla","4F","Big Star","Medicine","Vistula","Próchnik"],900,3200],
  ["RARE","#61b6ff",["Harley-Davidson","Dr. Martens","Juicy Couture","Von Dutch","Carhartt","Stüssy","The North Face","Patagonia","Lacoste","Dickies","Ralph Lauren","Polo Ralph Lauren","Diesel","Napapijri","Helly Hansen","G-Star RAW","Evisu"],2800,8500],
  ["EPIC","#c78aff",["Stone Island","Supreme","BAPE","Palace","Off-White","C.P. Company","A.P.C.","Comme des Garçons","Our Legacy","Y-3","Acne Studios"],8000,22000],
  ["LEGENDARY","#ffb940",["Louis Vuitton","Saint Laurent","Bottega Veneta","Celine","Loewe","Gucci","Prada","Balenciaga","Dior","Burberry","Moncler","Dolce & Gabbana","Versace","Miu Miu","Fendi","Givenchy","Yves Saint Laurent"],22000,75000],
@@ -542,11 +542,38 @@ const places=[
 const weather=["☀️ Ясно","🌧️ Дождь","☁️ Облачно","❄️ Снег"];
 
 const cities=[
- {name:"Пермь",country:"Россия",flag:"🇷🇺",currency:"RUB",fare:0,tag:"Родной город: районные секонды, европейские завозы и винтажные находки",shops:["Секонд на Компросе","Ангар на вес","Европейский завоз","Премиум-комиссионка","Винтажный чердак","Спорт-сток","LUX STOCK"],brands:["Adidas","Nike","Puma","Reebok","Levi’s","Ralph Lauren","Tommy Hilfiger","Diesel","Burberry","Napapijri","Kappa","Fred Perry"]},
- {name:"Майами",country:"США",flag:"🇺🇸",currency:"USD",fare:0,tag:"Американский thrift: спортивная одежда, workwear, denim и college vintage",shops:["Miami Thrift Market","Pound Bins Outlet","Sunshine Import Thrift","Brickell Premium Resale","Ralph’s Vintage","Sneaker Avenue","LUX STOCK"],brands:["Ralph Lauren","Nike","Levi’s","Tommy Hilfiger","Carhartt","Harley-Davidson","Gap","Adidas","Champion","The North Face","Columbia","Abercrombie & Fitch"]},
- {name:"Варшава",country:"Польша",flag:"🇵🇱",currency:"PLN",fare:0,tag:"Польские second handy: европейский casual, спорт и винтаж",shops:["Warsaw Second Hand","Ciuchy na wagę","Euro Second Hand","Premium Komis","Vintage Śródmieście","Sneaker Spot","LUX STOCK"],brands:["Adidas","Puma","Nike","Reebok","Lacoste","Tommy Hilfiger","Burberry","Diesel","Levi’s","Ralph Lauren","Napapijri","The North Face"]},
- {name:"Амстердам",country:"Нидерланды",flag:"🇳🇱",currency:"EUR",fare:0,tag:"Амстердамский vintage и streetwear: denim, outdoor и архивные вещи",shops:["Amsterdam Thrift","Kilo Kringloop","Canal Import Thrift","Premium Resale Zuid","Nine Streets Vintage","Sneaker Canal","LUX STOCK"],brands:["G-Star RAW","Diesel","Levi’s","Adidas","Nike","Stone Island","Ralph Lauren","The North Face","Carhartt","Patagonia","Fila","Dr. Martens"]}
+ {name:"Пермь",country:"Россия",flag:"🇷🇺",currency:"RUB",fare:0,tag:"Родной город: районные секонды, европейские завозы и винтажные находки",shops:["Секонд на Компросе","Ангар на вес","Европейский завоз","Премиум-комиссионка","Винтажный чердак","Спорт-сток","LUX STOCK"],brands:["Befree","O’stin","Sela","Zarina","Gloria Jeans","ТВОЕ","Love Republic","Concept Club","SHU","Anteater","Zolla","Krakatau","2Mood","12 STOREEZ","Volchok","Ushatáva","Baon","Red September","Gosha Rubchinskiy","ZNWR","Outlaw Moscow","Grunge John Orchestra","Walk of Shame","Lesyanebo","Viva Vox"]},
+ {name:"Майами",country:"США",flag:"🇺🇸",currency:"USD",fare:0,tag:"Американский thrift: спортивная одежда, workwear, denim и college vintage",shops:["Miami Thrift Market","Pound Bins Outlet","Sunshine Import Thrift","Brickell Premium Resale","Ralph’s Vintage","Sneaker Avenue","LUX STOCK"],brands:["American Eagle","Old Navy","J.Crew","Hollister","Aeropostale","American Apparel","Eddie Bauer","L.L.Bean","Kith","Fear of God","Noah","Aimé Leon Dore","Rhude","Tom Ford","Ralph Lauren Purple Label"]},
+ {name:"Варшава",country:"Польша",flag:"🇵🇱",currency:"PLN",fare:0,tag:"Польские second handy: европейский casual, спорт и винтаж",shops:["Warsaw Second Hand","Ciuchy na wagę","Euro Second Hand","Premium Komis","Vintage Śródmieście","Sneaker Spot","LUX STOCK"],brands:["Reserved","Cropp","House","Mohito","Sinsay","4F","Big Star","Medicine","Diverse","Tatuum","Vistula","Próchnik","Solar","Lancerto","Local Heroes","MISBHV","PLNY LALA","Prosto","Mass Denim","Magda Butrym","Robert Kupisz","La Mania"]},
+ {name:"Амстердам",country:"Нидерланды",flag:"🇳🇱",currency:"EUR",fare:0,tag:"Амстердамский vintage и streetwear: denim, outdoor и архивные вещи",shops:["Amsterdam Thrift","Kilo Kringloop","Canal Import Thrift","Premium Resale Zuid","Nine Streets Vintage","Sneaker Canal","LUX STOCK"],brands:["HEMA","WE Fashion","America Today","Kuyichi","Denham","Scotch & Soda","Björn Borg","G-Star RAW","Patta","Daily Paper","The New Originals","Filling Pieces","Olaf Hussein","ETQ Amsterdam","Viktor & Rolf","Iris van Herpen"]}
 ];
+// Региональные бренды распределены по редкости отдельно от международного пула.
+const localBrandTiers={
+ "Befree":0,"O’stin":0,"Sela":0,"Zarina":0,"Gloria Jeans":0,"ТВОЕ":0,"Love Republic":0,
+ "Concept Club":0,"SHU":1,"Anteater":1,"Zolla":1,"Krakatau":1,"2Mood":1,
+ "12 STOREEZ":2,"Volchok":2,"Ushatáva":2,"Baon":2,"Red September":2,
+ "Gosha Rubchinskiy":3,"ZNWR":3,"Outlaw Moscow":3,"Grunge John Orchestra":3,
+ "Walk of Shame":4,"Lesyanebo":4,"Viva Vox":4,
+ "American Eagle":0,"Old Navy":0,"J.Crew":0,"Hollister":0,"Aeropostale":0,
+ "American Apparel":1,"Eddie Bauer":1,"L.L.Bean":1,"Kith":3,"Fear of God":3,"Noah":3,"Aimé Leon Dore":3,"Rhude":3,"Tom Ford":4,"Ralph Lauren Purple Label":4,
+ "Reserved":0,"Cropp":0,"House":0,"Mohito":0,"Sinsay":0,"4F":1,"Big Star":1,"Medicine":1,"Diverse":1,"Tatuum":1,"Vistula":2,"Próchnik":2,"Solar":2,"Lancerto":2,"Local Heroes":2,"MISBHV":3,"PLNY LALA":3,"Prosto":3,"Mass Denim":3,"Magda Butrym":4,"Robert Kupisz":4,"La Mania":4,
+ "HEMA":0,"WE Fashion":0,"America Today":0,"Kuyichi":1,"Denham":1,"Scotch & Soda":1,"Björn Borg":1,"Patta":2,"Daily Paper":2,"The New Originals":2,"Filling Pieces":3,"Olaf Hussein":3,"ETQ Amsterdam":3,"Viktor & Rolf":4,"Iris van Herpen":4
+};
+for(const city of cities) city.brands.forEach(b=>{const k=localBrandTiers[b];if(Number.isInteger(k)&&!tiers[k][2].includes(b))tiers[k][2].push(b);});
+const palBrands=["Locoste","Dolshe&Kabbana","Guccy","Louise Vuitton","Pradaaa","Balenciagaa","Burberri","Adibas","Nikke","Pumma","Versache","Monclerre","Tommy Hilfger","Armani Exchangee","Calvin Kleinн"];
+function pickRegionalBrand(k,loc){
+ const tier=tiers[k];
+ const local=(cities[s.city||0]?.brands||[]).filter(b=>brandRank(b)===k);
+ const international=tier[2].filter(b=>!local.includes(b));
+ if((s.city||0)===0&&(loc===4||loc===6))return pick(international.length?international:tier[2]);
+ if((s.city||0)===0){
+  const roll=Math.random()*100;
+  if(roll<10)return pick(palBrands);
+  if(local.length&&international.length)return roll<45?pick(local):pick(international);
+ }
+ if(local.length&&international.length)return Math.random()<.40?pick(local):pick(international);
+ return pick(local.length?local:tier[2]);
+}
 const weekdays=["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
 function weekday(){return weekdays[s.day%7]}
 function storeName(i){
@@ -700,7 +727,7 @@ s.hairColor=Number.isInteger(s.hairColor)&&s.hairColor>=0&&s.hairColor<hairs.len
 s.reputation=Number.isFinite(s.reputation)?Math.max(0,Math.min(100,s.reputation)):50;
 s.sound=typeof s.sound==='boolean'?s.sound:true;
 s.feedLikes=Array.isArray(s.feedLikes)?s.feedLikes:[];
-if(s.worldCitySchema!==2){s.city=Number.isInteger(s.city)&&s.city>=0&&s.city<3?s.city+1:0;s.worldCitySchema=2;}
+if(s.worldCitySchema!==2){s.city=Number.isInteger(s.city)&&s.city>=0&&s.city<cities.length?s.city:0;s.worldCitySchema=2;}
 s.city=Number.isInteger(s.city)&&s.city>=0&&s.city<cities.length?s.city:0;
 s.resellerOffer=s.resellerOffer||null;
 s.theme=Number.isInteger(s.theme)&&s.theme>=0&&s.theme<5?s.theme:0;
@@ -790,10 +817,15 @@ function line(a,b){
 }
 
 function modal(title,html){
- $("sheet").innerHTML=`<div class="row"><b>${title}</b>
+ const sheet=$("sheet"), overlay=$("overlay");
+ // При обновлении уже открытой карточки сохраняем её позицию прокрутки.
+ // Новое модальное окно по-прежнему открывается сверху.
+ const wasOpen=overlay.style.display==="flex";
+ const previousScroll=wasOpen?sheet.scrollTop:0;
+ sheet.innerHTML=`<div class="row"><b>${title}</b>
  <button class="gray" onclick="closeSheet()">✕</button></div>${html}`;
- $("overlay").style.display="flex";
- $("sheet").scrollTop=0;
+ overlay.style.display="flex";
+ sheet.scrollTop=previousScroll;
 }
 
 function closeSheet(){
@@ -882,7 +914,7 @@ function generate(loc=0,bag=false){
   const luxuryBrands=["Prada","Gucci","Louis Vuitton","Dior","Saint Laurent","Balenciaga","Burberry","Bottega Veneta","Celine","Loewe","Maison Margiela","Chrome Hearts","Miu Miu","Rick Owens","Versace","Dolce & Gabbana"];
   const luxuryModels=["Archive Leather Jacket","Monogram Shoulder Bag","Runway Wool Coat","Logo Zip Hoodie","Vintage Leather Boots","Silk Shirt","Cashmere Knitwear","Designer Denim","Leather Biker Jacket","Runway Track Jacket"];
   const type=pick([0,1,3,4,4,5,6,7,7,8,9,10]);
-  const brand=pick(luxuryBrands),fake=Math.random()<.7,condition=rand(65,99);
+  const brand=pick(luxuryBrands),fake=(s.city||0)===0&&Math.random()<.7,condition=rand(65,99);
   const k=brandRank(brand);
   const grail=false;
    const base=rand(tiers[k][3],tiers[k][4]);
@@ -913,7 +945,9 @@ function generate(loc=0,bag=false){
  (rand(100,580)+rand(0,k*180))*p[4]*cityFactor*(s.event===1?.65:1)*seasonFactor/10
  )*10;
 
- let fake=k>=2&&Math.random()<.7;
+ let brand=pickRegionalBrand(k,loc);
+ let pal=(s.city||0)===0&&palBrands.includes(brand);
+ let fake=pal||((s.city||0)===0&&k>=2&&Math.random()<.7);
 
  let serial=rand(10000,99999);
 
@@ -922,13 +956,13 @@ function generate(loc=0,bag=false){
  if(isTrendModel(chosenModel))price=Math.round(price*1.45);
 
  return {
-  id:++s.uid,k,type,brand:pick(tier[2].concat(cities[s.city||0].brands.filter(b=>brandRank(b)===k))),model:chosenModel,price,
+  id:++s.uid,k,type,brand,model:chosenModel,price,
   base:rand(tier[3],tier[4]),
   color:pick(type===9?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d"]:type===10?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d","#9b7ac4"]:colors),
   pattern:pick(["solid","solid","solid","solid","solid","solid","stripe","stripe","washed","washed","graphic","contrast","check"]),
   size:type===6?rand(36,46):pick(["XS","S","M","L","XL"]),
-  condition:rand(22,100),fake,
-  serial,clues,checked:[],seen:false,verified:false,verdict:null,
+  condition:rand(22,100),fake,pal,
+  serial,clues,checked:[],seen:false,verified:!!pal,verdict:null,
   wash:false,repair:false,cost:0,
   photo:0,photoBg:0,light:1,
   listing:0,offer:null,traffic:0,filmed:[],
@@ -1519,16 +1553,12 @@ function storePage(){
  return `<div class="hero">
  <span class="tag">OPEN · ДО 22:00</span>
  <h2>${p[0]} ${storeName(s.location)}</h2>
- <p>${p[2]} · ${cities[s.city||0].flag} ${cities[s.city||0].name}</p></div>
+ <p>${p[2]} · ${cities[s.city||0].flag} ${cities[s.city||0].name}</p>
+ ${s.location===1?`<div style="margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)"><b>📦 Закрытые мешки</b><p style="margin:8px 0 14px;color:#b9c5b7">Одежда на вес. Содержимое неизвестно.</p><button class="full" onclick="bags()">Выбрать мешок</button></div>`:""}
+ </div>
 
  ${s.location===6?`<div class="box" style="border:1px solid #b99aff;background:linear-gradient(135deg,#292139,#17151e)"><div class="row"><b>💎 DESIGNER STOCK</b><span class="tag">LUXURY ONLY</span></div><p>Только люкс и дизайнерские бренды. Цены высокие, покупателей много: лоты могут исчезнуть за несколько секунд.</p><p class="muted">На проверку подлинности после первого осмотра даётся 15 секунд. Не успеешь — вещь заберёт конкурент.</p></div>`:""}
  ${raceHTML()}
- ${s.location===1?`
- <div class="box"><b>📦 Закрытые мешки</b>
- <p class="muted">Одежда на вес. Содержимое неизвестно.</p>
- <button class="full" onclick="bags()">Выбрать мешок</button>
- </div>`:""}
-
  <div class="row"><h3>Вешалки · ${stock().length}</h3>
  <button class="gray" onclick="go(0)">← Карта</button></div>
 
@@ -1574,8 +1604,7 @@ function reveal(x){
 
  <h2>${esc(x.brand)}</h2><p>${esc(modelName(x))}</p>
  <div class="big">${cash(appraisal(x))}</div>
- <p>${x.verified?(x.fake?"Реплика":"Оригинал"):
- "Предварительная оценка. Проверь подлинность!"}</p>
+ <p>${x.pal?"ПАЛЬ":(x.verified?(x.fake?"Реплика":"Оригинал"):"Предварительная оценка. Проверь подлинность!")}</p>
 
  <button class="full" onclick="$('reveal').style.display='none'">
  Продолжить
@@ -1633,7 +1662,7 @@ function inspect(id){
   // Перекупы интересуются только брендами уровня RARE и выше.
   // COMMON и UNCOMMON (масс-маркет и обычный спорт) не подходят.
   const brandTier=tiers.findIndex(t=>t[2].includes(x.brand));
-  const resellerEligible=brandTier>=2&&x.k>=2;
+  const resellerEligible=s.location!==6&&brandTier>=2&&x.k>=2;
   if(resellerEligible&&Math.random()<.2){
    const asking=Math.max(100,Math.round(value(x)*rand(72,105)/100));
    s.resellerOffer={id:x.id,name:pick(rivals)[0],amount:asking};
@@ -1659,7 +1688,7 @@ function inspect(id){
  ${line("Состояние",x.condition+"%")}
  ${line("Цена секонда",cash(x.price))}
  ${line("Оценка",cash(appraisal(x)))}
- ${line("Подлинность",x.verified?(x.fake?"❌ Реплика":"✅ Оригинал"):"Не проверена")}
+ ${line("Подлинность",x.pal?"❌ ПАЛЬ":(x.verified?(x.fake?"❌ Реплика":"✅ Оригинал"):"Не проверена"))}
  ${x.luxury&&!x.verified?`<div class="box"><b class="danger">⏱ Проверка ограничена по времени</b><p id="luxDeadline" class="danger">Осталось ${Math.max(0,Math.ceil((x.legitDeadline-Date.now())/1000))} сек.</p></div>`:""}
 
  ${s.resellerOffer&&s.resellerOffer.id===x.id?`<div class="npc" style="margin-top:16px"><div class="row"><b>🤝 ${esc(s.resellerOffer.name)} предлагает сделку</b><span class="tag">ПЕРЕКУП</span></div><p>Перекупу понравилась именно эта вещь с вешалки. Он готов забрать её прямо сейчас.</p>${line("Предлагает за эту вещь",cash(s.resellerOffer.amount))}<button class="full" onclick="acceptReseller()">🤝 Продать ему</button><button class="full gray" onclick="rejectReseller(${id})">Отказаться</button></div>`:""}
@@ -1749,18 +1778,12 @@ function expert(id){
  `<button class="full gray" onclick="clue(${id},${i})">Изучить · 5 минут</button>`}
  </div>`).join("")}
 
- ${x.verdict===null?
- `<div class="flex">
- <button onclick="guess(${id},false)">Оригинал</button>
- <button class="gray" onclick="guess(${id},true)">Подделка</button>
- </div>`:
- `<p>Мой вердикт: ${x.verdict?"подделка":"оригинал"}</p>`}
-
  <button class="full gray" onclick="verify(${id})">
  Платная экспертиза · ${cash(dynamicPrice(Math.max(50,250-s.lens*50)))}
  </button>
 
- <button class="full" onclick="${owned?'item':'inspect'}(${id})">Вернуться к вещи</button>
+ ${!owned?`<button class="full" onclick="buy(${id})">Купить вещь · ${cash(x.price)}</button>`:""}
+ <button class="full gray" onclick="${owned?`item(${id})`:`inspect(${id})`}">Вернуться к вещи</button>
  `);
 }
 
@@ -1921,43 +1944,35 @@ function item(id){
  <p class="muted">${esc(modelName(x))}</p>
 
  ${line("Тип",types[x.type])}
- ${line("Подлинность",x.verified||x.k<2?(x.fake?"Реплика":"Оригинал"):"Не проверена")}
+ ${line("Подлинность",x.pal?"❌ ПАЛЬ":(x.verified||x.k<2?(x.fake?"Реплика":"Оригинал"):"Не проверена"))}
  ${line("Состояние",x.condition+"%")}
  ${line("Расходы",cash(x.price+x.cost))}
  ${line("Рыночная цена",cash(appraisal(x)))}
  ${line("Качество фото",x.photo?x.photo+"%":"Нет")}
  ${line("Активность TikTok",num(x.traffic))}
 
- <button class="full pink" onclick="film(${id})">🎵 Снять видео</button>
-
  ${x.listing?
  `<button class="full" onclick="messages(${id})">💬 Объявление · ${cash(x.listing)}</button>
  <button class="full gray" onclick="unlist(${id})">Снять объявление</button>`:
-
  shelf?
  `<button class="full gray" onclick="shelfToggle(${id})">Убрать с витрины</button>`:
-
- `<button class="full gray" onclick="wear(${id})">${equipped(x)?"Снять":"🧍 Надеть"}</button>
-
+ `<button class="full" onclick="listing(${id})">📱 Выставить на продажу</button>
+ <button class="full gray" onclick="quickSell(${id})">Быстрая продажа · ${cash(appraisal(x)*.48)}</button>
+ <div style="height:1px;background:var(--line,#39423b);margin:18px 0"></div>
+ <button class="full pink" onclick="film(${id})">🎵 Снять TikTok</button>
  ${!x.wash&&x.condition<100?
- `<button class="full gray" onclick="restore(${id},0)">🧼 Стирка · 90 ₽</button>`:""}
-
+ `<button class="full gray" onclick="restore(${id},0)">${x.type===9||x.type===10?"✨ Обработка · 90 ₽":"🧼 Стирка · 90 ₽"}</button>`:""}
  ${!x.repair&&x.condition<100?
  `<button class="full gray" onclick="restore(${id},1)">🧵 Ремонт · 250 ₽</button>`:""}
-
- <button class="full gray" onclick="customize(${id})">🧵 Кастомизация и реставрация</button>
+ ${!x.pal&&!x.verified&&x.k>=2?`<button class="full gray" onclick="expert(${id})">🕵️ Проверить подлинность</button>`:""}
+ <details style="margin-top:12px;background:var(--panel2,#2d352f);border-radius:16px;padding:0 16px">
+ <summary style="padding:17px 4px;font-weight:800;cursor:pointer;list-style:none">＋ Другое</summary>
+ <div style="padding:0 0 12px">
+ <button class="full gray" onclick="wear(${id})">${equipped(x)?"Снять":"🧍 Надеть"}</button>
  <button class="full gray" onclick="camera(${id})">📸 Сделать фото</button>
-
- ${!x.verified&&x.k>=2?`<button class="full gray" onclick="expert(${id})">🕵️ Проверить подлинность</button>`:""}
-
- <button class="full" onclick="listing(${id})">📱 Выставить на продажу</button>
-
- ${s.shop?
- `<button class="full gray" onclick="shelfToggle(${id})">🏪 Добавить на витрину</button>`:""}
-
- <button class="full gray" onclick="quickSell(${id})">
- Быстрая продажа · ${cash(appraisal(x)*.48)}
- </button>`}
+ <button class="full gray" onclick="customize(${id})">🧵 Кастомизация и реставрация</button>
+ ${s.shop?`<button class="full gray" onclick="shelfToggle(${id})">🏪 Добавить на витрину</button>`:""}
+ </div></details>`}
  `);
 }
 
@@ -3609,7 +3624,7 @@ function advance(){
  s.event=Math.random()<.34?0:rand(1,6);
  s.demand=rand(0,11);
 
- s.stores={};s.location=-1;s.visited=[];s.job=false;makeSellerStock();sellerDailyMessages();
+ s.stores={};s.location=-1;s.visited=[];s.job=false;makeSellerStock();s.sellerMessages=[];sellerDailyMessages();
 
  s.quest={id:rand(0,5),n:0,claimed:false};
 
@@ -3812,7 +3827,7 @@ function loadGame(){
 
   const valid=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 
-  if(!a||![4,5,6,7,8].includes(a.version)||!a.tt||!a.stores||!a.quest||
+  if(!a||![4,5,6,7,8,9].includes(a.version)||!a.tt||!a.stores||!a.quest||
   !a.outfit||typeof a.name!=="string")throw Error();
 
   for(let k of ["inventory","visited","collection","shelf",
@@ -3952,7 +3967,7 @@ function render(){
  </div>
 
  ${s.debt>0?`<p class="danger">Задолженность: ${cash(s.debt)}</p>`:""}
- <div class="muted">⭐ Репутация продавца: ${s.reputation}/100 · ${repLabel()}</div>`;
+ <div class="muted" style="text-align:center">EXP: ${num(s.xp)}</div>`;
 
  h+=[mapPage,storePage,inventory,phone,home][tab]();
 
