@@ -1021,7 +1021,7 @@ function topParts(x,u){
  const t=x.type, m=modelName(x).toLowerCase(), c=esc(x.color||'#777');
  const parka=t===4&&/parka|down|fur/.test(m), puff=t===4&&/puffer|down/.test(m), hood=t===1||parka||puff||/shell/.test(m);
  const hem=parka?152:142;
- const d=t===0?'M96 20Q120 32 144 20L176 31L206 62L183 81L167 66L168 140Q120 147 72 140L73 66L57 81L34 62L64 31Z'
+ const d=t===0?'M96 20Q120 31 144 20L166 27Q178 32 184 45L198 67L178 79L164 62L164 140Q120 146 76 140L76 62L62 79L42 67L56 45Q62 32 74 27Z'
   :`M96 20Q120 32 144 20L172 30Q186 40 190 60L208 130L185 137L167 76L${parka?171:167} ${hem}Q120 ${hem+5} ${parka?69:73} ${hem}L73 76L55 137L32 130L50 60Q54 40 68 30Z`;
  let fold=FD('M76 68Q88 92 80 118M164 72Q150 98 160 126M92 132Q120 124 146 134M56 78Q66 88 54 100M184 78Q174 90 188 102','M82 72Q93 94 87 114M157 78Q147 98 153 118');
  const rib=(y)=>LN(`M74 ${y}Q120 ${y+5} 166 ${y}`,'#0004',11)+LN(`M74 ${y}Q120 ${y+5} 166 ${y}`,'#0005',9,'stroke-dasharray="1.4 2.6"')+(t?LN('M35 125L57 132M205 125L183 132','#0005',9,'stroke-dasharray="1.4 2.6"'):'');
@@ -1068,9 +1068,10 @@ function topParts(x,u){
 function pantsParts(x,u,cx,top,h,W){
  const m=modelName(x).toLowerCase(), short=x.type===11;
  const X=f=>+(cx+W*f).toFixed(1), Y=f=>+(top+h*f).toFixed(1);
- const [ko,ho,ki,hi]=/flare/.test(m)?[.84,1.10,.25,.26]:/bootcut/.test(m)?[.86,1.02,.26,.27]:/baggy|carpenter|cargo/.test(m)?[1.27,1.3,.14,.18]:/loose|jort/.test(m)?[1.16,1.18,.18,.24]:/relaxed/.test(m)?[1.08,1,.24,.36]:/track/.test(m)?[1.14,1.2,.2,.22]:[.96,.92,.28,.34];
+ const [ko,ho,ki,hi]=/flare/.test(m)?[.84,1.32,.25,.19]:/bootcut/.test(m)?[.86,1.32,.26,.19]:/baggy|carpenter|cargo/.test(m)?[1.27,1.3,.14,.18]:/loose|jort/.test(m)?[1.16,1.18,.18,.24]:/relaxed/.test(m)?[1.08,1,.24,.36]:/track/.test(m)?[1.14,1.2,.2,.22]:[.96,.92,.28,.34];
  const L=short?(/jort/.test(m)?.66:/track/.test(m)?.38:/cargo/.test(m)?.6:.52):1;
- const side=k=>short?`L${X(k*1.04)} ${Y(.2)}L${X(k*ho)} ${Y(L)}`:`L${X(k*1.02)} ${Y(.18)}Q${X(k*ko)} ${Y(.42)} ${X(k*ko)} ${Y(.58)}Q${X(k*ko)} ${Y(.76)} ${X(k*ho)} ${Y(1)}`;
+ const flare=/flare|bootcut/.test(m);
+ const side=k=>short?`L${X(k*1.04)} ${Y(.2)}L${X(k*ho)} ${Y(L)}`:flare?`L${X(k*1.02)} ${Y(.18)}Q${X(k*.91)} ${Y(.38)} ${X(k*.91)} ${Y(.58)}Q${X(k*.91)} ${Y(.70)} ${X(k*.94)} ${Y(.77)}Q${X(k*1.02)} ${Y(.88)} ${X(k*ho)} ${Y(1)}`:`L${X(k*1.02)} ${Y(.18)}Q${X(k*ko)} ${Y(.42)} ${X(k*ko)} ${Y(.58)}Q${X(k*ko)} ${Y(.76)} ${X(k*ho)} ${Y(1)}`;
  const inner=k=>short?`L${X(k*hi)} ${Y(L)}`:`L${X(k*hi)} ${Y(1)}Q${X(k*ki)} ${Y(.75)} ${X(k*ki)} ${Y(.56)}`;
  const rs=side(1), ri=inner(1);
  const d=`M${X(-1)} ${Y(0)}L${X(1)} ${Y(0)}${rs}${ri}L${X(.04)} ${Y(.3)}L${X(-.04)} ${Y(.3)}`+
