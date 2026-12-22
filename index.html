@@ -913,12 +913,18 @@ function generate(loc=0,bag=false){
  if(loc===6){
   const luxuryBrands=["Prada","Gucci","Louis Vuitton","Dior","Saint Laurent","Balenciaga","Burberry","Bottega Veneta","Celine","Loewe","Maison Margiela","Chrome Hearts","Miu Miu","Rick Owens","Versace","Dolce & Gabbana"];
   const luxuryModels=["Archive Leather Jacket","Monogram Shoulder Bag","Runway Wool Coat","Logo Zip Hoodie","Vintage Leather Boots","Silk Shirt","Cashmere Knitwear","Designer Denim","Leather Biker Jacket","Runway Track Jacket"];
-  const type=pick([0,1,3,4,4,5,6,7,7,8,9,10]);
+  // В LUX STOCK также могут попадаться дизайнерские аксессуары.
+  const luxuryAccessoryModels={
+   12:["Leather Logo Belt","Classic Buckle Belt","Reversible Leather Belt","Vintage Studded Belt"],
+   13:["Rectangular Sunglasses","Aviator Sunglasses","Oval Frame Shades","Sport Wrap Sunglasses"],
+   14:["Wool Check Scarf","Cashmere Logo Scarf","Fringed Knit Scarf","Silk Pattern Scarf"]
+  };
+  const type=pick([0,1,3,4,4,5,6,7,7,8,9,10,12,13,14]);
   const brand=pick(luxuryBrands),fake=(s.city||0)===0&&Math.random()<.7,condition=rand(65,99);
   const k=brandRank(brand);
   const grail=false;
    const base=rand(tiers[k][3],tiers[k][4]);
-   return {id:++s.uid,k,type,brand,model:pick(luxuryModels),price:Math.max(5000,Math.round(base*rand(35,80)/100/1000)*1000),
+   return {id:++s.uid,k,type,brand,model:pick(luxuryAccessoryModels[type]||luxuryModels),price:Math.max(5000,Math.round(base*rand(35,80)/100/1000)*1000),
    base,color:pick(colors),pattern:pick(["solid","solid","washed","graphic","check"]),
    size:type===6?rand(36,46):pick(["XS","S","M","L","XL"]),condition,fake,
    serial:rand(10000,99999),clues:[0,1,2,3].map(()=>Math.random()<(fake?.8:.13)),checked:[],seen:false,verified:false,verdict:null,
@@ -2049,8 +2055,23 @@ function openBag(n){
 }
 
 /* ИНВЕНТАРЬ */
+let invSort="price-desc", invKind="all";
 
 function inventory(){
+ let items=[...s.inventory];
+ const groups={
+  upper:[0,1,3,4,5], lower:[2,11], footwear:[6],
+  accessories:[7,8,9,10,12,13,14]
+ };
+ if(invKind!=="all"){
+  if(groups[invKind])items=items.filter(x=>groups[invKind].includes(Number(x.type)));
+  else items=items.filter(x=>Number(x.type)===Number(invKind));
+ }
+ if(invSort==="equipped")items.sort((a,b)=>Number(equipped(b))-Number(equipped(a)));
+ else if(invSort==="price-desc")items.sort((a,b)=>appraisal(b)-appraisal(a));
+ else if(invSort==="price-asc")items.sort((a,b)=>appraisal(a)-appraisal(b));
+ else if(invSort==="newest")items.sort((a,b)=>Number(b.id)-Number(a.id));
+ const typeOptions=types.map((t,i)=>`<option value="${i}" ${invKind===String(i)?"selected":""}>${t}</option>`).join("");
  return `<div class="row"><h2>Гардероб</h2>
  <b>${s.inventory.length}/${capacity()}</b></div>
 
@@ -2060,19 +2081,42 @@ function inventory(){
  </div>
 
  <div class="flex">
- <button class="gray" onclick="sortInv()">💎 По цене</button>
  <button class="gray" onclick="go(4)">🧍 Примерка</button>
  </div>
 
+ <details style="margin:12px 0;background:var(--panel2,#2d352f);border-radius:16px;padding:0 14px">
+  <summary style="padding:15px 2px;font-weight:800;cursor:pointer">⚙️ Фильтры и сортировка</summary>
+  <small>Сортировка</small>
+  <select aria-label="Сортировка вещей" onchange="setInvSort(this.value)">
+   <option value="price-desc" ${invSort==="price-desc"?"selected":""}>💎 Сначала дороже</option>
+   <option value="equipped" ${invSort==="equipped"?"selected":""}>🧍 Сначала надетые</option>
+   <option value="price-asc" ${invSort==="price-asc"?"selected":""}>Сначала дешевле</option>
+   <option value="newest" ${invSort==="newest"?"selected":""}>Сначала новые</option>
+  </select>
+  <small>Вид вещи</small>
+  <select aria-label="Вид вещи" onchange="setInvKind(this.value)">
+   <option value="all" ${invKind==="all"?"selected":""}>Все виды</option>
+   <optgroup label="Категории">
+    <option value="upper" ${invKind==="upper"?"selected":""}>Верх</option>
+    <option value="lower" ${invKind==="lower"?"selected":""}>Низ</option>
+    <option value="footwear" ${invKind==="footwear"?"selected":""}>Обувь</option>
+    <option value="accessories" ${invKind==="accessories"?"selected":""}>Аксессуары</option>
+   </optgroup>
+   <optgroup label="Конкретный тип">${typeOptions}</optgroup>
+  </select>
+  <button class="full gray" style="margin:5px 0 14px" onclick="resetInvFilters()">Сбросить фильтры</button>
+ </details>
+
  <button class="full pink" onclick="chooseFilm()">🎵 Снять TikTok</button>
-
  <div style="height:12px"></div>
- ${grid(s.inventory)}`;
+ ${grid(items)}`;
 }
 
-function sortInv(){
- s.inventory.sort((a,b)=>appraisal(b)-appraisal(a));render();
-}
+function setInvSort(value){invSort=value;render();}
+function setInvKind(value){invKind=value;render();}
+function resetInvFilters(){invSort="price-desc";invKind="all";render();}
+
+function sortInv(){invSort="price-desc";render();}
 
 function item(id){
  let x=get(id);if(!x)return;
