@@ -1011,7 +1011,7 @@ function clothPrint(x,t,u){
  if(p==='dots') return tile(16,0,0,'<circle cx="4" cy="4" r="2.6" fill="#fff" opacity=".65"/><circle cx="12" cy="12" r="2.6" fill="#fff" opacity=".65"/>');
  if(p==='camo') return tile(48,0,0,'<path d="M2 8Q12 0 20 9T16 22Q4 26 2 8ZM28 30Q40 22 46 34T32 44Q22 40 28 30Z" fill="#000" opacity=".32"/><path d="M26 4Q40 0 42 12T30 18ZM6 32Q18 28 20 40T6 44Z" fill="#c9bd8a" opacity=".45"/>');
  if(p==='colorblock') return '<path d="M-200 -200H440V62H-200Z" fill="#f4efe2" opacity=".8"/><path d="M-200 62H440V74H-200Z" fill="#b8453c"/>';
- if(p==='tiedye') return '<g transform="translate(120 80)" fill="none" stroke-width="9" opacity=".4">'+[12,30,48,66,84].map((r,i)=>`<circle r="${r}" stroke="${['#f4efe2','#d0608a','#5aa7c7'][i%3]}" stroke-dasharray="${r/2} ${r/6}"/>`).join('')+'</g>';
+ if(p==='tiedye') return `<defs><filter id="${u}-dye" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g transform="translate(120 80)" filter="url(#${u}-dye)" opacity=".48"><path d="M-78 -9Q-67 -62 -18 -68Q37 -86 69 -39Q99 4 58 47Q22 86 -31 62Q-86 43 -78 -9Z" fill="#5aa7c7" opacity=".72"/><path d="M-55 -4Q-43 -48 1 -49Q49 -51 53 -8Q62 34 19 47Q-25 62 -51 29Z" fill="#d0608a" opacity=".68"/><path d="M-30 -8Q-21 -31 4 -29Q30 -25 28 1Q25 27 0 29Q-27 27 -30 -8Z" fill="#f4efe2" opacity=".8"/><path d="M-83 18Q-48 4 -28 26M30 -59Q52 -34 78 -36M-14 68Q14 46 45 63" fill="none" stroke="#f4efe2" stroke-width="12" opacity=".55"/></g>`;
  if(p==='washed') return `<filter id="${u}-ws" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><g fill="#fff" opacity=".22" filter="url(#${u}-ws)"><ellipse cx="96" cy="70" rx="15" ry="30"/><ellipse cx="146" cy="100" rx="14" ry="28"/></g>`;
  if(p==='contrast') return t===6?L('M80 120Q120 80 190 108','#ffffff88',9):'<path d="M-200 -200H440V55Q120 72 -200 55Z" fill="#fff" opacity=".3"/>';
  return '';
@@ -1025,8 +1025,8 @@ const BT=(x,y,r=2.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#d8ceb2" strok
 function garmentSVG(x,u,d,inner,outer,px=120,py=80){
  const c=esc(x.color||'#777');
  return `<defs><clipPath id="${u}-c"><path d="${d}"/></clipPath><filter id="${u}-b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
- <linearGradient id="${u}-v"><stop stop-color="#000" stop-opacity=".36"/><stop offset=".34" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>
- ${LN(d,'#101312',3)}<path d="${d}" fill="${c}"/><g clip-path="url(#${u}-c)"><g transform="translate(${px-120} ${py-80})">${clothPrint(x,x.type,u)}</g><rect width="240" height="260" fill="url(#${u}-v)"/><g filter="url(#${u}-b)">${inner}${LN(d,'#000',8,'opacity=".3"')}</g></g>${outer}`;
+ <filter id="${u}-fabric"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .48 0 0 0 0 .46 0 0 0 0 .4 0 0 0 .13 0"/></filter><linearGradient id="${u}-v" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#000" stop-opacity=".38"/><stop offset=".25" stop-color="#fff" stop-opacity=".18"/><stop offset=".52" stop-color="#fff" stop-opacity=".015"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>
+ ${LN(d,'#101312',3)}<path d="${d}" fill="${c}"/><g clip-path="url(#${u}-c)"><g transform="translate(${px-120} ${py-80})">${clothPrint(x,x.type,u)}</g><rect width="240" height="260" fill="url(#${u}-v)"/><rect width="240" height="260" filter="url(#${u}-fabric)" opacity=".22"/><g filter="url(#${u}-b)">${inner}${LN(d,'#000',8,'opacity=".3"')}</g></g>${outer}`;
 }
 function topParts(x,u){
  const t=x.type, m=modelName(x).toLowerCase(), c=esc(x.color||'#777');
@@ -1038,6 +1038,7 @@ function topParts(x,u){
  let fold=FD('M76 68Q88 92 80 118M164 72Q150 98 160 126M92 132Q120 124 146 134M56 78Q66 88 54 100M184 78Q174 90 188 102','M82 72Q93 94 87 114M157 78Q147 98 153 118');
  const rib=(y)=>LN(`M74 ${y}Q120 ${y+5} 166 ${y}`,'#0004',11)+LN(`M74 ${y}Q120 ${y+5} 166 ${y}`,'#0005',9,'stroke-dasharray="1.4 2.6"')+(t?LN('M35 125L57 132M205 125L183 132','#0005',9,'stroke-dasharray="1.4 2.6"'):'');
  let o=SM('M73 76Q70 50 70 31M167 76Q170 50 170 31'), back='';
+ const collarDefs=`<defs><linearGradient id="${u}-collarL" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient><linearGradient id="${u}-collarR" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>`;
  const body=vest?`M96 20Q120 48 144 20L164 28Q158 58 172 76L171 142Q120 147 69 142L68 76Q82 58 76 28Z`:d;
  const neck=LN('M97 21Q120 45 143 21',c,6)+LN('M97 21Q120 45 143 21',/ringer/.test(m)?'#f4efe2':'#0005',/ringer/.test(m)?5:6,/ringer/.test(m)?'':'stroke-dasharray="1.2 2.4"');
  if(t===0){
@@ -1055,33 +1056,58 @@ function topParts(x,u){
   if(/argyle/.test(m)) o+=[93,120,147].map((n,i)=>`<path d="M${n} 52l13 22-13 22-13-22Z" fill="${i===1?'#f4efe2':'#22262b'}" opacity=".55"/>`).join('')+LN('M80 52L160 126M160 52L80 126','#f4efe2',1,'stroke-dasharray="4 3"');
  }
  if(t===1){
-  o+=rib(137)+SM('M89 128L97 100L143 100L151 128')+(/zip|track/.test(m)?LN('M120 56V142','#0008',5)+LN('M120 58V140','#d8ceb2',2.4,'stroke-dasharray="2 1.6"'):'')+(/track/.test(m)?LN('M63 34L42 128M177 34L198 128','#f4efe2',4):'');
+  o+=rib(137)+SM('M89 128L97 100L143 100L151 128')+(/zip|track/.test(m)?LN(`M120 ${hood?31:56}V142`,'#0009',5)+LN(`M120 ${hood?32:58}V140`,'#d8ceb2',2.4,'stroke-dasharray="2 1.6"')+LN(`M120 ${hood?34:60}V140`,'#fff5',.8):'')+(/track/.test(m)?LN('M63 34L42 128M177 34L198 128','#f4efe2',4):'');
  }
  if(t===4){
-  o+=LN(`M120 44V${hem}`,'#0009',5)+LN(`M120 46V${hem-2}`,'#d8ceb2',2,'stroke-dasharray="2 1.6"');
+  const zipTop=hood?31:44;
+  o+=LN(`M120 ${zipTop}V${hem}`,'#0009',5)+LN(`M120 ${zipTop+2}V${hem-2}`,'#d8ceb2',2,'stroke-dasharray="2 1.6"');
   if(puff){o+=[54,74,94,114,132].map(y=>LN(`M71 ${y}Q95 ${y+7} 119 ${y}Q145 ${y+7} 169 ${y}`,'#0007',2.6)+LN(`M73 ${y+5}Q95 ${y+11} 117 ${y+5}M123 ${y+5}Q145 ${y+11} 167 ${y+5}`,'#fff4',3)).join('')+[62,88,112].map(y=>LN(`M${64-(y-30)/4} ${y}l18 7M${176+(y-30)/4} ${y}l-18 7`,'#0006',2.4)).join('');}
   else if(/racing/.test(m)) o+=LN('M70 46L118 58M170 46L122 58','#f4efe2',8)+LN('M71 56L118 68M169 56L122 68','#c4473a',5)+rib(136)+`<rect x="134" y="78" width="22" height="13" rx="3" fill="#f4efe2"/>`+LN('M138 85h14','#c4473a',3);
   else if(/harrington/.test(m)) o+=rib(136)+SM('M82 96L96 114M158 96L144 114')+BT(91,108)+BT(149,108);
   else o+=[[78,62,30],[132,62,30],[76,104,34],[130,104,34]].map(([a,b,w])=>SM(`M${a} ${b}h${w}v${w*.8}h-${w}Z`)+LN(`M${a} ${b+8}h${w}`,'#0007',2)+BT(a+w/2,b+5,2)).join('');
   if(/field/.test(m)) o+=LN('M73 98H167','#0006',5);
-  if(!hood) o+=`<path d="M97 20L120 38L143 20L158 30L139 49L120 38L101 49L82 30Z" fill="${c}" stroke="#000a" stroke-width="1.6"/><path d="M97 20L120 38L143 20L158 30L139 49L120 38L101 49L82 30Z" fill="#fff2"/>`;
+  if(!hood) o+=`<path d="M97 12L120 31L143 12L162 25L139 54L120 42L101 54L78 25Z" fill="${c}" stroke="#000a" stroke-width="1.7"/><path d="M97 12L120 31L143 12L162 25L139 54L120 42L101 54L78 25Z" fill="#fff2"/><path d="M97 12L120 31L101 54M143 12L120 31L139 54" fill="none" stroke="#fff5" stroke-width="1.8"/>`;
  }
  if(/polo|button-up/.test(m)){
-  const col=`<path d="M96 20L120 38L144 20L156 30L136 48L120 38L104 48L84 30Z" fill="${c}" stroke="#000a" stroke-width="1.6"/><path d="M96 20L120 38L144 20L156 30L136 48L120 38L104 48L84 30Z" fill="#fff3"/>`, end=/polo/.test(m)?72:140;
+  o+=collarDefs;
+  const isPolo=/polo/.test(m);
+  const col=isPolo
+   ?`<path d="M99 17Q120 29 141 17L141 34Q120 43 99 34Z" fill="#0006" stroke="#0009" stroke-width="1.5"/><path d="M96 12Q120 25 144 12L145 30Q120 41 95 30Z" fill="${c}" stroke="#000a" stroke-width="1.8"/><path d="M96 12L120 28L103 51L82 23Z" fill="${c}" stroke="#0009" stroke-width="1.7"/><path d="M144 12L120 28L137 51L158 23Z" fill="${c}" stroke="#0009" stroke-width="1.7"/><path d="M96 12L120 28L103 51M144 12L120 28L137 51" fill="none" stroke="#fff7" stroke-width="2"/><path d="M82 23Q92 37 103 51M158 23Q148 37 137 51" fill="none" stroke="#0006" stroke-width="2"/>`
+   :`<path d="M99 18Q120 30 141 18L141 34Q120 43 99 34Z" fill="#0006" stroke="#0009" stroke-width="1.5"/><path d="M96 14Q120 26 144 14L145 31Q120 42 95 31Z" fill="${c}" stroke="#000a" stroke-width="1.8"/><path d="M96 14L120 29L104 52L80 25Z" fill="${c}" stroke="#000b" stroke-width="2"/><path d="M144 14L120 29L136 52L160 25Z" fill="${c}" stroke="#000b" stroke-width="2"/><path d="M96 14L120 29L104 52L80 25Z" fill="url(#${u}-collarL)" opacity=".55"/><path d="M144 14L120 29L136 52L160 25Z" fill="url(#${u}-collarR)" opacity=".55"/><path d="M96 14L120 29L104 52M144 14L120 29L136 52" fill="none" stroke="#fff7" stroke-width="2"/><path d="M80 25Q91 35 104 52M160 25Q149 35 136 52" fill="none" stroke="#0006" stroke-width="2"/>`;
+  const end=isPolo?72:140;
+  if(isPolo) o+=`<path d="M103 18Q120 25 137 18L137 29Q120 37 103 29Z" fill="${c}" stroke="#0009" stroke-width="1.5"/><path d="M106 20Q120 26 134 20" fill="none" stroke="#fff6" stroke-width="1.5"/>`;
   o+=SM(`M115 40V${end}M125 40V${end}`)+[48,60,...(end>100?[78,96,114,132]:[])].map(y=>BT(120,y)).join('')+col;
  }
  if(hood){
-  // Hood is DOWN: a compact folded fabric shape sits behind the neckline,
-  // rather than a raised hood/cowl wrapped around the neck.
-  // Опущенный капюшон: ткань лежит за воротом, видна мягкая складка
-  // по верхнему краю и две боковые части, без широкой дуги на груди.
-  const b='M78 33Q72 19 82 9Q91 1 105 7Q120 13 135 7Q149 1 158 9Q168 19 162 33Q151 28 140 29Q120 35 100 29Q89 28 78 33Z',
-        f='M82 18Q96 25 120 25Q144 25 158 18L153 26Q140 32 120 32Q100 32 87 26Z';
-  back=`<path d="${b}" fill="${c}" stroke="#101312" stroke-width="1.8"/><path d="M84 21Q94 9 105 16Q120 24 135 16Q146 9 156 21" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/><path d="${b}" fill="#0002"/>`;
-  o+=`<path d="${f}" fill="${c}" stroke="#101312" stroke-width="1.5"/><path d="${f}" fill="#fff1"/>`+FD('M91 21Q105 28 120 28Q135 28 149 21');
-  if(t===1) o+=LN('M109 32Q105 54 109 76M131 32Q135 54 129 72','#eee',2)+BT(109,78,2)+BT(129,74,2);
+  // Опущенный капюшон: форма и отделка индивидуальны для каждой вещи,
+  // но симметричны и построены по одной аккуратной выкройке.
+  const seed=String(x.id||'')+modelName(x)+String(x.brand||'');
+  let hoodHash=0; for(let i=0;i<seed.length;i++) hoodHash=(hoodHash*31+seed.charCodeAt(i))>>>0;
+  const hv=hoodHash%4;
+  const shapes=[
+   ['M78 33Q72 19 82 9Q91 1 105 7Q120 13 135 7Q149 1 158 9Q168 19 162 33Q151 28 140 29Q120 35 100 29Q89 28 78 33Z','M82 18Q96 25 120 25Q144 25 158 18L153 26Q140 32 120 32Q100 32 87 26Z'],
+   ['M76 32Q70 17 83 7Q94 0 106 7Q120 13 134 7Q148 0 159 7Q170 17 164 32Q151 27 140 28Q120 34 100 28Q88 27 76 32Z','M80 17Q96 26 120 26Q144 26 160 17L154 27Q140 33 120 33Q100 33 86 27Z'],
+   ['M79 34Q70 20 83 8Q94 2 106 8Q120 14 134 8Q146 2 157 8Q170 20 161 34Q149 29 139 30Q120 36 101 30Q90 29 79 34Z','M83 18Q98 27 120 27Q142 27 157 18L151 27Q138 34 120 34Q102 34 89 27Z'],
+   ['M77 32Q73 18 84 8Q95 1 106 7Q120 12 134 7Q146 1 157 8Q168 18 163 32Q151 29 140 28Q120 34 100 28Q88 29 77 32Z','M81 17Q96 24 120 24Q144 24 159 17L154 27Q140 32 120 32Q100 32 86 27Z']
+  ];
+  const [b,f]=shapes[hv];
+  back=`<path d="${b}" fill="${c}" stroke="#101312" stroke-width="2" stroke-linejoin="round"/><path d="${b}" fill="#0002"/>`;
+  // A soft inner fold and a clearly tailored seam make the hood read as fabric.
+  back+=LN(hv===1?'M84 20Q98 11 108 17Q120 23 132 17Q144 11 156 20':hv===2?'M85 22Q100 10 120 18Q140 10 155 22':'M84 21Q96 10 106 16Q120 23 134 16Q146 10 156 21','#fff',3,'stroke-opacity=".22"');
+  if(hv===1) back+=LN('M120 12Q118 20 120 28','#0007',1.8,'stroke-dasharray="2 2"');
+  if(hv===2) back+=LN('M87 26Q120 38 153 26','#fff5',2);
+  if(hv===3) back+=LN('M91 11Q120 19 149 11','#fff5',2.2);
+  o+=`<path d="${f}" fill="${c}" stroke="#101312" stroke-width="1.7" stroke-linejoin="round"/><path d="${f}" fill="#0002"/>`;
+  o+=LN(hv===2?'M89 21Q105 30 120 30Q135 30 151 21': 'M91 21Q105 28 120 28Q135 28 149 21','#fff5',1.5);
+  if(hv===0) o+=LN('M100 25Q120 31 140 25','#0005',1.5);
+  if(hv===1) o+=LN('M88 25Q120 35 152 25','#0005',1.8);
+  if(hv===3) o+=LN('M95 27Q120 33 145 27','#fff4',2);
+  if(t===1){
+   // Drawcords start at the hood opening, not halfway down the chest.
+   o+=LN('M109 31Q105 51 109 76M131 31Q135 51 129 76','#eee9',2.1)+BT(109,77,2)+BT(129,77,2);
+   if(hv===1) o+=BT(109,77,2.8,'#b9a98b')+BT(129,77,2.8,'#b9a98b');
+  }
   if(parka){
-   // Fur trim follows the exposed rear hood contour.
    const fur='M80 30Q72 19 82 9Q91 1 105 7Q120 13 135 7Q149 1 158 9Q168 19 160 30';
    back+=LN(fur,'#7b6245',12)+LN(fur,'#c5ad87',10)+LN(fur,'#eee1c9',6,'stroke-dasharray=".7 3.2"')+LN(fur,'#fff5df',2,'stroke-dasharray=".7 4.5"');
   }
