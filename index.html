@@ -925,7 +925,7 @@ function generate(loc=0,bag=false){
   const grail=false;
    const base=rand(tiers[k][3],tiers[k][4]);
    return {id:++s.uid,k,type,brand,model:pick(luxuryAccessoryModels[type]||luxuryModels),price:Math.max(5000,Math.round(base*rand(35,80)/100/1000)*1000),
-   base,color:pick(colors),pattern:pick(["solid","solid","washed","graphic","check"]),
+   base,color:pick(colors),pattern:pick(["solid","solid","washed","graphic","check","vstripe","dots","camo","colorblock","tiedye"]),
    size:type===6?rand(36,46):pick(["XS","S","M","L","XL"]),condition,fake,
    serial:rand(10000,99999),clues:[0,1,2,3].map(()=>Math.random()<(fake?.8:.13)),checked:[],seen:false,verified:false,verdict:null,
    wash:false,repair:false,cost:0,photo:0,photoBg:0,light:1,listing:0,offer:null,traffic:0,filmed:[],bagged:false,luxury:true,legitDeadline:0};
@@ -944,10 +944,7 @@ function generate(loc=0,bag=false){
  // Новые аксессуары появляются отдельным шансом и не меняют старую таблицу одежды.
  if(loc===5) type=Math.random()<.18?pick([12,13,14]):pick([6,6,6,6,7,8,9,10]);
  else type=Math.random()<.18?pick([12,13,14]):rand(0,11);
- let models=[["Boxy Logo Tee","Archive Graphic Tee","Heavyweight Cotton Tee","Ringer T-Shirt","Washed Print Tee"],["Full-Zip Hoodie","Full-Zip Hoodie","Heavyweight Pullover","Vintage Track Hoodie","Faded Zip Sweatshirt"],["501 Original","550 Relaxed Fit","Baggy Carpenter","Baggy Carpenter","Low Rise Bootcut","Low Rise Bootcut","Loose Straight Denim","Y2K Flare Jean","Y2K Flare Jean"],["Cable Knit Crewneck","Ribbed Wool Jumper","V-Neck Knit","Argyle Sweater"],["Utility Shell Jacket","Racing Jacket","Puffer Jacket","Harrington Jacket","Field Coat","Alaska Parka","Alaska Parka","Alaska Down Jacket","Fur-Trim Parka"],["Ribbed Long Sleeve","Thermal Henley","Graphic Longsleeve"],["Campus Runner","Retro Court Low","Trail Runner","Suede Skate Shoe"],["Mini Shoulder Bag","Messenger Bag","Archive Tote","Bowling Bag"],["Logo Cap","Trucker Cap","Six-Panel Cap"],["Cuban Link Chain","Box Chain","Figaro Chain","Rope Chain"],["Signet Ring","Oval Crest Ring","Chunky Band","Engraved Ring"],["Baggy Cargo Short","Denim Jort","Denim Jort","Track Short","Tailored Short"],
- ["Leather Logo Belt","Classic Buckle Belt","Reversible Leather Belt","Vintage Studded Belt"],
- ["Rectangular Sunglasses","Aviator Sunglasses","Oval Frame Shades","Sport Wrap Sunglasses"],
- ["Wool Check Scarf","Cashmere Logo Scarf","Fringed Knit Scarf","Silk Pattern Scarf"]];
+ let models=[["Boxy Logo Tee","Archive Graphic Tee","Heavyweight Cotton Tee","Ringer T-Shirt","Washed Print Tee","Polo Shirt"],["Full-Zip Hoodie","Full-Zip Hoodie","Heavyweight Pullover","Vintage Track Hoodie","Faded Zip Sweatshirt"],["501 Original","550 Relaxed Fit","Baggy Carpenter","Baggy Carpenter","Low Rise Bootcut","Low Rise Bootcut","Loose Straight Denim","Y2K Flare Jean","Y2K Flare Jean"],["Cable Knit Crewneck","Ribbed Wool Jumper","V-Neck Knit","Argyle Sweater"],["Utility Shell Jacket","Racing Jacket","Puffer Jacket","Harrington Jacket","Field Coat","Alaska Parka","Alaska Parka","Alaska Down Jacket","Fur-Trim Parka","Utility Vest"],["Ribbed Long Sleeve","Thermal Henley","Graphic Longsleeve","Button-Up Shirt"],["Campus Runner","Retro Court Low","Trail Runner","Suede Skate Shoe","High Top Canvas","Leather Boots","Chunky Sneaker"],["Mini Shoulder Bag","Messenger Bag","Archive Tote","Bowling Bag"],["Logo Cap","Trucker Cap","Six-Panel Cap"],["Cuban Link Chain","Box Chain","Figaro Chain","Rope Chain"],["Signet Ring","Oval Crest Ring","Chunky Band","Engraved Ring"],["Baggy Cargo Short","Denim Jort","Denim Jort","Track Short","Tailored Short","Denim Skirt"],["Leather Logo Belt","Classic Buckle Belt","Reversible Leather Belt","Vintage Studded Belt"],["Rectangular Sunglasses","Aviator Sunglasses","Oval Frame Shades","Sport Wrap Sunglasses"],["Wool Check Scarf","Cashmere Logo Scarf","Fringed Knit Scarf","Silk Pattern Scarf"]];
 
  let tier=tiers[k];
 
@@ -976,7 +973,7 @@ function generate(loc=0,bag=false){
   id:++s.uid,k,type,brand,model:chosenModel,price,
   base:rand(tier[3],tier[4]),
   color:pick(type===9?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d"]:type===10?["#c8c8c8","#d6b36a","#b7c5ce","#272727","#c47b4d","#9b7ac4"]:type===12?["#8b3f2f","#242a35","#6b4a32","#c49a52","#315b4a","#a8a29a","#6c426e","#d7d0c0"]:type===13?["#171b24","#6d8b9b","#9b633e","#c49a52","#7b4e83","#d4d8dc","#b84d42","#476b57"]:type===14?["#b34c43","#315d7a","#d0a34d","#526d4f","#8a668e","#d6d0c3","#343b46","#b87950"]:colors),
-  pattern:type===14&&brand==="Burberry"?"burberry-check":pick(["solid","solid","solid","solid","solid","solid","stripe","stripe","washed","washed","graphic","contrast","check"]),
+  pattern:type===14&&brand==="Burberry"?"burberry-check":pick(["solid","solid","solid","solid","solid","solid","stripe","stripe","washed","washed","graphic","contrast","check","vstripe","dots","camo","colorblock","tiedye"]),
   ...(type===14&&brand==="Burberry"?{color:"#c8ad7b"}:{}),
   size:type===6?rand(36,46):type>=12?"OS":pick(["XS","S","M","L","XL"]),
   condition:rand(22,100),fake:type>=12?false:fake,pal:type>=12?false:pal,
@@ -1000,7 +997,21 @@ function clothPrint(x,t,u){
  if(p==='burberry-check') return tile(22,-1,3,L('M5 0V22M0 5H22','#f3e7c9',6,'opacity=".8"')+L('M11 0V22M0 11H22','#242b35',2.4,'opacity=".8"')+L('M17 0V22M0 17H22','#8c2f32',1.4));
  if(p==='check'&&t<6) return tile(22,4,4,'<path d="M6 0V22M0 6H22" stroke="#fff" stroke-width="5" opacity=".3"/><path d="M15 0V22M0 15H22" stroke="#000" stroke-width="1.5" opacity=".3"/>');
  if(p==='stripe'&&t<9) return tile(16,0,0,'<path d="M0 4H16" stroke="#fff" stroke-opacity=".45" stroke-width="5"/>');
- if(p==='graphic'&&[0,1,3,5].includes(t)) return `<g transform="translate(120 76)"><rect x="-23" y="-17" width="46" height="31" rx="4" fill="#f4efe2"/>${L('M-15 7L-5 -5L3 3L9 -2L16 7','#2b302d',3)}<circle cx="9" cy="-9" r="3.5" fill="#d06a4a"/></g>`;
+ if(p==='graphic'&&[0,1,3,5].includes(t)){
+  const T=(v,z,f)=>`<text x="0" y="${z/3}" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${z}" fill="${f}" stroke="#222" stroke-width=".8">${v}</text>`;
+  const P=[
+   '<path d="M-14 -4Q-14 -19 0 -19T14 -4Q14 5 7 8V15H-7V8Q-14 5 -14 -4Z" fill="#f4efe2"/><circle cx="-6" cy="-3" r="4" fill="#222"/><circle cx="6" cy="-3" r="4" fill="#222"/><path d="M0 2l-3 5h6ZM-3 10v5M3 10v5" stroke="#222" fill="#222"/>',
+   '<path d="M0 -22Q4 -8 12 -12Q10 -4 17 -2Q18 17 0 18T-16 0Q-8 3 -9 -10Q-2 -6 0 -22Z" fill="#e4572e"/><path d="M1 -6Q12 4 8 11T-6 12Q-10 4 -3 0Q0 4 1 -6Z" fill="#f7c548"/>',
+   '<path d="M0 -20L5 -6L20 -6L8 3L13 18L0 9L-13 18L-8 3L-20 -6L-5 -6Z" fill="#f7c548" stroke="#222"/>',
+   T('93',30,'#f4efe2'),];
+  const i=Math.abs(Number(x.id)||0)%5;
+  return i===4?`<g transform="translate(120 76)"><rect x="-23" y="-17" width="46" height="31" rx="4" fill="#f4efe2"/>${L('M-15 7L-5 -5L3 3L9 -2L16 7','#2b302d',3)}<circle cx="9" cy="-9" r="3.5" fill="#d06a4a"/></g>`:`<g transform="translate(120 76)">${P[i]}</g>`;
+ }
+ if(p==='vstripe'&&t!==6&&t!==7) return tile(14,0,0,'<path d="M4 0V14" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>');
+ if(p==='dots') return tile(16,0,0,'<circle cx="4" cy="4" r="2.6" fill="#fff" opacity=".65"/><circle cx="12" cy="12" r="2.6" fill="#fff" opacity=".65"/>');
+ if(p==='camo') return tile(48,0,0,'<path d="M2 8Q12 0 20 9T16 22Q4 26 2 8ZM28 30Q40 22 46 34T32 44Q22 40 28 30Z" fill="#000" opacity=".32"/><path d="M26 4Q40 0 42 12T30 18ZM6 32Q18 28 20 40T6 44Z" fill="#c9bd8a" opacity=".45"/>');
+ if(p==='colorblock') return '<path d="M-200 -200H440V62H-200Z" fill="#f4efe2" opacity=".8"/><path d="M-200 62H440V74H-200Z" fill="#b8453c"/>';
+ if(p==='tiedye') return '<g transform="translate(120 80)" fill="none" stroke-width="9" opacity=".4">'+[12,30,48,66,84].map((r,i)=>`<circle r="${r}" stroke="${['#f4efe2','#d0608a','#5aa7c7'][i%3]}" stroke-dasharray="${r/2} ${r/6}"/>`).join('')+'</g>';
  if(p==='washed') return `<filter id="${u}-ws" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><g fill="#fff" opacity=".22" filter="url(#${u}-ws)"><ellipse cx="96" cy="70" rx="15" ry="30"/><ellipse cx="146" cy="100" rx="14" ry="28"/></g>`;
  if(p==='contrast') return t===6?L('M80 120Q120 80 190 108','#ffffff88',9):'<path d="M-200 -200H440V55Q120 72 -200 55Z" fill="#fff" opacity=".3"/>';
  return '';
@@ -1021,13 +1032,21 @@ function topParts(x,u){
  const t=x.type, m=modelName(x).toLowerCase(), c=esc(x.color||'#777');
  const parka=t===4&&/parka|down|fur/.test(m), puff=t===4&&/puffer|down/.test(m), hood=t===1||parka||puff||/shell/.test(m);
  const hem=parka?152:142;
- const d=t===0?'M96 20Q120 31 144 20L166 27Q178 32 184 45L198 67L178 79L164 62L164 140Q120 146 76 140L76 62L62 79L42 67L56 45Q62 32 74 27Z'
+ const d=t===0?'M96 20Q120 42 144 20L168 27Q180 32 186 43L200 68L178 80L165 61L166 140Q120 146 74 140L75 61L62 80L40 68L54 43Q60 32 72 27Z'
   :`M96 20Q120 32 144 20L172 30Q186 40 190 60L208 130L185 137L167 76L${parka?171:167} ${hem}Q120 ${hem+5} ${parka?69:73} ${hem}L73 76L55 137L32 130L50 60Q54 40 68 30Z`;
+ const vest=/vest/.test(m);
  let fold=FD('M76 68Q88 92 80 118M164 72Q150 98 160 126M92 132Q120 124 146 134M56 78Q66 88 54 100M184 78Q174 90 188 102','M82 72Q93 94 87 114M157 78Q147 98 153 118');
  const rib=(y)=>LN(`M74 ${y}Q120 ${y+5} 166 ${y}`,'#0004',11)+LN(`M74 ${y}Q120 ${y+5} 166 ${y}`,'#0005',9,'stroke-dasharray="1.4 2.6"')+(t?LN('M35 125L57 132M205 125L183 132','#0005',9,'stroke-dasharray="1.4 2.6"'):'');
  let o=SM('M73 76Q70 50 70 31M167 76Q170 50 170 31'), back='';
+ const body=vest?`M96 20Q120 48 144 20L164 28Q158 58 172 76L171 142Q120 147 69 142L68 76Q82 58 76 28Z`:d;
  const neck=LN('M97 21Q120 45 143 21',c,6)+LN('M97 21Q120 45 143 21',/ringer/.test(m)?'#f4efe2':'#0005',/ringer/.test(m)?5:6,/ringer/.test(m)?'':'stroke-dasharray="1.2 2.4"');
- if(t===0) o=SM('M73 66L69 34M167 66L171 34M74 134Q120 141 166 134')+neck+(/ringer/.test(m)?LN('M37 61L59 79M203 61L181 79','#f4efe2',5):SM('M39 59L61 76M201 59L179 76'));
+ if(t===0){
+  // Футболка: манжеты идут ровно по краю рукава и обрезаются по крою
+  const ring=/ringer/.test(m), col=ring?'#f4efe2':c;
+  const cuffs=ring?LN('M37 66.4L65 81.6M203 66.4L175 81.6','#f4efe2',11,'style="stroke-linecap:butt"'):SM('M43 62.5L65 74.5M197 62.5L175 74.5');
+  back=`<path d="M96 20Q120 42 144 20Q120 27 96 20Z" fill="${c}"/><path d="M96 20Q120 42 144 20Q120 27 96 20Z" fill="#0006"/>`+LN('M96 20Q120 27 144 20',col,3);
+  o=`<g clip-path="url(#${u}-c)">${cuffs}</g>`+SM('M75 61Q70 45 72 28M165 61Q170 45 168 28M75 134Q120 140 165 134')+LN('M96 20Q120 42 144 20',col,6)+(ring?'':LN('M96 20Q120 42 144 20','#0004',6,'stroke-dasharray="1.2 2.4"'));
+ }
  if(t===5) o+=neck+rib(137)+(/henley/.test(m)?SM('M115 33L115 66M125 33L125 66')+BT(120,40)+BT(120,50)+BT(120,60):'')+(/ribbed|thermal/.test(m)?[84,96,108,132,144,156].map(n=>LN(`M${n} 40V132`,'#0003',1.2)).join(''):'');
  if(t===3){
   o+=rib(137)+(/v-neck/.test(m)?LN('M96 21L120 60L144 21','#0006',7)+LN('M99 21L120 54L141 21',c,3):neck);
@@ -1047,6 +1066,10 @@ function topParts(x,u){
   if(/field/.test(m)) o+=LN('M73 98H167','#0006',5);
   if(!hood) o+=`<path d="M97 20L120 38L143 20L158 30L139 49L120 38L101 49L82 30Z" fill="${c}" stroke="#000a" stroke-width="1.6"/><path d="M97 20L120 38L143 20L158 30L139 49L120 38L101 49L82 30Z" fill="#fff2"/>`;
  }
+ if(/polo|button-up/.test(m)){
+  const col=`<path d="M96 20L120 38L144 20L156 30L136 48L120 38L104 48L84 30Z" fill="${c}" stroke="#000a" stroke-width="1.6"/><path d="M96 20L120 38L144 20L156 30L136 48L120 38L104 48L84 30Z" fill="#fff3"/>`, end=/polo/.test(m)?72:140;
+  o+=SM(`M115 40V${end}M125 40V${end}`)+[48,60,...(end>100?[78,96,114,132]:[])].map(y=>BT(120,y)).join('')+col;
+ }
  if(hood){
   // Hood is DOWN: a compact folded fabric shape sits behind the neckline,
   // rather than a raised hood/cowl wrapped around the neck.
@@ -1063,13 +1086,19 @@ function topParts(x,u){
    back+=LN(fur,'#7b6245',12)+LN(fur,'#c5ad87',10)+LN(fur,'#eee1c9',6,'stroke-dasharray=".7 3.2"')+LN(fur,'#fff5df',2,'stroke-dasharray=".7 4.5"');
   }
  }
- return {back,front:garmentSVG(x,u,d,fold,o)};
+ if(vest) o=LN('M120 46V142','#0009',5)+LN('M120 48V140','#d8ceb2',2,'stroke-dasharray="2 1.6"')+[78,130].map(a=>SM(`M${a} 100h32v26h-32Z`)+BT(a+16,105)).join('');
+ return {back,front:garmentSVG(x,u,body,fold,o)};
 }
 function pantsParts(x,u,cx,top,h,W){
  const m=modelName(x).toLowerCase(), short=x.type===11;
  const X=f=>+(cx+W*f).toFixed(1), Y=f=>+(top+h*f).toFixed(1);
  const [ko,ho,ki,hi]=/flare/.test(m)?[.84,1.32,.25,.19]:/bootcut/.test(m)?[.86,1.32,.26,.19]:/baggy|carpenter|cargo/.test(m)?[1.27,1.3,.14,.18]:/loose|jort/.test(m)?[1.16,1.18,.18,.24]:/relaxed/.test(m)?[1.08,1,.24,.36]:/track/.test(m)?[1.14,1.2,.2,.22]:[.96,.92,.28,.34];
  const L=short?(/jort/.test(m)?.66:/track/.test(m)?.38:/cargo/.test(m)?.6:.52):1;
+ if(/skirt/.test(m)){
+  const d=`M${X(-1)} ${Y(0)}L${X(1)} ${Y(0)}L${X(1.35)} ${Y(.6)}Q${X(0)} ${Y(.66)} ${X(-1.35)} ${Y(.6)}Z`;
+  const o=SM(`M${X(-1)} ${Y(.07)}L${X(1)} ${Y(.07)}M${X(0)} ${Y(.07)}L${X(0)} ${Y(.62)}`)+BT(X(0),Y(.035),2.2)+[-1,1].map(k=>SM(`M${X(k*.9)} ${Y(.09)}Q${X(k*.7)} ${Y(.2)} ${X(k*.35)} ${Y(.08)}`)).join('');
+  return {d,len:.6,svg:garmentSVG(x,u,d,'',o,cx,top+h/2)};
+ }
  const flare=/flare|bootcut/.test(m);
  const side=k=>short?`L${X(k*1.04)} ${Y(.2)}L${X(k*ho)} ${Y(L)}`:flare?`L${X(k*1.02)} ${Y(.18)}Q${X(k*.91)} ${Y(.38)} ${X(k*.91)} ${Y(.58)}Q${X(k*.91)} ${Y(.70)} ${X(k*.94)} ${Y(.77)}Q${X(k*1.02)} ${Y(.88)} ${X(k*ho)} ${Y(1)}`:`L${X(k*1.02)} ${Y(.18)}Q${X(k*ko)} ${Y(.42)} ${X(k*ko)} ${Y(.58)}Q${X(k*ko)} ${Y(.76)} ${X(k*ho)} ${Y(1)}`;
  const inner=k=>short?`L${X(k*hi)} ${Y(L)}`:`L${X(k*hi)} ${Y(1)}Q${X(k*ki)} ${Y(.75)} ${X(k*ki)} ${Y(.56)}`;
@@ -1085,10 +1114,20 @@ function pantsParts(x,u,cx,top,h,W){
   o+=SM(`M${X(k*.92)} ${Y(.09)}Q${X(k*.75)} ${Y(.22)} ${X(k*.35)} ${Y(.08)}`)+SM(`M${X(k*(hi+.03))} ${Y(L-.035)}L${X(k*(ho-.03))} ${Y(L-.035)}`);
   if(/cargo/.test(m)){const a=Math.min(k*.5,k*1.08),y=short?L-.26:.44;o+=SM(`M${X(a)} ${Y(y)}h${W*.58}v${h*.18}h-${W*.58}Z`)+LN(`M${X(a)} ${Y(y+.05)}h${W*.58}`,'#0008',2.4)}
  });
- if(/carpenter/.test(m)) o+=SM(`M${X(-.95)} ${Y(.34)}h${W*.4}v${h*.18}h-${W*.4}Z`)+LN(`M${X(.5)} ${Y(.38)}q${W*.45} ${h*.02} ${W*.4} ${h*.14}`,'#d8ceb2',2.4)+SM(`M${X(.45)} ${Y(.5)}l${W*.5} ${h*.02}`);
+ if(/carpenter/.test(m)) o+=SM(`M${X(-.95)} ${Y(.34)}h${W*.4}v${h*.18}h-${W*.4}Z`)+SM(`M${X(.55)} ${Y(.34)}h${W*.4}v${h*.18}h-${W*.4}Z`);
  if(/track/.test(m)) o+=LN(`M${X(-.95)} ${Y(.08)}L${X(-ho+.08)} ${Y(L-.02)}M${X(.95)} ${Y(.08)}L${X(ho-.08)} ${Y(L-.02)}`,'#f4efe2',3);
  if(/slim|skinny|tapered/.test(m)) o+=FD(`M${X(-hi)} ${Y(.965)}Q${X(-.18)} ${Y(.94)} ${X(-.08)} ${Y(.97)}M${X(hi)} ${Y(.965)}Q${X(.18)} ${Y(.94)} ${X(.08)} ${Y(.97)}`);
  return {d,len:L,svg:garmentSVG(x,u,d,fold,o,cx,top+h/2)};
+}
+
+function wearMarks(x){
+ if(!x.seen||x.condition>=70) return '';
+ const n=Math.abs(Number(x.id)||0), low=x.type>=6&&x.type<=8;
+ const at=i=>[(low?[88,120,152]:[90,146,104,138])[(n+i)%(low?3:4)], low?100+(n*7+i*13)%26:(x.type===2?50:62)+(n*17+i*37)%62];
+ let [a,b]=at(0), o=`<path d="M${a-10} ${b}l14 -5M${a-8} ${b+5}l16 -6M${a-4} ${b+10}l10 -4" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/>`;
+ if(x.condition<50){[a,b]=at(1); o+=`<g fill="#4a2f1c" opacity=".45"><ellipse cx="${a}" cy="${b}" rx="10" ry="6"/><circle cx="${a+12}" cy="${b+6}" r="2.5"/></g>`;}
+ if(x.condition<30){[a,b]=at(2); o+=`<path d="M${a-8} ${b}l5 -5 4 3 6 -2 1 7 -7 4 -4 -3Z" fill="#171a18" stroke="#eee8" stroke-width="1" stroke-dasharray="1.5 1.5"/>`;}
+ return o;
 }
 
 function art(x,b=0,light=1){
@@ -1114,11 +1153,8 @@ function art(x,b=0,light=1){
    <path d="M83 47Q102 74 119 89L153 142 184 126 151 71Q129 69 111 29" fill="url(#${id}-mat)" stroke="#292b27" stroke-width="3"/>
    <path d="M50 29Q79 17 106 36M48 40Q75 29 99 48M126 78L157 133M139 72L170 127" fill="none" stroke="#ffffff66" stroke-width="3"/>
    <path d="M153 139l-5 11m14-17-4 13m15-19-3 13m14-19-2 12" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
-   ${x.brand==="Burberry"?`<g opacity=".95" fill="none" stroke-linecap="square">
-    <path d="M42 25L91 12 111 29 166 57 190 42M48 38L84 26 104 42 160 69 181 57M58 50L78 42 99 57 151 82" stroke="#f3e7c9" stroke-width="5"/>
-    <path d="M62 20L51 53 73 61 95 43 112 31M130 67L159 143M143 63L174 132M155 58L185 121" stroke="#7b292b" stroke-width="3"/>
-    <path d="M70 18L60 48M120 59L151 132M164 54L192 112" stroke="#242b35" stroke-width="2"/>
-   </g>`:""}`;
+   ${x.brand==="Burberry"?`<pattern id="${id}-bb" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M8 0V34M0 8H34" stroke="#b89a6a" stroke-width="10" opacity=".55"/><path d="M22 0V34M0 22H34" stroke="#242b35" stroke-width="3" opacity=".75"/><path d="M28 0V34M0 28H34" stroke="#8c2f32" stroke-width="1.8"/></pattern>
+   <g fill="url(#${id}-bb)"><path d="M45 25Q80 8 111 29Q139 48 172 23L195 42Q168 75 132 66Q103 59 83 48Q67 65 39 55Z"/><path d="M83 47Q102 74 119 89L153 142 184 126 151 71Q129 69 111 29Z"/></g>`:""}`;
   }
   return `<div class="art" style="background:${bg[b]||bg[0]}"><svg viewBox="0 0 240 160" style="filter:brightness(${Number(light)}) drop-shadow(0 10px 8px #0007)">
    <defs>
@@ -1156,7 +1192,7 @@ function art(x,b=0,light=1){
   const u=`cw-${x.id}`; let svg;
   if(x.type===2||x.type===11) svg=pantsParts(x,u,120,x.type===11?22:12,x.type===11?176:136,40).svg;
   else {const p=topParts(x,u); svg=p.back+p.front;}
-  const worn=x.seen&&x.condition<50?'<g fill="#4a2f1c" opacity=".4"><ellipse cx="96" cy="100" rx="10" ry="6"/><circle cx="109" cy="106" r="2.5"/></g>':'';
+  const worn=`<g clip-path="url(#${u}-c)">${wearMarks(x)}</g>`;
   return `<div class="art" style="background:${bg[b]||bg[0]}"><svg viewBox="0 0 240 160" style="filter:brightness(${Number(light)}) drop-shadow(0 7px 6px #0007)"><ellipse cx="120" cy="153" rx="72" ry="5" fill="#0004"/>${svg}${worn}</svg>${!x.seen?'<span class="question">?</span>':""}</div>`;
  }
  // REDESIGN 14.0: одежда, обувь, сумки и кепки
@@ -1176,7 +1212,8 @@ function art(x,b=0,light=1){
   8:'M52 108Q46 42 114 36Q176 36 184 92Q212 98 224 114Q200 127 154 112Q132 103 116 94Q82 95 52 108Z',
   11:'M80 28L160 28L178 122L130 129L121 82L119 82L110 129L62 122Z'
  };
- const d=shapes[t]||sw;
+ const sm=t===6?String(modelName(x)):'', kind=/High Top/.test(sm)?'high':/Boots/.test(sm)?'boot':/Chunky/.test(sm)?'chunky':'';
+ const d={high:'M52 32Q72 26 92 34L100 70Q130 92 188 100Q214 106 212 124Q214 138 194 138L54 138Q38 137 42 116Z',boot:'M58 24L110 24L110 82Q140 90 182 96Q210 104 208 130V142H52V108Z',chunky:'M32 112Q30 72 54 56Q68 52 80 68Q96 84 116 72L132 62Q152 90 192 94Q220 100 218 122L220 138Q214 150 196 148H46Q28 146 32 112Z'}[kind]||shapes[t]||sw;
  let folds='', det='';
  const fold=(a,b)=>P(a,'none','#000',5,'opacity=".22"')+(b?P(b,'none','#fff',4,'opacity=".18"'):'');
  if(t===0||t===1||t===3||t===4||t===5){
@@ -1203,6 +1240,11 @@ function art(x,b=0,light=1){
  if(t===6) det=P('M34 115Q120 126 212 114Q218 139 194 138L50 138Q30 138 34 115Z','#ece7da','#0008',1.5)+P('M38 129Q120 135 209 127','none','#0004',2)+[58,76,94,112,130,148,166,184].map(n=>P(`M${n} 133L${n-2} 138`,'none','#0004',2)).join('')
   +P('M165 92Q197 98 210 117L160 119Q156 103 165 92Z','#fff3','#0006',1.4)+P('M36 116Q34 88 45 72Q60 90 66 118Z','#0003','#0006',1.4)+seam('M66 108Q112 116 146 92')
   +P('M51 59Q65 52 76 68Q92 82 113 73L129 63','none','#171a18',7)+[0,1,2,3].map(n=>P(`M${111+n*11} ${80+n*4}L${126+n*11} ${70+n*5}`,'none','#f4f1e8',4)+dot(111+n*11,80+n*4,2)).join('')+P('M70 103Q105 113 151 87Q122 112 82 114Z','#fffc');
+ if(kind){
+  const y=kind==='chunky'?120:122, lace=(x0,y0)=>[0,1,2,3].map(i=>P(`M${x0+i*7} ${y0+i*11}l16 -6`,'none','#f4f1e8',4)).join('');
+  det=P(kind==='chunky'?'M32 118Q80 106 120 126T218 116L220 138Q214 150 196 148H46Q30 146 32 118Z':kind==='boot'?'M52 126H208V142H52Z':'M42 120Q120 128 212 118Q214 138 194 138H54Q40 137 42 120Z',kind==='boot'?'#3a2c22':'#ece7da','#0008',1.5)
+   +(kind==='boot'?lace(88,44)+seam('M58 36H110M62 118Q120 108 158 122'):kind==='high'?lace(78,50)+P('M66 94a11 11 0 1 0 .1 0Z','#f4f1e8','#0008',1.5)+seam('M150 100Q140 116 150 122'):lace(104,74)+seam('M54 100Q100 122 146 92M168 98Q156 112 170 122')+[60,96,132,168].map(n=>P(`M${n} ${y+16}h20`,'none','#0005',5)).join(''));
+ }
  if(t===7) det=P('M84 68Q80 17 120 17Q160 17 156 68','none','#171a18',11)+P('M84 68Q80 17 120 17Q160 17 156 68','none',col,7)+P('M60 62L180 62L185 96Q120 116 55 96Z','#fff2','#0008',1.5)+seam('M61 91Q120 110 179 91M55 139L185 139')
   +P('M109 98L131 98L131 114L109 114Z',`url(#${u}-m)`,'#0008',1.2)+dot(120,106,3.5)+dot(84,68,5)+dot(156,68,5);
  if(t===8){folds=fold('M66 92Q70 60 96 46');det=seam('M116 38Q92 58 90 96M116 38Q148 54 148 100')+seam('M128 96Q166 118 214 114')+P('M116 94Q152 87 184 92Q212 98 224 114Q200 127 154 112Q132 103 116 94Z','#0003','#0008',1.5)+P('M122 96Q170 94 215 111','none','#fff5',2)+dot(116,37,5)+dot(96,62,1.8)+dot(147,62,1.8)}
@@ -1220,7 +1262,7 @@ function art(x,b=0,light=1){
  <g clip-path="url(#${u}-cp)">${print}<rect width="240" height="160" fill="url(#${u}-tx)"/><rect width="240" height="160" fill="url(#${u}-v)"/><rect width="240" height="160" fill="url(#${u}-l)"/>
  <g filter="url(#${u}-bl)">${folds}${P(d,'none','#000',10,'opacity=".28"')}</g></g>
  ${det}
- ${x.seen&&x.condition<50&&(t<7||t===11)?'<g fill="#4a2f1c" opacity=".45"><ellipse cx="95" cy="98" rx="10" ry="6"/><circle cx="108" cy="104" r="2.5"/></g>':''}
+ <g clip-path="url(#${u}-cp)">${wearMarks(x)}</g>
  </svg>${!x.seen?'<span class="question">?</span>':""}</div>`;
 }
 
@@ -1302,6 +1344,7 @@ function avatar(){
  ${pp.len<1?`<path d="M62 160H88L84 224H66ZM92 160H118L114 224H96Z" fill="${skin}"/>`:""}
  ${shoe(49)}${shoe(96)}
  ${pp.svg}
+ ${/High Top|Boots/.test(o.feet?.model||'')?[50,97].map(x0=>`<rect x="${x0+2}" y="${/Boots/.test(o.feet.model)?202:209}" width="27" height="${/Boots/.test(o.feet.model)?20:13}" rx="4" fill="${shoes}" stroke="#0006"/>`).join(''):/Chunky/.test(o.feet?.model||'')?[47,94].map(x0=>`<rect x="${x0}" y="228" width="39" height="10" rx="5" fill="#ece7da" stroke="#0006"/>`).join(''):''}
  <g transform="${T}">${tp.back}</g>
  <rect x="79" y="67" width="22" height="24" fill="${skin}"/>
  <rect x="54" y="18" width="72" height="60" rx="25" fill="${skin}"/>
@@ -1309,7 +1352,7 @@ function avatar(){
  <circle cx="76" cy="49" r="4" fill="#222"/>
  <circle cx="105" cy="49" r="4" fill="#222"/>
  <path d="M82 63Q90 70 99 63" fill="none" stroke="#633b31" stroke-width="2.5"/>
- ${upper.type===0?`<path d="M42 108L26 158 42 164 56 120ZM138 108L154 158 138 164 124 120Z" fill="${skin}"/>`:""}
+ ${upper.type===0?`<path d="M36 109L48.5 116L41 166L27 162ZM144 109L131.5 116L139 166L153 162Z" fill="${skin}"/>`:""}
  <g transform="${T}">${tp.front}</g>
  <circle cx="34" cy="164" r="11" fill="${skin}"/>
  <circle cx="146" cy="164" r="11" fill="${skin}"/>
@@ -1332,6 +1375,8 @@ function avatar(){
   <path d="M69 76Q90 87 111 76L116 91Q90 105 64 91Z" fill="${esc(o.scarf.color||"#9b3438")}" stroke="#222" stroke-opacity=".35" stroke-width="2"/>
   <path d="M72 83Q90 94 109 83M70 89Q90 100 112 89" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2"/>
   <path d="M105 91Q115 111 108 131L96 128Q101 108 96 94Z" fill="${esc(o.scarf.color||"#9b3438")}" stroke="#222" stroke-opacity=".35" stroke-width="1.5"/>
+  ${o.scarf.brand==="Burberry"?`<pattern id="av-bb-${u}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M3 0V14M0 3H14" stroke="#b89a6a" stroke-width="4" opacity=".6"/><path d="M9 0V14M0 9H14" stroke="#242b35" stroke-width="1.4" opacity=".8"/><path d="M12 0V14M0 12H14" stroke="#8c2f32" stroke-width=".9"/></pattern>
+  <g fill="url(#av-bb-${u})"><path d="M69 76Q90 87 111 76L116 91Q90 105 64 91Z"/><path d="M105 91Q115 111 108 131L96 128Q101 108 96 94Z"/></g>`:""}
   <path d="M98 127l-3 7m7-7-1 8m6-8 1 7" stroke="${esc(o.scarf.color||"#9b3438")}" stroke-width="2" stroke-linecap="round"/>
  </g>`:""}
  ${o.eyes?`<g>
@@ -2149,12 +2194,13 @@ function item(id){
  `<button class="full gray" onclick="shelfToggle(${id})">Убрать с витрины</button>`:
  `<button class="full" onclick="listing(${id})">📱 Выставить на продажу</button>
  <button class="full gray" onclick="quickSell(${id})">Быстрая продажа · ${cash(appraisal(x)*.48)}</button>
+ ${x.k>=3&&x.auctionDay!==s.day?`<div style="height:1px;background:var(--line,#39423b);margin:18px 0 14px"></div><button class="full" style="background:linear-gradient(180deg,#ffe29a,#d9a94a);color:#1b1612" onclick="auction(${id})">🔨 Выставить на аукцион</button>`:""}
  <div style="height:1px;background:var(--line,#39423b);margin:18px 0"></div>
  <button class="full pink" onclick="film(${id})">🎵 Снять TikTok</button>
  ${!x.wash&&x.condition<100?
- `<button class="full gray" onclick="restore(${id},0)">${[9,10,12,13].includes(x.type)?"✨ Обработка · 90 ₽":"🧼 Стирка · 90 ₽"}</button>`:""}
+ `<button class="full gray" onclick="restore(${id},0)">${[9,10,13].includes(x.type)?"✨ Полировка · 90 ₽":x.type===12?"✨ Обработка · 90 ₽":"🧼 Стирка · 90 ₽"}</button>`:""}
  ${!x.repair&&x.condition<100?
- `<button class="full gray" onclick="restore(${id},1)">🧵 Ремонт · 250 ₽</button>`:""}
+ `<button class="full gray" onclick="restore(${id},1)">${[9,10].includes(x.type)?"🔥 Пайка":x.type===13?"🔧 Ремонт оправы":"🧵 Ремонт"} · 250 ₽</button>`:""}
  ${!x.pal&&!x.verified&&x.k>=2?`<button class="full gray" onclick="expert(${id})">🕵️ Проверить подлинность</button>`:""}
  <details style="margin-top:12px;background:var(--panel2,#2d352f);border-radius:16px;padding:0 16px">
  <summary style="padding:17px 4px;font-weight:800;cursor:pointer;list-style:none">＋ Другое</summary>
@@ -2167,7 +2213,123 @@ function item(id){
  `);
 }
 
-function restore(id,r){
+// ===== Мини-игра стирки/ремонта и аукцион =====
+const mgStyle=document.createElement('style');
+mgStyle.textContent=`.mg{position:fixed;inset:0;z-index:9999;background:#0d100eee;display:flex;align-items:flex-end;justify-content:center}
+.mg-box{width:100%;max-width:480px;max-height:100%;overflow:auto;box-sizing:border-box;background:#202521;color:#f4f6f1;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));text-align:center}
+.mg-stage{position:relative;margin:14px 0;border-radius:20px;overflow:hidden;background:#343b35}.mg-stage .art{height:auto}.mg-stage svg{display:block;width:100%;height:auto}
+.mg-stage>.mg-layer{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.mg-bar{height:10px;border-radius:9px;background:#0006;overflow:hidden}.mg-bar i{display:block;height:100%;width:0;background:#c8ff45;transition:width .15s}
+.mg button{width:100%;border:0;border-radius:16px;padding:16px;margin-top:10px;font-weight:800;font-size:16px;background:#c8ff45;color:#171a18}.mg button.sec{background:#343b35;color:#f4f6f1}
+.mg-price{font-size:46px;font-weight:900;color:#ffd977;text-shadow:0 0 22px #ffb83066;margin:2px 0}
+.mg.au{align-items:center;padding:20px;box-sizing:border-box;background:#000a;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.au .mg-box{max-width:350px;max-height:100%;border-radius:26px;padding:16px;border:2px solid #d9a94a;box-shadow:0 20px 60px #000c,0 0 30px #d9a94a44;animation:auIn .3s}
+.au .mg-stage{width:76%;margin:10px auto}.au .mg-price{font-size:36px}.au .mg-log{min-height:76px}.au button{padding:13px;margin-top:8px}.au .au-bid{padding:5px 10px}.au .au-bid:nth-child(n+3){display:none}.au .au-stamp{margin:14px auto;font-size:26px}
+.au .mg-box{background:radial-gradient(120% 60% at 50% 0,#4a3518,#1b1612 60%,#121110)}
+.au h3{margin:0;letter-spacing:5px;color:#ffd977;font-family:Georgia,serif}
+.au-tag{display:inline-block;margin-top:8px;padding:4px 12px;border:1px solid currentColor;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:2px}
+.au .mg-stage{border:2px solid #d9a94a88;box-shadow:0 0 30px #d9a94a33}.au .mg-stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 90% at 50% 0,#fff3c933,transparent 70%)}
+.au-label{font-size:12px;letter-spacing:2px;opacity:.6;margin-top:6px}
+.au-risk{height:6px;border-radius:9px;background:#0007;overflow:hidden;margin:4px 0 10px}.au-risk i{display:block;height:100%;width:3%;background:linear-gradient(90deg,#75ed8a,#ffd977,#ff6b5a);transition:width .4s}
+.au .mg-log{min-height:108px}.au-bid{display:flex;justify-content:space-between;padding:7px 12px;margin-top:4px;border-radius:12px;background:#ffffff0d;font-size:14px;opacity:.5}
+.au-bid:first-child{opacity:1;background:#d9a94a33;animation:auIn .35s}
+.au button[data-sell]{background:linear-gradient(180deg,#ffe29a,#d9a94a)}
+.au-pop{animation:auPop .35s}.au-stamp{margin:22px auto;width:max-content;padding:10px 24px;border:5px double currentColor;border-radius:14px;font:900 32px Georgia,serif;letter-spacing:4px;transform:rotate(-8deg);animation:auPop .5s}
+
+.au .mg-stage{width:64%;margin:8px auto}.au .au-tag{margin-top:6px}.au .au-label{font-size:10px;margin-top:4px}.au .mg-price{font-size:34px;line-height:1.2}
+.au .mg-log{min-height:66px;line-height:18px}.au button{display:block;height:48px;padding:0 12px;margin:8px 0 0}.au button.sec{height:42px;font-size:14px;background:transparent;border:1px solid #ffffff33}
+.au-market{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:6px 0 2px;font-size:15px}
+.au-market span{opacity:.7}.au-market b{font-size:18px;color:#fff}
+.au .au-stage,.au .mg-stage{width:58%}.au .mg-log{min-height:52px}
+@keyframes auPop{0%{transform:scale(1.35)}}@keyframes auIn{0%{transform:translateY(-10px);opacity:0}}`;
+document.head.appendChild(mgStyle);
+let mgTimer=null;
+function mgClose(){clearTimeout(mgTimer);mgTimer=null;document.querySelector('.mg')?.remove();}
+function mgOpen(html){mgClose();const d=document.createElement('div');d.className='mg';d.innerHTML=`<div class="mg-box">${html}</div>`;document.body.appendChild(d);return d;}
+
+function repairGame(id,r){
+ const x=get(id); if(!x)return;
+ if(s.energy<1||s.time+(r?30:15)>1320){spend(1,r?30:15);return;}
+ const metal=[9,10,13].includes(x.type);
+ const spotsAt={9:[[58,62],[70,106],[120,130],[170,106],[182,62]],10:[[63,85],[80,61],[160,61],[177,85],[120,119]],13:[[45,76],[75,102],[120,66],[165,102],[195,76]]}[x.type];
+ const d=mgOpen(`<h3>${metal?(r?(x.type===13?'🔧 Ремонт оправы':'🔥 Пайка'):'✨ Полировка'):(r?'🧵 Ремонт':'🧼 Стирка')}</h3><p>${metal?(r?'Зажми светящуюся точку и отпусти, когда кольцо станет золотым':'Натирай тёмный налёт, пока металл не заблестит'):(r?'Нажимай на стежки по порядку, точно в центр':'Три пальцем пятна, пока они не исчезнут')}</p>
+ <div class="mg-stage">${art(x)}<svg class="mg-layer" viewBox="0 0 240 160" preserveAspectRatio="none"></svg></div><div class="mg-bar"><i></i></div>
+ <button data-done disabled style="opacity:.4">Готово</button><button class="sec" data-exit>Отмена, без оплаты</button>`);
+ const layer=d.querySelector('.mg-layer'),bar=d.querySelector('.mg-bar i'),done=d.querySelector('[data-done]');
+ let progress=0,quality=0;
+ const update=()=>{bar.style.width=Math.round(progress*100)+'%';const ok=progress>=.5;done.disabled=!ok;done.style.opacity=ok?1:.4;};
+ const point=e=>{const b=layer.getBoundingClientRect();return[(e.clientX-b.left)/b.width*240,(e.clientY-b.top)/b.height*160]};
+ if(!r){
+  const spots=(spotsAt||[[88,62],[148,54],[112,94],[92,116],[150,108]]).map(([a,b])=>({x:metal?a:a+rand(-7,7),y:metal?b:b+rand(-6,6),hp:100}));
+  layer.innerHTML=spots.map(p=>`<g><circle cx="${p.x}" cy="${p.y}" r="13" fill="${metal?'#2f3d36':'#6b4525'}"/><circle cx="${p.x+10}" cy="${p.y+7}" r="6" fill="${metal?'#2f3d36':'#6b4525'}"/><circle cx="${p.x-9}" cy="${p.y-8}" r="4" fill="${metal?'#2f3d36':'#6b4525'}"/></g>`).join('');
+  let last=null;
+  layer.onpointerdown=e=>{last=point(e);layer.setPointerCapture(e.pointerId)};
+  layer.onpointerup=layer.onpointercancel=()=>last=null;
+  layer.onpointermove=e=>{if(!last)return;const n=point(e),len=Math.min(20,Math.hypot(n[0]-last[0],n[1]-last[1]));last=n;
+   spots.forEach((p,i)=>{if(Math.hypot(n[0]-p.x,n[1]-p.y)<20){p.hp=Math.max(0,p.hp-len*.8);layer.children[i].setAttribute('opacity',p.hp/100*.85)}});
+   progress=quality=spots.reduce((a,p)=>a+1-p.hp/100,0)/spots.length;update();};
+ }else if(metal){
+  let next=0,sum=0,start=0,heat=0;
+  const draw=()=>{layer.innerHTML=spotsAt.map(([a,b],i)=>i<next?`<path d="M${a} ${b-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill="#fff4c2"/>`:`<circle cx="${a}" cy="${b}" r="${i===next?7:4}" fill="${i===next?'#ff8a3d':'#ff8a3d77'}" stroke="#111"/>`).join('')
+   +(start?`<circle cx="${spotsAt[next][0]}" cy="${spotsAt[next][1]}" r="${8+heat*12}" fill="none" stroke="${heat<.55?'#fff':heat<=.85?'#ffd23f':'#ff4d3d'}" stroke-width="3.5"/>`:'');};
+  const tick=()=>{if(!start)return;heat=Math.min(1,(Date.now()-start)/1200);draw();mgTimer=setTimeout(tick,40);};
+  const stop=()=>{start=0;heat=0;clearTimeout(mgTimer);draw();};
+  draw();
+  layer.onpointerdown=e=>{if(next>=spotsAt.length||start)return;const n=point(e);if(Math.hypot(n[0]-spotsAt[next][0],n[1]-spotsAt[next][1])>22)return;layer.setPointerCapture(e.pointerId);start=Date.now();tick();};
+  layer.onpointerup=()=>{if(!start)return;const h=Math.min(1,(Date.now()-start)/1200);
+   if(h>=.35){sum+=Math.max(0,1-Math.max(0,Math.abs(h-.7)-.15)/.35);next++;progress=next/spotsAt.length;quality=sum/spotsAt.length;update();}stop();};
+  layer.onpointercancel=stop;
+ }else{
+  const pts=Array.from({length:7},(_,i)=>[72+i*16,i%2?100:76]);
+  let next=0,sum=0;
+  const draw=()=>{layer.innerHTML=`<path d="M70 88l18-5 16 9 18-8 16 10 18-7 16 4" fill="none" stroke="#111" stroke-width="5"/>`
+   +(next>1?`<polyline points="${pts.slice(0,next).join(' ')}" fill="none" stroke="#f4efe2" stroke-width="2.5" stroke-dasharray="5 2"/>`:'')
+   +pts.map(([a,b],i)=>`<circle cx="${a}" cy="${b}" r="${i===next?8:5}" fill="${i<next?'#c8ff45':i===next?'#ffffff':'#ffffff77'}" stroke="#111" stroke-width="1.5"/>`).join('');};
+  draw();
+  layer.onpointerdown=e=>{if(next>=pts.length)return;const n=point(e),dist=Math.hypot(n[0]-pts[next][0],n[1]-pts[next][1]);if(dist>18)return;
+   sum+=Math.max(0,1-Math.max(0,dist-3)/15);next++;progress=next/pts.length;quality=sum/pts.length;draw();update();};
+ }
+ done.onclick=()=>{mgClose();restore(id,r,quality)};
+ d.querySelector('[data-exit]').onclick=mgClose;
+}
+
+function auction(id){
+ const x=get(id);
+ if(!x||x.k<3||x.listing||s.shelf.includes(id)||x.auctionDay===s.day)return;
+ if(!spend(1,20))return;
+ x.auctionDay=s.day;closeSheet();$('sheet').innerHTML='';save();
+ const est=appraisal(x);let price=Math.round(est*.5),bids=0,over=false;
+ const d=mgOpen(`<h3>🔨 АУКЦИОН</h3><div class="au-tag" style="color:${tiers[x.k][1]}">◆ ${tiers[x.k][0]}</div><div class="mg-stage">${art(x)}</div><b>${esc(x.brand)} · ${esc(modelName(x))}</b>
+ <div class="au-market"><span>Рыночная цена</span><b>${cash(est)}</b></div><div class="au-label">ТЕКУЩАЯ СТАВКА</div><div class="mg-price">${cash(price)}</div>
+ <div class="au-label">РИСК, ЧТО ПОКУПАТЕЛЬ УЙДЁТ</div><div class="au-risk"><i></i></div><div class="mg-log">Ждём первую ставку…</div>
+ <button data-sell disabled style="opacity:.4">Продать</button><button class="sec" data-exit>Снять с торгов</button>`);
+ d.className='mg au';
+ const q2=c=>d.querySelector(c),q=q2,sell=q('[data-sell]'),log=q('.mg-log'),lines=[];
+ const exit=()=>{mgClose();render()};
+ const step=()=>{
+  const ratio=price/Math.max(1,est);
+  if(bids>1&&Math.random()<(ratio<.8?.03:Math.min(.6,.1+(ratio-.8)*.7))){
+   over=true;sell.remove();q('[data-exit]').textContent='Забрать вещь';q('.mg-price').style.color='#ff7a6b';
+   log.innerHTML='<div class="au-stamp" style="color:#ff7a6b">УШЁЛ</div>Вещь осталась у тебя';playSfx('bad');return;
+  }
+  price=Math.round(price*(1+rand(5,13)/100));bids++;
+  lines.unshift(`<div class="au-bid"><span>🙋 @${esc(randomNick())}</span><b>${esc(cash(price))}</b></div>`);log.innerHTML=lines.slice(0,3).join('');
+  const pr=q('.mg-price');pr.textContent=cash(price);pr.className='mg-price';void pr.offsetWidth;pr.className='mg-price au-pop';
+  const next=price/Math.max(1,est);q('.au-risk i').style.width=Math.round((next<.8?.03:Math.min(.6,.1+(next-.8)*.7))/.6*100)+'%';sell.textContent='Продать за '+cash(price);sell.disabled=false;sell.style.opacity=1;playSfx('pop');
+  mgTimer=setTimeout(step,1600);
+ };
+ sell.onclick=()=>{
+  if(over||!get(id))return;over=true;
+  const caught=x.fake&&!x.verified,n=caught?value(x):price;
+  clearTimeout(mgTimer);x.auction=true;completeSale(x,n);if(caught)s.reputation=Math.max(0,s.reputation-3);save();render();
+  q('.mg-box').innerHTML=`<h3>🔨 АУКЦИОН</h3><div class="au-stamp" style="color:${caught?'#ff7a6b':'#ffd977'}">${caught?'РЕПЛИКА':'ПРОДАНО'}</div><div>${caught?'Эксперт аукциона нашёл подделку. Репутация −3':'Молоток опустился!'}</div><div class="au-label">ТЫ ПОЛУЧАЕШЬ</div><div class="mg-price">${cash(n)}</div><button data-ok>Забрать деньги</button>`;
+  q2('[data-ok]').onclick=mgClose;
+ };
+ q('[data-exit]').onclick=exit;
+ mgTimer=setTimeout(step,1200);
+}
+
+function restore(id,r,q){
  let x=get(id);
 
  if(!x||x.listing||s.shelf.includes(id))return;
@@ -2175,6 +2337,7 @@ function restore(id,r){
  let cost=r?250:90;
 
  if((r?x.repair:x.wash)||s.money<cost)return toast("Услуга недоступна");
+ if(q===undefined)return repairGame(id,r);
  if(!spend(1,r?30:15))return;
 
  s.money-=cost;x.cost+=cost;
@@ -2183,7 +2346,7 @@ function restore(id,r){
 
  let old=x.condition;
 
- x.condition=Math.min(100,x.condition+(r?rand(18,34):rand(10,23)));
+ x.condition=Math.min(100,x.condition+Math.round(r?18+16*q:10+13*q));
 
  x.photo=0;s.xp+=8;
 
@@ -2473,7 +2636,7 @@ function completeSale(x,n){
  s.shelf=s.shelf.filter(id=>id!==x.id);
  s.inventory=s.inventory.filter(a=>a.id!==x.id);
 
- s.money+=n;s.revenue+=n;s.sold++;recordSale(x,n,x.offer?.social?"TikTok":"ThriftMarket");
+ s.money+=n;s.revenue+=n;s.sold++;recordSale(x,n,x.auction?"Аукцион":x.offer?.social?"TikTok":"ThriftMarket");
  s.reputation=Math.min(100,s.reputation+1); playSfx("sale");
  s.best=Math.max(s.best,n);
  s.xp+=22+x.k*6;
@@ -2948,6 +3111,7 @@ function takeAd(){
 
 /* ОБНОВЛЕНИЯ: новые записи добавляй в начало списка. */
 const gameUpdates=[
+ ["✨","REDESIGN + АУКЦИОН","Редизайн вещей: новые фасоны и обувь, свежие узоры и принты, заметный износ. Открылся аукцион: выставляй вещи Epic и выше, следи за ставками и успей продать, пока покупатель не ушёл."],
  ["🧣","ACCESSORIES 13.0 — новые аксессуары!","Большое обновление аксессуаров: ремни, очки и шарфы с разными цветами, материалами и деталями. Теперь аксессуары отображаются на персонаже. Ищи новинки во всех секондах!"],
  ["🧙","Новый персонаж: Перекуп-маг!","Только по средам, ищи в телефоне. Угадай орла или решку (3 попытки) и купи вещь за полцены."],
  ["🎁","Mystery Box","Закрытые коробки с одеждой. Что внутри, узнаешь после покупки. Ищи в телефоне."],
