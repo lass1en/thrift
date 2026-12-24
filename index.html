@@ -984,6 +984,7 @@ function generate(loc=0,bag=false){
  };
 }
 
+function itemTier(x){return (x&&(x.fake||x.pal))?0:Math.max(0,Math.min(tiers.length-1,Number(x?.k)||0));}
 function rarity(x){
  return `<div class="rarity" style="color:${tiers[x.k][1]}">◆ ${tiers[x.k][0]}</div>`;
 }
@@ -1111,6 +1112,37 @@ function topParts(x,u){
    const fur='M80 30Q72 19 82 9Q91 1 105 7Q120 13 135 7Q149 1 158 9Q168 19 160 30';
    back+=LN(fur,'#7b6245',12)+LN(fur,'#c5ad87',10)+LN(fur,'#eee1c9',6,'stroke-dasharray=".7 3.2"')+LN(fur,'#fff5df',2,'stroke-dasharray=".7 4.5"');
   }
+ }
+
+ // Brand-specific sleeve details. Render only on long-sleeved garments.
+ // Stone Island: rectangular compass badge with two fasteners on the visible right sleeve.
+ // C.P. Company: sleeve pocket with its characteristic round lens detail.
+ const longSleeve=[1,3,4,5].includes(t);
+ const brand=String(x.brand||"").toLowerCase();
+ if(longSleeve && brand==="stone island"){
+  o+=`<g clip-path="url(#${u}-c)"><g transform="translate(181 71) rotate(-15) scale(.9) translate(-185.5 -70)">
+   <rect x="174" y="62" width="23" height="16" rx="3.2" fill="#26362b" stroke="#111a14" stroke-width="1.4"/>
+   <rect x="175.4" y="63.2" width="20.2" height="13.6" rx="2.2" fill="#526747" stroke="#a9b48b" stroke-width=".75"/>
+   <circle cx="177.6" cy="70" r="1.35" fill="#d0c59a" stroke="#1b211a" stroke-width=".6"/>
+   <circle cx="193.8" cy="70" r="1.35" fill="#d0c59a" stroke="#1b211a" stroke-width=".6"/>
+   <circle cx="185.5" cy="70" r="5.05" fill="#d5d6b1" stroke="#20291e" stroke-width=".85"/>
+   <path d="M185.5 64.9L186.8 69L185.5 75.1L184.2 69Z" fill="#263b2b"/>
+   <path d="M180.4 70L184.5 68.7L190.6 70L184.5 71.3Z" fill="#b9c68a"/>
+   <path d="M185.5 65.8L186.2 69L185.5 74.2L184.8 69Z" fill="#d2a84d"/>
+   <path d="M185.5 70L188.6 69.3L185.5 71.2L182.4 70.7Z" fill="#8d3734"/>
+   <circle cx="185.5" cy="70" r=".9" fill="#172019"/>
+  </g></g>`;
+ }
+ if(longSleeve && brand==="c.p. company"){
+  o+=`<g clip-path="url(#${u}-c)"><g transform="translate(181.5 72) rotate(-15) translate(-185.1 -71.6)">
+   <rect x="176.2" y="64.1" width="17.8" height="14.8" rx="1.8" fill="#18211f" stroke="#080d0c" stroke-width="1.05"/>
+   <rect x="177.1" y="64.9" width="16" height="13.1" rx="1.2" fill="${c}" stroke="#aab5ad" stroke-width=".55"/>
+   <path d="M177.5 65.5H192.7" stroke="#ffffff" stroke-width=".55" opacity=".28"/>
+   <circle cx="185.1" cy="71.6" r="5.35" fill="#101817" stroke="#c1cbc4" stroke-width="1.05"/>
+   <circle cx="185.1" cy="71.6" r="4.05" fill="#65736d" stroke="#e0e6df" stroke-width=".65"/>
+   <circle cx="185.1" cy="71.6" r="2.85" fill="#17201e"/>
+   <circle cx="183.9" cy="70.3" r=".95" fill="#f1f5ee" opacity=".8"/>
+  </g></g>`;
  }
  if(vest) o=LN('M120 46V142','#0009',5)+LN('M120 48V140','#d8ceb2',2,'stroke-dasharray="2 1.6"')+[78,130].map(a=>SM(`M${a} 100h32v26h-32Z`)+BT(a+16,105)).join('');
  return {back,front:garmentSVG(x,u,body,fold,o)};
@@ -1424,7 +1456,7 @@ function card(x,mode="bag"){
 
  return `<div class="card ${target?"target":""}"
  onclick="${action}"
- style="border-color:${target?"#ff5d70":x.seen?tiers[x.k][1]+"77":"#343a34"}${x.seen&&x.k>=4&&!target?";box-shadow:0 0 14px "+tiers[x.k][1]+"55":""}">
+ style="border-color:${target?"#ff5d70":x.seen?tiers[itemTier(x)][1]+"77":"#343a34"}${x.seen&&itemTier(x)>=4&&!target?";box-shadow:0 0 14px "+tiers[itemTier(x)][1]+"55":""}">
  ${target?'<div class="npcTag">🏃 ПОКУПАТЕЛЬ РЯДОМ!</div>':""}
  ${art(x,x.photoBg,x.light)}
  <h4>${x.seen?esc(x.brand):types[x.type]}</h4>
@@ -2093,11 +2125,13 @@ function buy(id){
  playSfx(x.fake?"fake":"buy");
 }
 
-/* ЦЕНТР СОРТИРОВКИ ОДЕЖДЫ */
+/* ЦЕНТР СОРТИРОВКИ ОДЕЖДЫ
+   В отличие от Mystery Box и секонда на вес, здесь игрок вручную решает
+   судьбу каждой вещи из оплаченной партии: забрать или отбраковать. */
 const sortingLots=[
- {id:"mixed",name:"Смешанная партия",count:6,base:1800,energy:1,time:15,emoji:"📦",tone:"#68796b",desc:"Повседневная одежда, базовые бренды и случайные удачные находки."},
- {id:"branded",name:"Брендовая партия",count:8,base:5200,energy:2,time:25,emoji:"🏷️",tone:"#536e83",desc:"Больше известных марок и спортивной одежды. Редкие экземпляры тоже возможны."},
- {id:"archive",name:"Партия повышенного класса",count:10,base:12500,energy:3,time:35,emoji:"💎",tone:"#806b91",desc:"Более дорогая сортировка с повышенным шансом на редкие и архивные вещи."}
+ {id:"mixed",name:"Смешанный возврат",count:6,base:2400,energy:1,time:15,emoji:"📦",tone:"#68796b",desc:"Возвраты и остатки магазинов. Разный сезон, состояние и категории."},
+ {id:"branded",name:"Партия брендовой одежды",count:8,base:6800,energy:2,time:25,emoji:"🏷️",tone:"#536e83",desc:"Партия из брендового потока. Среди обычных вещей могут попасться интересные марки."},
+ {id:"archive",name:"Архивный склад",count:10,base:14800,energy:3,time:35,emoji:"🗄️",tone:"#806b91",desc:"Старые складские остатки и винтаж. Состояние непредсказуемое, осматривай каждую вещь."}
 ];
 
 function sortingCenter(){
@@ -2106,135 +2140,150 @@ function sortingCenter(){
   const accent=l.tone;
   return `<div class="box" style="position:relative;overflow:hidden;border:1px solid ${accent}88;background:radial-gradient(circle at 100% 0%,${accent}55,transparent 48%),linear-gradient(145deg,#252d29,#171d1a);padding:16px">
    <div style="display:flex;align-items:center;gap:12px">
-    <div style="width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:${accent}33;border:1px solid ${accent}88;font-size:32px;box-shadow:0 8px 28px ${accent}22">${l.emoji}</div>
-    <div style="flex:1"><div class="tag">ЛОТ 0${i+1} · ${l.count} ПОЗИЦИЙ</div><b style="font-size:16px;display:block;margin-top:5px">${l.name}</b></div>
+    <div style="width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:${accent}33;border:1px solid ${accent}88;font-size:32px">${l.emoji}</div>
+    <div style="flex:1"><div class="tag">ПАРТИЯ 0${i+1} · ${l.count} ВЕЩЕЙ</div><b style="font-size:16px;display:block;margin-top:5px">${l.name}</b></div>
    </div>
    <p class="muted" style="line-height:1.45;margin:13px 0">${l.desc}</p>
    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0">
-    <div style="background:#ffffff09;border-radius:11px;padding:9px 5px;text-align:center"><div style="font-size:17px">💰</div><b style="font-size:12px">${cash(price)}</b><div class="muted" style="font-size:10px">доступ</div></div>
+    <div style="background:#ffffff09;border-radius:11px;padding:9px 5px;text-align:center"><div style="font-size:17px">💰</div><b style="font-size:12px">${cash(price)}</b><div class="muted" style="font-size:10px">закупка</div></div>
     <div style="background:#ffffff09;border-radius:11px;padding:9px 5px;text-align:center"><div style="font-size:17px">⚡</div><b style="font-size:12px">${l.energy}</b><div class="muted" style="font-size:10px">энергия</div></div>
-    <div style="background:#ffffff09;border-radius:11px;padding:9px 5px;text-align:center"><div style="font-size:17px">⏱</div><b style="font-size:12px">${l.time} мин</b><div class="muted" style="font-size:10px">время</div></div>
+    <div style="background:#ffffff09;border-radius:11px;padding:9px 5px;text-align:center"><div style="font-size:17px">⏱</div><b style="font-size:12px">${l.time} мин</b><div class="muted" style="font-size:10px">работа</div></div>
    </div>
-   <button class="full" style="background:linear-gradient(100deg,${accent},#c5ff47);color:#101510;font-weight:900;border:0" onclick="sortingBuy('${l.id}')">Вскрыть партию · ${cash(price)} ↗</button>
+   <button class="full" style="background:linear-gradient(100deg,${accent},#c5ff47);color:#101510;font-weight:900;border:0" onclick="sortingBuy('${l.id}')">Начать сортировку · ${cash(price)} ↗</button>
   </div>`;
  }).join("");
  modal("🏭 Центр сортировки",`
   <div style="border:1px solid #c5ff4744;border-radius:18px;padding:17px;margin-bottom:14px;background:radial-gradient(circle at 85% 15%,#c5ff4722,transparent 42%),linear-gradient(135deg,#27332a,#171d1a);overflow:hidden">
    <div class="tag" style="color:#c5ff47">THRIFTHUNTER · SORTING DEPOT</div>
-   <div style="font-size:42px;margin:8px 0;filter:drop-shadow(0 8px 12px #0008)">🏭📦</div>
-   <h2 style="margin:0 0 7px">Здесь начинается охота</h2>
-   <p class="muted" style="margin:0;line-height:1.5">Закрытые тюки, неизвестный состав и шанс вытащить настоящую находку. Выбери партию и разбирай её вещь за вещью.</p>
-   <div style="display:flex;gap:7px;margin-top:13px;flex-wrap:wrap"><span class="tag">🔎 Случайный состав</span><span class="tag">💎 Редкие находки</span><span class="tag">📦 Личный разбор</span></div>
+   <div style="font-size:42px;margin:8px 0">🏭📋</div>
+   <h2 style="margin:0 0 7px">Ты здесь сортировщик</h2>
+   <p class="muted" style="margin:0;line-height:1.5">Партия уже оплачена и лежит перед тобой. Осматривай вещи по одной: подходящие забирай в гардероб, неподходящие отправляй в отбраковку. Необязательно забирать всё.</p>
+   <div style="display:flex;gap:7px;margin-top:13px;flex-wrap:wrap"><span class="tag">🔎 Осмотр каждой вещи</span><span class="tag">↗ Свой выбор</span><span class="tag">🧺 Отбраковка</span></div>
+  </div>
+  <div class="box" style="background:#ffffff08">
+   <b>Чем это отличается?</b>
+   <p class="muted" style="margin:6px 0 0">На вес ты покупаешь количество одежды, Mystery Box — неизвестное содержимое коробки. Здесь ты лично принимаешь решение по каждой вещи из партии.</p>
   </div>
   ${cards}
-  <p class="muted" style="font-size:11px;text-align:center">Стоимость зависит от капитала · Все найденные вещи отправляются в гардероб</p>`);
+  <p class="muted" style="font-size:11px;text-align:center">Оценка вещи не гарантирует, что её легко будет продать. Решение остаётся за тобой.</p>`);
 }
 
 let sortingRevealState=null;
 
-function sortingReveal(index){
+function sortingReveal(){
  const st=sortingRevealState;
  if(!st)return;
- const item=st.items[index];
- if(!item)return;
- const current=index+1;
- const finished=current>=st.items.length;
- const nextLabel=finished?"Подвести итоги партии":"Вскрыть следующий пакет";
- const rarity=tiers[item.k][0];
- const accent=item.k>=5?"#c5ff47":item.k>=4?"#c28cff":item.k>=3?"#62c9ff":"#aab5aa";
+ if(st.index>=st.items.length)return sortingFinish();
+ const index=st.index,item=st.items[index],current=index+1;
+ const rarityIndex=itemTier(item);
+ const accent=rarityIndex>=5?"#c5ff47":rarityIndex>=4?"#c28cff":rarityIndex>=3?"#62c9ff":"#aab5aa";
+ const rarity=tiers[rarityIndex][0];
  const segments=st.items.map((_,i)=>`<span style="height:5px;flex:1;border-radius:8px;background:${i<current?"#c5ff47":"#ffffff20"}"></span>`).join("");
- modal(`📦 Разбор партии · ${current}/${st.items.length}`,`
+ const keepRoom=s.inventory.length<capacity();
+ const costShare=Math.round(st.price/st.items.length);
+ modal(`📋 Сортировка · ${current}/${st.items.length}`,`
   <style>
-   .sort-reveal{animation:sortRevealIn .48s cubic-bezier(.2,.8,.2,1) both;min-width:0}
-   .sorting-item-grid .grid{grid-template-columns:minmax(0,1fr);width:100%;}
-   .sorting-item-grid .card{width:100%;max-width:none;box-sizing:border-box;}
-   .sorting-item-grid .art{height:clamp(190px,42vw,260px);}
-   .sorting-item-grid .art svg{max-width:100%;max-height:100%;}
-   @keyframes sortRevealIn{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-   .sort-glow{animation:sortGlow 2s ease-in-out infinite alternate}
-   @keyframes sortGlow{to{box-shadow:0 0 34px ${accent}44, inset 0 0 24px ${accent}12}}
+   .sort-reveal{animation:sortRevealIn .42s cubic-bezier(.2,.8,.2,1) both;min-width:0}
+   .sorting-item-grid .grid{grid-template-columns:minmax(0,1fr);width:100%}
+   .sorting-item-grid .card{width:100%;max-width:none;box-sizing:border-box}
+   .sorting-item-grid .art{height:clamp(190px,42vw,260px)}
+   @keyframes sortRevealIn{from{opacity:0;transform:translateY(14px) scale(.98);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
   </style>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><span class="tag">${esc(st.lot.name.toUpperCase())}</span><b style="color:#c5ff47">${current} / ${st.items.length}</b></div>
-  <div style="display:flex;gap:4px;margin-bottom:15px">${segments}</div>
-  <div class="sort-reveal" style="border:1px solid ${accent}88;border-radius:20px;padding:15px;background:radial-gradient(circle at 50% 0%,${accent}30,transparent 48%),linear-gradient(150deg,#252d29,#151a17);">
+  <div style="display:flex;gap:4px;margin-bottom:14px">${segments}</div>
+  <div class="sort-reveal" style="border:1px solid ${accent}88;border-radius:20px;padding:14px;background:radial-gradient(circle at 50% 0%,${accent}26,transparent 48%),linear-gradient(150deg,#252d29,#151a17)">
    <div style="text-align:center">
-    <div class="tag" style="color:${accent};border-color:${accent}77">${finished?"ПОСЛЕДНЯЯ НАХОДКА":"ПАКЕТ ВСКРЫТ"}</div>
-    <div class="sort-glow" style="width:74px;height:74px;border-radius:22px;margin:13px auto 10px;display:grid;place-items:center;background:${accent}18;border:1px solid ${accent}88;font-size:38px">✨</div>
-    <h2 style="margin:0 0 4px">${esc(item.brand||"Новая вещь")}</h2>
+    <div class="tag" style="color:${accent};border-color:${accent}77">ОСМОТР ВЕЩИ №${current}</div>
+    <h2 style="margin:10px 0 3px">${esc(item.brand||"Без бренда")}</h2>
     <div class="muted" style="font-size:13px">${esc(modelName(item))}</div>
-    <div style="display:inline-block;margin:12px 0 4px;padding:6px 13px;border-radius:20px;background:${accent}22;border:1px solid ${accent}88;color:${accent};font-weight:900;font-size:12px">${rarity}</div>
+    <div style="display:inline-block;margin:10px 0 3px;padding:6px 13px;border-radius:20px;background:${accent}22;border:1px solid ${accent}88;color:${accent};font-weight:900;font-size:12px">${rarity}</div>
    </div>
-   <div class="sorting-item-grid" style="margin-top:12px">${grid([item])}</div>
+   <div class="sorting-item-grid" style="margin-top:10px">${grid([item])}</div>
    <div style="background:#080d0a66;border-radius:13px;padding:4px 12px;margin-top:10px">
-    <div class="line"><span>Бренд</span><b>${esc(item.brand||"Без бренда")}</b></div>
-    <div class="line"><span>Редкость</span><b style="color:${accent}">${rarity}</b></div>
+    <div class="line"><span>Категория</span><b>${esc(types[item.type]||"Одежда")}</b></div>
+    <div class="line"><span>Размер</span><b>${esc(item.size||"—")}</b></div>
+    <div class="line"><span>Состояние</span><b>${item.condition}%</b></div>
     <div class="line"><span>Оценочная стоимость</span><b style="color:#c5ff47">${cash(appraisal(item))}</b></div>
+    <div class="line"><span>Доля закупки</span><b>${cash(costShare)}</b></div>
    </div>
   </div>
-  <div style="display:flex;justify-content:space-between;margin:13px 2px 7px;font-size:12px"><span class="muted">Прогресс разбора</span><b>${Math.round(current/st.items.length*100)}%</b></div>
-  <button class="full" style="background:linear-gradient(100deg,#c5ff47,#91d92e);color:#101510;border:0;font-weight:900;min-height:48px" onclick="${finished?"sortingFinish()":`sortingReveal(${index+1})`}">${nextLabel} →</button>
-  <p class="muted" style="font-size:11px;text-align:center;margin:9px 0 0">Каждая следующая вещь может оказаться ценнее предыдущей…</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px">
+   <button class="full" style="background:linear-gradient(100deg,#c5ff47,#91d92e);color:#101510;border:0;font-weight:900;min-height:48px" onclick="sortingDecision(true)" ${keepRoom?"":"disabled"}>✓ Забрать</button>
+   <button class="full gray" style="min-height:48px" onclick="sortingDecision(false)">✕ Отбраковать</button>
+  </div>
+  ${keepRoom?"":'<p class="muted" style="font-size:11px;text-align:center;color:#ffb0a5">Гардероб заполнен. Освободи место, чтобы забирать вещи.</p>'}
+  <p class="muted" style="font-size:11px;text-align:center;margin:9px 0 0">Забрано: ${st.kept.length} · Отбраковано: ${st.rejected.length}</p>
  `);
+}
+
+function sortingDecision(keep){
+ const st=sortingRevealState;
+ if(!st)return;
+ const item=st.items[st.index];
+ if(!item)return;
+ if(keep){
+  if(s.inventory.length>=capacity())return toast("Гардероб заполнен — освободи место или отбракуй вещь");
+  item.cost=Math.round(st.price/st.items.length);
+  collect(item);
+  st.kept.push(item);
+ }else{
+  st.rejected.push(item);
+ }
+ st.index++;
+ save();
+ if(st.index>=st.items.length)sortingFinish();
+ else sortingReveal();
 }
 
 function sortingFinish(){
  const st=sortingRevealState;
  if(!st)return;
  sortingRevealState=null;
- const {items,lot,price}=st;
- const total=items.reduce((sum,x)=>sum+appraisal(x),0);
- const best=[...items].sort((a,b)=>b.k-a.k)[0];
+ const {items,lot,price,kept,rejected}=st;
+ const total=kept.reduce((sum,x)=>sum+appraisal(x),0);
+ const best=[...kept].sort((a,b)=>appraisal(b)-appraisal(a))[0];
+ const share=Math.round(price/items.length);
  const profit=total-price;
- modal("🏆 Партия разобрана",`
+ s.found+=kept.length;
+ s.xp+=kept.length*7+rejected.length*2;
+ log(`Центр сортировки: ${lot.name} · забрано ${kept.length}, отбраковка ${rejected.length} · закупка ${cash(price)}.`);
+ save();render();playSfx("find");
+ modal("📋 Отчёт сортировки",`
   <div style="border:1px solid #c5ff4766;border-radius:19px;padding:17px;background:radial-gradient(circle at 85% 0%,#c5ff4728,transparent 45%),linear-gradient(145deg,#263329,#171d1a)">
    <div class="tag" style="color:#c5ff47">SORTING REPORT · COMPLETE</div>
-   <div style="font-size:42px;margin:9px 0">🎉</div>
-   <h2 style="margin:0 0 5px">${items.length} вещей в гардеробе</h2>
-   <p class="muted" style="margin:0">Ты разобрал партию «${esc(lot.name)}»</p>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px">
-    <div class="box" style="margin:0;background:#ffffff0b"><div class="muted" style="font-size:11px">Оценка находок</div><b style="font-size:18px;color:#c5ff47">${cash(total)}</b></div>
-    <div class="box" style="margin:0;background:#ffffff0b"><div class="muted" style="font-size:11px">Цена партии</div><b style="font-size:18px">${cash(price)}</b></div>
+   <div style="font-size:42px;margin:9px 0">🧾</div>
+   <h2 style="margin:0 0 5px">Партия отсортирована</h2>
+   <p class="muted" style="margin:0">${esc(lot.name)}</p>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px">
+    <div class="box" style="margin:0;background:#ffffff0b"><div class="muted" style="font-size:11px">Забрано</div><b style="font-size:21px;color:#c5ff47">${kept.length}</b></div>
+    <div class="box" style="margin:0;background:#ffffff0b"><div class="muted" style="font-size:11px">Отбраковка</div><b style="font-size:21px">${rejected.length}</b></div>
    </div>
+   <div class="line"><span>Оценка забранных вещей</span><b style="color:#c5ff47">${cash(total)}</b></div>
+   <div class="line"><span>Стоимость всей партии</span><b>${cash(price)}</b></div>
    <div class="line"><span>Разница оценки и закупки</span><b style="color:${profit>=0?"#c5ff47":"#ff8b8b"}">${profit>=0?"+":""}${cash(profit)}</b></div>
+   <p class="muted" style="font-size:11px;margin:8px 0 0">В расчёте учтена полная стоимость партии, даже если часть вещей отправлена в отбраковку.</p>
   </div>
-  <div class="box" style="border:1px solid #c28cff66;margin-top:12px">
-   <div class="tag">⭐ ЛУЧШАЯ НАХОДКА</div>
-   <b style="display:block;margin:7px 0">${esc(best.brand)} · ${esc(modelName(best))}</b>
-   <span class="muted">${tiers[best.k][0]} · ${cash(appraisal(best))}</span>
-  </div>
+  ${best?`<div class="box" style="border:1px solid #c28cff66;margin-top:12px"><div class="tag">⭐ ЛУЧШАЯ НАХОДКА</div><b style="display:block;margin:7px 0">${esc(best.brand)} · ${esc(modelName(best))}</b><span class="muted">${tiers[best.k][0]} · ${cash(appraisal(best))}</span></div>`:'<div class="box" style="margin-top:12px"><b>Ни одной вещи не забрали</b><p class="muted">Такое бывает: не каждая партия оказывается удачной.</p></div>'}
   <button class="full" style="font-weight:900" onclick="closeSheet();go(2)">Открыть гардероб →</button>
  `);
- if(best.k>=4)reveal(best);
+ if(best&&best.k>=4)reveal(best);
 }
 
 function sortingBuy(id){
  const lot=sortingLots.find(x=>x.id===id);
  if(!lot)return;
- if(s.inventory.length+lot.count>capacity())return toast("В гардеробе не хватает места для всей партии");
+ if(s.inventory.length>=capacity())return toast("Освободи место в гардеробе перед сортировкой");
  const price=dynamicPrice(lot.base);
- if(s.money<price)return toast("Не хватает денег на доступ к партии");
+ if(s.money<price)return toast("Не хватает денег на закупку партии");
  if(s.energy<lot.energy)return toast("⚡ Недостаточно энергии — отдохни дома");
  if(s.time+lot.time>1320)return toast("🌙 Уже поздно для сортировки. Приходи завтра");
  if(!spend(lot.energy,lot.time))return;
  if(!pay(price))return;
-
- let pool=[];
- // Higher-priced lots are drawn from a larger unsorted pool, then the best
- // available garments are selected. This raises rarity odds without guarantees.
- const poolSize=lot.id==="mixed"?lot.count:lot.count*(lot.id==="branded"?3:8);
- for(let i=0;i<poolSize;i++)pool.push(generate(1,true));
- pool.sort((a,b)=>b.k-a.k);
- let items=lot.id==="mixed"?pool:pool.slice(0,lot.count);
- // Shuffle the selected contents so the reveal feels like unpacking a real bale.
- for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
- const share=Math.round(price/items.length);
- items.forEach(x=>{x.cost=share;collect(x);});
- s.found+=items.length;
- s.xp+=items.length*7;
- log(`Центр сортировки: разобрана партия «${lot.name}» за ${cash(price)} · ${items.length} вещей.`);
+ const items=[];
+ for(let i=0;i<lot.count;i++)items.push(generate(1,true));
+ sortingRevealState={items,lot,price,index:0,kept:[],rejected:[]};
  save();render();playSfx("find");
- sortingRevealState={items,lot,price};
- sortingReveal(0);
+ sortingReveal();
 }
 
 /* МЕШКИ */
@@ -2479,7 +2528,7 @@ function auction(id){
  if(!spend(1,20))return;
  x.auctionDay=s.day;closeSheet();$('sheet').innerHTML='';save();
  const est=appraisal(x);let price=Math.round(est*.5),bids=0,over=false;
- const d=mgOpen(`<h3>🔨 АУКЦИОН</h3><div class="au-tag" style="color:${tiers[x.k][1]}">◆ ${tiers[x.k][0]}</div><div class="mg-stage">${art(x)}</div><b>${esc(x.brand)} · ${esc(modelName(x))}</b>
+ const d=mgOpen(`<h3>🔨 АУКЦИОН</h3><div class="au-tag" style="color:${tiers[itemTier(x)][1]}">◆ ${tiers[itemTier(x)][0]}</div><div class="mg-stage">${art(x)}</div><b>${esc(x.brand)} · ${esc(modelName(x))}</b>
  <div class="au-market"><span>Рыночная цена</span><b>${cash(est)}</b></div><div class="au-label">ТЕКУЩАЯ СТАВКА</div><div class="mg-price">${cash(price)}</div>
  <div class="au-label">РИСК, ЧТО ПОКУПАТЕЛЬ УЙДЁТ</div><div class="au-risk"><i></i></div><div class="mg-log">Ждём первую ставку…</div>
  <button data-sell disabled style="opacity:.4">Продать</button><button class="sec" data-exit>Снять с торгов</button>`);
@@ -3724,7 +3773,7 @@ function openMysteryBox(id){
  s.mysteryBoxBought.push(id);
  log(`Открыта ${box.name}: получено ${items.length} вещей.`);
  save();render();playSfx("find");
- const cards=items.map(x=>`<div class="box mystery-reveal-item">${art(x,0,1)}<div class="row"><b>${esc(x.brand)}</b><span class="tag">${tiers[x.k][0]}</span></div><h3>${esc(modelName(x))}</h3><p class="muted">${esc(types[x.type]||"Одежда")} · ${esc(x.size)} · Состояние ${x.condition}%</p><p class="muted">Подлинность можно проверить обычным способом.</p></div>`).join("");
+ const cards=items.map(x=>`<div class="box mystery-reveal-item">${art(x,0,1)}<div class="row"><b>${esc(x.brand)}</b><span class="tag">${tiers[itemTier(x)][0]}</span></div><h3>${esc(modelName(x))}</h3><p class="muted">${esc(types[x.type]||"Одежда")} · ${esc(x.size)} · Состояние ${x.condition}%</p><p class="muted">Подлинность можно проверить обычным способом.</p></div>`).join("");
  modal(`🎁 ${box.name} открыта!`,`<div class="hero"><h2>Внутри ${items.length} ${items.length===1?"вещь":items.length<5?"вещи":"вещей"}!</h2><p>Все находки уже добавлены в твой гардероб.</p></div>${cards}<button class="full" onclick="closeSheet();go(2)">Перейти в гардероб</button>`);
 }
 
@@ -4713,7 +4762,7 @@ function sellerProfile(i,focusIndex=-1){
  const cards=items.map((x,j)=>{
   const key=i+":"+j, bought=(s.sellerBought||[]).includes(key),negotiated=(s.sellerNegotiated||[]).includes(key);
   const visual={...x,id:900000+i*100+j,color:x.color||colors[(i*7+j*3)%colors.length],pattern:x.pattern||(["solid","stripe","washed","check"][(i+j)%4]),seen:true};
-  return `<div class="box seller-item">${art(visual,0,1).replace('class="art"','class="art seller-art"')}<div class="row"><span class="muted">${esc(rivals[i][0])}</span><span class="tag">${tiers[x.k][0]}</span></div><h3>${esc(x.brand)} · ${esc(x.model)}</h3><p class="muted">Размер ${esc(x.size)} · Состояние ${x.condition}%</p><div class="line"><span>Цена продавца</span><b>${cash(x.price)}</b></div><div class="line"><span>Примерная цена перепродажи</span><b>${cash(Math.round(estimated(x)*.95))}–${cash(Math.round(estimated(x)*1.05))}</b></div><p class="muted" style="font-size:11px;margin:3px 0 8px">Ориентир с погрешностью около ±5%; фактическая продажа зависит от спроса и состояния.</p><button class="full" onclick="buyFromSeller(${i},${j})" ${bought?"disabled":""}>${bought?"Уже куплено сегодня":"Купить по цене продавца"}</button><div class="seller-deals"><button class="gray" onclick="sellerNegotiate(${i},${j},10)" ${bought||negotiated?"disabled":""}>−10%<br><small>${cash(Math.round(x.price*.90))}</small></button><button class="gray" onclick="sellerNegotiate(${i},${j},15)" ${bought||negotiated?"disabled":""}>−15%<br><small>${cash(Math.round(x.price*.85))}</small></button><button class="gray" onclick="sellerNegotiate(${i},${j},20)" ${bought||negotiated?"disabled":""}>−20%<br><small>${cash(Math.round(x.price*.80))}</small></button></div><p class="muted" style="text-align:center;margin:5px 0 0">Предложить свою цену</p>${negotiated&&!bought?'<p class="muted">По этой вещи ты уже торговался сегодня.</p>':""}</div>`;
+  return `<div class="box seller-item">${art(visual,0,1).replace('class="art"','class="art seller-art"')}<div class="row"><span class="muted">${esc(rivals[i][0])}</span><span class="tag">${tiers[itemTier(x)][0]}</span></div><h3>${esc(x.brand)} · ${esc(x.model)}</h3><p class="muted">Размер ${esc(x.size)} · Состояние ${x.condition}%</p><div class="line"><span>Цена продавца</span><b>${cash(x.price)}</b></div><div class="line"><span>Примерная цена перепродажи</span><b>${cash(Math.round(estimated(x)*.95))}–${cash(Math.round(estimated(x)*1.05))}</b></div><p class="muted" style="font-size:11px;margin:3px 0 8px">Ориентир с погрешностью около ±5%; фактическая продажа зависит от спроса и состояния.</p><button class="full" onclick="buyFromSeller(${i},${j})" ${bought?"disabled":""}>${bought?"Уже куплено сегодня":"Купить по цене продавца"}</button><div class="seller-deals"><button class="gray" onclick="sellerNegotiate(${i},${j},10)" ${bought||negotiated?"disabled":""}>−10%<br><small>${cash(Math.round(x.price*.90))}</small></button><button class="gray" onclick="sellerNegotiate(${i},${j},15)" ${bought||negotiated?"disabled":""}>−15%<br><small>${cash(Math.round(x.price*.85))}</small></button><button class="gray" onclick="sellerNegotiate(${i},${j},20)" ${bought||negotiated?"disabled":""}>−20%<br><small>${cash(Math.round(x.price*.80))}</small></button></div><p class="muted" style="text-align:center;margin:5px 0 0">Предложить свою цену</p>${negotiated&&!bought?'<p class="muted">По этой вещи ты уже торговался сегодня.</p>':""}</div>`;
  }).join("");
  modal(`${r[1]} ${r[0]}`,`<div class="hero seller-hero"><h2>${esc(r[0])}</h2><p>${esc(d.bio)}</p><div class="seller-stats"><div class="seller-stat"><span class="seller-stat-label">⭐ Репутация</span><strong>${d.reputation}/100</strong></div><div class="seller-stat"><span class="seller-stat-label">👥 Подписчики</span><strong>${num(d.followers)}</strong></div><div class="seller-stat"><span class="seller-stat-label">Продажи</span><strong>${d.sales}</strong></div><div class="seller-stat"><span class="seller-stat-label">Специализация</span><strong>${esc(d.style)}</strong></div></div></div><h3>Вещи в продаже · ${items.length}</h3>${cards}<p class="muted">Ассортимент обновляется каждый игровой день. Покупки добавляются в твой гардероб.</p>`);
  if(focusIndex>=0){const el=$("sheet").querySelectorAll(".box")[focusIndex];if(el)el.scrollIntoView({block:"center"});}
