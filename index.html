@@ -818,14 +818,13 @@ function line(a,b){
 
 function modal(title,html){
  const sheet=$("sheet"), overlay=$("overlay");
- // При обновлении уже открытой карточки сохраняем её позицию прокрутки.
- // Новое модальное окно по-прежнему открывается сверху.
+ // При обновлении уже открытого окна сохраняем позицию прокрутки.
  const wasOpen=overlay.style.display==="flex";
- const previousScroll=wasOpen?sheet.scrollTop:0;
+ const previousScroll=sheet.scrollTop;
  sheet.innerHTML=`<div class="row"><b>${title}</b>
  <button class="gray" onclick="closeSheet()">✕</button></div>${html}`;
  overlay.style.display="flex";
- sheet.scrollTop=previousScroll;
+ sheet.scrollTop=wasOpen?previousScroll:0;
 }
 
 function closeSheet(){
@@ -1030,12 +1029,13 @@ function garmentSVG(x,u,d,inner,outer,px=120,py=80){
 }
 function topParts(x,u){
  const t=x.type, m=modelName(x).toLowerCase(), c=esc(x.color||'#777');
- const parka=t===4&&/parka|down|fur/.test(m), puff=t===4&&/puffer|down/.test(m), hood=t===1||parka||puff||/shell/.test(m);
- const hem=parka?152:142;
+ const parka=t===4&&/parka|down|fur/.test(m), alaska=t===4&&/alaska/.test(m), puff=t===4&&/puffer|down/.test(m), hood=t===1||parka||puff||/shell/.test(m);
+ // Alaska jackets end higher so the waist belt stays visible below the hem.
+ const hem=alaska?128:parka?152:142;
  const d=t===0?'M96 20Q120 42 144 20L168 27Q180 32 186 43L200 68L178 80L165 61L166 140Q120 146 74 140L75 61L62 80L40 68L54 43Q60 32 72 27Z'
   :`M96 20Q120 32 144 20L172 30Q186 40 190 60L208 130L185 137L167 76L${parka?171:167} ${hem}Q120 ${hem+5} ${parka?69:73} ${hem}L73 76L55 137L32 130L50 60Q54 40 68 30Z`;
  const vest=/vest/.test(m);
- let fold=FD('M76 68Q88 92 80 118M164 72Q150 98 160 126M92 132Q120 124 146 134M56 78Q66 88 54 100M184 78Q174 90 188 102','M82 72Q93 94 87 114M157 78Q147 98 153 118');
+ let fold=FD('M76 68Q88 92 80 118M164 72Q150 98 160 126'+(alaska?'':'M92 132Q120 124 146 134')+'M56 78Q66 88 54 100M184 78Q174 90 188 102','M82 72Q93 94 87 114M157 78Q147 98 153 118');
  const rib=(y)=>LN(`M74 ${y}Q120 ${y+5} 166 ${y}`,'#0004',11)+LN(`M74 ${y}Q120 ${y+5} 166 ${y}`,'#0005',9,'stroke-dasharray="1.4 2.6"')+(t?LN('M35 125L57 132M205 125L183 132','#0005',9,'stroke-dasharray="1.4 2.6"'):'');
  let o=SM('M73 76Q70 50 70 31M167 76Q170 50 170 31'), back='';
  const collarDefs=`<defs><linearGradient id="${u}-collarL" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient><linearGradient id="${u}-collarR" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>`;
@@ -1061,7 +1061,7 @@ function topParts(x,u){
  if(t===4){
   const zipTop=hood?31:44;
   o+=LN(`M120 ${zipTop}V${hem}`,'#0009',5)+LN(`M120 ${zipTop+2}V${hem-2}`,'#d8ceb2',2,'stroke-dasharray="2 1.6"');
-  if(puff){o+=[54,74,94,114,132].map(y=>LN(`M71 ${y}Q95 ${y+7} 119 ${y}Q145 ${y+7} 169 ${y}`,'#0007',2.6)+LN(`M73 ${y+5}Q95 ${y+11} 117 ${y+5}M123 ${y+5}Q145 ${y+11} 167 ${y+5}`,'#fff4',3)).join('')+[62,88,112].map(y=>LN(`M${64-(y-30)/4} ${y}l18 7M${176+(y-30)/4} ${y}l-18 7`,'#0006',2.4)).join('');}
+  if(puff){const quiltRows=alaska?[54,74,94,114]:[54,74,94,114,132];o+=quiltRows.map(y=>LN(`M71 ${y}Q95 ${y+7} 119 ${y}Q145 ${y+7} 169 ${y}`,'#0007',2.6)+LN(`M73 ${y+5}Q95 ${y+11} 117 ${y+5}M123 ${y+5}Q145 ${y+11} 167 ${y+5}`,'#fff4',3)).join('')+[62,88,...(alaska?[]:[112])].map(y=>LN(`M${64-(y-30)/4} ${y}l18 7M${176+(y-30)/4} ${y}l-18 7`,'#0006',2.4)).join('');}
   else if(/racing/.test(m)) o+=LN('M70 46L118 58M170 46L122 58','#f4efe2',8)+LN('M71 56L118 68M169 56L122 68','#c4473a',5)+rib(136)+`<rect x="134" y="78" width="22" height="13" rx="3" fill="#f4efe2"/>`+LN('M138 85h14','#c4473a',3);
   else if(/harrington/.test(m)) o+=rib(136)+SM('M82 96L96 114M158 96L144 114')+BT(91,108)+BT(149,108);
   else o+=[[78,62,30],[132,62,30],[76,104,34],[130,104,34]].map(([a,b,w])=>SM(`M${a} ${b}h${w}v${w*.8}h-${w}Z`)+LN(`M${a} ${b+8}h${w}`,'#0007',2)+BT(a+w/2,b+5,2)).join('');
@@ -1499,6 +1499,16 @@ function mapPage(){
  <div class="row"><b>✈️ ПЕРЕЛЁТЫ · AROUND THE WORLD</b><span class="tag">${cities[s.city||0].name}</span></div>
  <p class="muted">Пермь остаётся базовым городом. Из этой плашки можно отправиться в три страны: Майами, Варшаву и Амстердам. У каждой страны свои бренды, валюта и атмосфера секондов.</p>
  <button class="full" onclick="cityTravelMenu()">Открыть направления · перелёт</button>
+ </div>
+
+ <div class="box" style="border:1px solid #71847755;background:linear-gradient(145deg,#29332d,#1b211d)">
+ <div class="row"><b>🏭 ЦЕНТР СОРТИРОВКИ ОДЕЖДЫ</b><span class="tag">WHOLESALE</span></div>
+ <p class="muted">Покупай доступ к неотсортированным партиям. Внутри могут оказаться повседневные вещи, известные бренды и редкие архивные экземпляры. Состав заранее неизвестен.</p>
+ <div class="flex" style="align-items:center;gap:8px;margin:10px 0">
+ <span style="font-size:30px">📦</span><span style="font-size:30px">👕</span><span style="font-size:30px">🧥</span><span style="font-size:30px">👟</span>
+ <span class="muted" style="font-size:12px">Новые партии доступны каждый игровой день</span>
+ </div>
+ <button class="full" onclick="sortingCenter()">Открыть центр сортировки →</button>
  </div>
 
  ${questHTML()}
@@ -2081,6 +2091,150 @@ function buy(id){
  toast(x.fake?"😬 После покупки выяснилось: реплика!":
  "💎 "+x.brand+" теперь в гардеробе!");
  playSfx(x.fake?"fake":"buy");
+}
+
+/* ЦЕНТР СОРТИРОВКИ ОДЕЖДЫ */
+const sortingLots=[
+ {id:"mixed",name:"Смешанная партия",count:6,base:1800,energy:1,time:15,emoji:"📦",tone:"#68796b",desc:"Повседневная одежда, базовые бренды и случайные удачные находки."},
+ {id:"branded",name:"Брендовая партия",count:8,base:5200,energy:2,time:25,emoji:"🏷️",tone:"#536e83",desc:"Больше известных марок и спортивной одежды. Редкие экземпляры тоже возможны."},
+ {id:"archive",name:"Партия повышенного класса",count:10,base:12500,energy:3,time:35,emoji:"💎",tone:"#806b91",desc:"Более дорогая сортировка с повышенным шансом на редкие и архивные вещи."}
+];
+
+function sortingCenter(){
+ const cards=sortingLots.map((l,i)=>{
+  const price=dynamicPrice(l.base);
+  const accent=l.tone;
+  return `<div class="box" style="position:relative;overflow:hidden;border:1px solid ${accent}88;background:radial-gradient(circle at 100% 0%,${accent}55,transparent 48%),linear-gradient(145deg,#252d29,#171d1a);padding:16px">
+   <div style="display:flex;align-items:center;gap:12px">
+    <div style="width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:${accent}33;border:1px solid ${accent}88;font-size:32px;box-shadow:0 8px 28px ${accent}22">${l.emoji}</div>
+    <div style="flex:1"><div class="tag">ЛОТ 0${i+1} · ${l.count} ПОЗИЦИЙ</div><b style="font-size:16px;display:block;margin-top:5px">${l.name}</b></div>
+   </div>
+   <p class="muted" style="line-height:1.45;margin:13px 0">${l.desc}</p>
+   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0">
+    <div style="background:#ffffff09;border-radius:11px;padding:9px 5px;text-align:center"><div style="font-size:17px">💰</div><b style="font-size:12px">${cash(price)}</b><div class="muted" style="font-size:10px">доступ</div></div>
+    <div style="background:#ffffff09;border-radius:11px;padding:9px 5px;text-align:center"><div style="font-size:17px">⚡</div><b style="font-size:12px">${l.energy}</b><div class="muted" style="font-size:10px">энергия</div></div>
+    <div style="background:#ffffff09;border-radius:11px;padding:9px 5px;text-align:center"><div style="font-size:17px">⏱</div><b style="font-size:12px">${l.time} мин</b><div class="muted" style="font-size:10px">время</div></div>
+   </div>
+   <button class="full" style="background:linear-gradient(100deg,${accent},#c5ff47);color:#101510;font-weight:900;border:0" onclick="sortingBuy('${l.id}')">Вскрыть партию · ${cash(price)} ↗</button>
+  </div>`;
+ }).join("");
+ modal("🏭 Центр сортировки",`
+  <div style="border:1px solid #c5ff4744;border-radius:18px;padding:17px;margin-bottom:14px;background:radial-gradient(circle at 85% 15%,#c5ff4722,transparent 42%),linear-gradient(135deg,#27332a,#171d1a);overflow:hidden">
+   <div class="tag" style="color:#c5ff47">THRIFTHUNTER · SORTING DEPOT</div>
+   <div style="font-size:42px;margin:8px 0;filter:drop-shadow(0 8px 12px #0008)">🏭📦</div>
+   <h2 style="margin:0 0 7px">Здесь начинается охота</h2>
+   <p class="muted" style="margin:0;line-height:1.5">Закрытые тюки, неизвестный состав и шанс вытащить настоящую находку. Выбери партию и разбирай её вещь за вещью.</p>
+   <div style="display:flex;gap:7px;margin-top:13px;flex-wrap:wrap"><span class="tag">🔎 Случайный состав</span><span class="tag">💎 Редкие находки</span><span class="tag">📦 Личный разбор</span></div>
+  </div>
+  ${cards}
+  <p class="muted" style="font-size:11px;text-align:center">Стоимость зависит от капитала · Все найденные вещи отправляются в гардероб</p>`);
+}
+
+let sortingRevealState=null;
+
+function sortingReveal(index){
+ const st=sortingRevealState;
+ if(!st)return;
+ const item=st.items[index];
+ if(!item)return;
+ const current=index+1;
+ const finished=current>=st.items.length;
+ const nextLabel=finished?"Подвести итоги партии":"Вскрыть следующий пакет";
+ const rarity=tiers[item.k][0];
+ const accent=item.k>=5?"#c5ff47":item.k>=4?"#c28cff":item.k>=3?"#62c9ff":"#aab5aa";
+ const segments=st.items.map((_,i)=>`<span style="height:5px;flex:1;border-radius:8px;background:${i<current?"#c5ff47":"#ffffff20"}"></span>`).join("");
+ modal(`📦 Разбор партии · ${current}/${st.items.length}`,`
+  <style>
+   .sort-reveal{animation:sortRevealIn .48s cubic-bezier(.2,.8,.2,1) both;min-width:0}
+   .sorting-item-grid .grid{grid-template-columns:minmax(0,1fr);width:100%;}
+   .sorting-item-grid .card{width:100%;max-width:none;box-sizing:border-box;}
+   .sorting-item-grid .art{height:clamp(190px,42vw,260px);}
+   .sorting-item-grid .art svg{max-width:100%;max-height:100%;}
+   @keyframes sortRevealIn{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+   .sort-glow{animation:sortGlow 2s ease-in-out infinite alternate}
+   @keyframes sortGlow{to{box-shadow:0 0 34px ${accent}44, inset 0 0 24px ${accent}12}}
+  </style>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><span class="tag">${esc(st.lot.name.toUpperCase())}</span><b style="color:#c5ff47">${current} / ${st.items.length}</b></div>
+  <div style="display:flex;gap:4px;margin-bottom:15px">${segments}</div>
+  <div class="sort-reveal" style="border:1px solid ${accent}88;border-radius:20px;padding:15px;background:radial-gradient(circle at 50% 0%,${accent}30,transparent 48%),linear-gradient(150deg,#252d29,#151a17);">
+   <div style="text-align:center">
+    <div class="tag" style="color:${accent};border-color:${accent}77">${finished?"ПОСЛЕДНЯЯ НАХОДКА":"ПАКЕТ ВСКРЫТ"}</div>
+    <div class="sort-glow" style="width:74px;height:74px;border-radius:22px;margin:13px auto 10px;display:grid;place-items:center;background:${accent}18;border:1px solid ${accent}88;font-size:38px">✨</div>
+    <h2 style="margin:0 0 4px">${esc(item.brand||"Новая вещь")}</h2>
+    <div class="muted" style="font-size:13px">${esc(modelName(item))}</div>
+    <div style="display:inline-block;margin:12px 0 4px;padding:6px 13px;border-radius:20px;background:${accent}22;border:1px solid ${accent}88;color:${accent};font-weight:900;font-size:12px">${rarity}</div>
+   </div>
+   <div class="sorting-item-grid" style="margin-top:12px">${grid([item])}</div>
+   <div style="background:#080d0a66;border-radius:13px;padding:4px 12px;margin-top:10px">
+    <div class="line"><span>Бренд</span><b>${esc(item.brand||"Без бренда")}</b></div>
+    <div class="line"><span>Редкость</span><b style="color:${accent}">${rarity}</b></div>
+    <div class="line"><span>Оценочная стоимость</span><b style="color:#c5ff47">${cash(appraisal(item))}</b></div>
+   </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin:13px 2px 7px;font-size:12px"><span class="muted">Прогресс разбора</span><b>${Math.round(current/st.items.length*100)}%</b></div>
+  <button class="full" style="background:linear-gradient(100deg,#c5ff47,#91d92e);color:#101510;border:0;font-weight:900;min-height:48px" onclick="${finished?"sortingFinish()":`sortingReveal(${index+1})`}">${nextLabel} →</button>
+  <p class="muted" style="font-size:11px;text-align:center;margin:9px 0 0">Каждая следующая вещь может оказаться ценнее предыдущей…</p>
+ `);
+}
+
+function sortingFinish(){
+ const st=sortingRevealState;
+ if(!st)return;
+ sortingRevealState=null;
+ const {items,lot,price}=st;
+ const total=items.reduce((sum,x)=>sum+appraisal(x),0);
+ const best=[...items].sort((a,b)=>b.k-a.k)[0];
+ const profit=total-price;
+ modal("🏆 Партия разобрана",`
+  <div style="border:1px solid #c5ff4766;border-radius:19px;padding:17px;background:radial-gradient(circle at 85% 0%,#c5ff4728,transparent 45%),linear-gradient(145deg,#263329,#171d1a)">
+   <div class="tag" style="color:#c5ff47">SORTING REPORT · COMPLETE</div>
+   <div style="font-size:42px;margin:9px 0">🎉</div>
+   <h2 style="margin:0 0 5px">${items.length} вещей в гардеробе</h2>
+   <p class="muted" style="margin:0">Ты разобрал партию «${esc(lot.name)}»</p>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px">
+    <div class="box" style="margin:0;background:#ffffff0b"><div class="muted" style="font-size:11px">Оценка находок</div><b style="font-size:18px;color:#c5ff47">${cash(total)}</b></div>
+    <div class="box" style="margin:0;background:#ffffff0b"><div class="muted" style="font-size:11px">Цена партии</div><b style="font-size:18px">${cash(price)}</b></div>
+   </div>
+   <div class="line"><span>Разница оценки и закупки</span><b style="color:${profit>=0?"#c5ff47":"#ff8b8b"}">${profit>=0?"+":""}${cash(profit)}</b></div>
+  </div>
+  <div class="box" style="border:1px solid #c28cff66;margin-top:12px">
+   <div class="tag">⭐ ЛУЧШАЯ НАХОДКА</div>
+   <b style="display:block;margin:7px 0">${esc(best.brand)} · ${esc(modelName(best))}</b>
+   <span class="muted">${tiers[best.k][0]} · ${cash(appraisal(best))}</span>
+  </div>
+  <button class="full" style="font-weight:900" onclick="closeSheet();go(2)">Открыть гардероб →</button>
+ `);
+ if(best.k>=4)reveal(best);
+}
+
+function sortingBuy(id){
+ const lot=sortingLots.find(x=>x.id===id);
+ if(!lot)return;
+ if(s.inventory.length+lot.count>capacity())return toast("В гардеробе не хватает места для всей партии");
+ const price=dynamicPrice(lot.base);
+ if(s.money<price)return toast("Не хватает денег на доступ к партии");
+ if(s.energy<lot.energy)return toast("⚡ Недостаточно энергии — отдохни дома");
+ if(s.time+lot.time>1320)return toast("🌙 Уже поздно для сортировки. Приходи завтра");
+ if(!spend(lot.energy,lot.time))return;
+ if(!pay(price))return;
+
+ let pool=[];
+ // Higher-priced lots are drawn from a larger unsorted pool, then the best
+ // available garments are selected. This raises rarity odds without guarantees.
+ const poolSize=lot.id==="mixed"?lot.count:lot.count*(lot.id==="branded"?3:8);
+ for(let i=0;i<poolSize;i++)pool.push(generate(1,true));
+ pool.sort((a,b)=>b.k-a.k);
+ let items=lot.id==="mixed"?pool:pool.slice(0,lot.count);
+ // Shuffle the selected contents so the reveal feels like unpacking a real bale.
+ for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+ const share=Math.round(price/items.length);
+ items.forEach(x=>{x.cost=share;collect(x);});
+ s.found+=items.length;
+ s.xp+=items.length*7;
+ log(`Центр сортировки: разобрана партия «${lot.name}» за ${cash(price)} · ${items.length} вещей.`);
+ save();render();playSfx("find");
+ sortingRevealState={items,lot,price};
+ sortingReveal(0);
 }
 
 /* МЕШКИ */
